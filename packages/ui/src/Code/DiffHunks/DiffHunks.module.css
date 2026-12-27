@@ -1,0 +1,104 @@
+/*
+ * DiffHunks: each hunk a block on the code surface (like a CodeBlock) with a heading row; changed lines washed with
+ * the syntax addition/deletion tokens, their mark in the same tone. Lines never wrap (indentation is meaning): the
+ * block scrolls sideways.
+ */
+@layer components {
+  .diff-hunks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hunk {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-code-bg);
+    color: var(--cc-color-code-fg);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3) var(--cc-space-1);
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .range {
+    color: var(--cc-color-fg-muted);
+    font-family: var(--cc-font-sans);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .scroller {
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+  }
+
+  .lines {
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: 100%;
+    padding-block: var(--cc-space-1);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    font-variant-ligatures: none;
+    line-height: var(--cc-line-height-sm);
+    tab-size: 2;
+  }
+
+  .line {
+    display: flex;
+    padding-inline-end: var(--cc-space-3);
+    white-space: pre;
+  }
+
+  .mark {
+    flex: none;
+    inline-size: 2ch;
+    text-align: center;
+    user-select: none;
+  }
+
+  .added {
+    background-color: var(--cc-color-success-subtle);
+  }
+
+  .added > .mark {
+    color: var(--cc-color-syntax-addition);
+  }
+
+  .removed {
+    background-color: var(--cc-color-danger-subtle);
+  }
+
+  .removed > .mark {
+    color: var(--cc-color-syntax-deletion);
+  }
+
+  .more {
+    padding: var(--cc-space-1);
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  .empty {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

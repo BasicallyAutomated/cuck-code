@@ -1,0 +1,28 @@
+/* SidePanel: fills its pane; the header keeps its height, the body takes the rest and scrolls. */
+@layer components {
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+    background-color: var(--cc-color-bg);
+    color: var(--cc-color-fg);
+  }
+
+  .header {
+    flex: none;
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .content {
+    padding: var(--cc-space-4);
+  }
+}

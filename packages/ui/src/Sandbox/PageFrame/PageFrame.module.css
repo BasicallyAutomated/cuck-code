@@ -1,0 +1,49 @@
+/*
+ * PageFrame: a sunken ground holding the page. Filling, the frame takes the whole box. At a device size, the page sits
+ * centred at the top with an edge, shrunk from its top-left corner to fit (the scale is set inline by the component);
+ * a larger page than the box at 100% scrolls the ground.
+ */
+@layer components {
+  .page-frame {
+    display: flex;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    overflow: auto;
+    background-color: var(--cc-color-surface-sunken);
+
+    &[data-sized='device'] {
+      align-items: flex-start;
+      justify-content: center;
+      padding: var(--cc-space-3);
+    }
+  }
+
+  .device {
+    flex: none;
+    overflow: hidden;
+    background-color: var(--cc-color-bg);
+
+    [data-sized='fill'] > & {
+      flex: 1 1 auto;
+    }
+
+    [data-sized='device'] > & {
+      border: thin solid var(--cc-color-border);
+      border-radius: var(--cc-radius-container);
+    }
+  }
+
+  .frame {
+    display: block;
+    border: 0;
+    background-color: var(--cc-color-bg);
+    transform-origin: 0 0;
+
+    [data-sized='fill'] & {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+}

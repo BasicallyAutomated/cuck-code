@@ -1,0 +1,167 @@
+/*
+ * App frame: one viewport-high grid. Pages fill the main area and scroll themselves (ShellPage, or the chat
+ * timeline's own scroller); main only scrolls as a fallback for content that does neither. Areas per layout
+ * (html[data-layout], set before first paint):
+ *   compact   main / nav (bottom tabs)
+ *   medium    nav (rail) | main             — the sidebar lives in a drawer that overlays main
+ *   expanded  nav (rail) | [sidebar] | main — the sidebar column toggles in one step (no width animation)
+ *
+ * Floating panels (medium/expanded): the frame is the sunken "sky", and the sidebar and main are rounded
+ * islands on it, a --layout-panel-gap strip of sky around and between them, separated by soft elevation
+ * rather than dividers. The rail has no panel: its glyphs sit on the sky. Compact stays full-bleed (main
+ * edge to edge above the bottom tabs, which sit on the sky like the rail).
+ *
+ * Panels carry a transparent hairline: invisible normally, it is what outlines them in forced colors, where
+ * fills become Canvas and shadows are dropped.
+ *
+ * Safe areas (index.html opts into viewport-fit=cover): the frame is padded once for the top inset (status
+ * bar, notch, Dynamic Island) and the inline-end one (landscape sensor housing); the rail pads the
+ * inline-start inset and the bottom tabs the bottom one. On medium/expanded the panel gap adds to those
+ * insets. The reset is border-box, so the frame stays exactly the viewport.
+ */
+@layer features {
+  /*
+   * Area names and var() widths never share a declaration: Lightning CSS scopes grid area names in CSS
+   * modules only in values it can parse, and keeps a value containing var() verbatim — a `grid-template`
+   * mixing both would leave 'nav main' unscoped while `grid-area: nav` is scoped, and the items would fall
+   * out of the grid. So the shorthand is used only without var(), and longhands where widths are tokens.
+   *
+   * The frame is pinned to the viewport (fixed, inset 0), never a 100dvh box in the document's flow (2026-11-30:
+   * on a phone the whole page could be dragged up partway, leaving dead space at the bottom): a box in flow moved with
+   * any scroll of the document (one the keyboard left behind on iOS, a framing host's, something rendered after the
+   * frame). The document under it never scrolls while it is drawn (base.css, `data-app-frame`); only what is meant to
+   * scroll does (main, the transcript, lists, editors), each contained.
+   *
+   * While the on-screen keyboard is up the frame is what the screen shows above it (2026-11-30: on a phone the
+   * composer stayed under the keyboard): iOS Safari shrinks only the visual viewport, so ./keyboard-frame.ts sets
+   * --_frame-top (where the browser panned the visible part to), --_frame-height (its height) and --_frame-bottom
+   * (auto) inline. Without them the frame is the whole viewport, inset 0 as always.
+   */
+  .shell {
+    --_frame-top: 0;
+    --_frame-bottom: 0;
+    --_frame-height: auto;
+
+    position: fixed;
+    inset-block: var(--_frame-top) var(--_frame-bottom);
+    inset-inline: 0;
+    block-size: var(--_frame-height);
+    display: grid;
+    grid-template: 'main' minmax(0, 1fr) / minmax(0, 1fr);
+    padding-block-start: env(safe-area-inset-top, 0);
+    padding-inline-end: env(safe-area-inset-right, 0);
+    background: var(--color-bg);
+    color: var(--color-fg);
+
+    :global([data-layout='compact']) & {
+      grid-template:
+        'main' minmax(0, 1fr)
+        'nav' auto
+        / minmax(0, 1fr);
+    }
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      grid-template-areas: 'nav main';
+
+      /* The rail: its token width, wider only when its longest label word needs it (never an ellipsis). */
+      grid-template-columns: minmax(var(--layout-nav-rail-width), min-content) minmax(0, 1fr);
+      column-gap: var(--layout-panel-gap);
+      padding-block: calc(var(--layout-panel-gap) + env(safe-area-inset-top, 0))
+        calc(var(--layout-panel-gap) + env(safe-area-inset-bottom, 0));
+      padding-inline-end: calc(var(--layout-panel-gap) + env(safe-area-inset-right, 0));
+      background: var(--color-surface-sunken);
+    }
+  }
+
+  .with-sidebar {
+    :global([data-layout='expanded']) & {
+      grid-template-areas: 'nav sidebar main';
+      grid-template-columns:
+        minmax(var(--layout-nav-rail-width), min-content)
+        var(--layout-sidebar-width)
+        minmax(0, 1fr);
+    }
+  }
+
+  .nav {
+    grid-area: nav;
+    min-block-size: 0;
+  }
+
+  .sidebar {
+    display: flex;
+    grid-area: sidebar;
+    flex-direction: column;
+    min-block-size: 0;
+    border: thin solid transparent;
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  /*
+   * Main's ground, a decorative element under main in the same grid cell (earlier in the DOM, so main paints
+   * over it): a soft wash, the page colour holding through the top third and melting into surface. Its own
+   * element, so the wash never scrolls away when main itself scrolls (pages that do not scroll themselves).
+   * Colours are tokens and gradients are not, so the wash is a surface layer faded in by a mask; the layer
+   * is the ground's only grid item, so it fills it without positioning.
+   */
+  .ground {
+    display: grid;
+    grid-area: main;
+    min-block-size: 0;
+    overflow: hidden;
+    background: var(--color-bg);
+    pointer-events: none;
+
+    &::before {
+      background: var(--color-surface);
+      content: '';
+      mask-image: linear-gradient(transparent 35%, currentcolor);
+    }
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      border-radius: var(--radius-panel);
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  /*
+   * Transparent over its ground; on the floating layouts it takes the panel's corners (clipping what scrolls).
+   * Its own stacking context: the wash's mask makes a stacking context too, which would otherwise paint over
+   * main's in-flow content; as stacking contexts both paint in tree order, ground first.
+   */
+  .main {
+    display: flex;
+    grid-area: main;
+    flex-direction: column;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    isolation: isolate;
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      border: thin solid transparent;
+      border-radius: var(--radius-panel);
+    }
+  }
+
+  .drawer-body {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  /* The element ShellSidebar portals into; it moves between .sidebar and .drawer-body. */
+  .sidebar-host {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+}

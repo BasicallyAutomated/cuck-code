@@ -1,0 +1,136 @@
+/** Spanish: the `worktrees` module of the English catalog, translated (same keys; standard naming style). */
+import type { Catalog } from '../en/index.ts';
+import type { Translation } from '../types.ts';
+
+export const worktrees = {
+  tab: 'Árboles de trabajo',
+  title: 'Árboles de trabajo',
+  intro:
+    'La rama principal se queda en el repositorio canónico. Cualquier otra copia es un árbol de trabajo, en este servidor o en uno de tus dispositivos: mira dónde está cada uno y borra los que ya no necesites.',
+  regionLabel: 'Árboles de trabajo de este proyecto',
+  errorTitle: 'No se pudieron cargar los árboles de trabajo',
+  empty: {
+    title: 'No hay árboles de trabajo',
+    description: 'Aquí aparecen los carriles, las ramas de tareas y los árboles que crees en tus dispositivos.',
+  },
+  canonical: {
+    title: 'Repositorio canónico',
+    badge: 'Canónico',
+    note: 'Contiene la rama principal. Nunca es un árbol de trabajo y no se puede borrar aquí.',
+    head: '{branch} en {head}',
+    noCommit: '{branch}, todavía sin commits',
+  },
+  device: {
+    hub: 'Este servidor',
+    online: 'En línea',
+    offline: 'Sin conexión',
+  },
+  counts: {
+    aheadBehind: 'Adelante {ahead} · atrás {behind}',
+    unknown: 'Commits aún no informados',
+    dirty: 'Archivos sin confirmar: {count}',
+    dirtyUnknown: 'Archivos sin confirmar aún no informados',
+    clean: 'Sin archivos sin confirmar',
+  },
+  lastSeen: 'Visto por última vez {when}',
+  neverSeen: 'Aún no informado',
+  legacy: 'Carpeta antigua dentro del proyecto',
+  purpose: {
+    lane: 'Carril',
+    task: 'Rama de tarea',
+    best_of_n: 'Mejor de N',
+    crew: 'Equipo',
+    snapshot: 'Instantánea',
+    manual: 'Hecho a mano',
+    transfer: 'Transferencia',
+  },
+  status: {
+    active: 'Activo',
+    missing: 'Desaparecido',
+    wipe_queued: 'Borrado en cola',
+    wiping: 'Borrando',
+    wiped: 'Borrado',
+    failed: 'Falló el borrado',
+  },
+  statusHint: {
+    missing: 'Su dispositivo ya no lo tiene. Borrarlo solo cierra el registro.',
+    wipe_queued: 'Su dispositivo está sin conexión: se borra cuando vuelva a conectarse.',
+    wiping: 'El dispositivo lo está borrando ahora.',
+  },
+  wipeError: 'El último borrado falló: {error}',
+  inputs: {
+    linked: 'Entradas locales enlazadas: {paths}',
+    missing: 'Entradas locales que faltan: {paths}',
+  },
+  wipe: {
+    button: 'Borrar',
+    label: 'Borrar {branch} en {device}',
+    title: '¿Borrar este árbol de trabajo?',
+    description:
+      'Se elimina su carpeta en {device}. No tiene archivos sin confirmar ni commits que le falten al repositorio canónico.',
+    confirm: 'Borrar',
+    failed: 'No se pudo borrar el árbol de trabajo',
+  },
+  choice: {
+    title: 'Este árbol tiene trabajo',
+    titleMany: 'Árboles que tienen trabajo',
+    description: 'Tiene {dirty} archivos sin confirmar y {ahead} commits que el repositorio canónico no tiene.',
+    descriptionUnknown: 'Su dispositivo aún no ha dicho qué contiene, así que se trata como si tuviera trabajo.',
+    descriptionMany: 'Árboles por borrar que tienen trabajo: {count}. Elige qué pasa con su trabajo.',
+    label: 'Qué pasa con el trabajo',
+    save: 'Guardarlo antes en el repositorio canónico',
+    saveHint:
+      'Lo confirma en una rama wip con el nombre del dispositivo, lo trae al repositorio canónico y luego borra.',
+    discard: 'Descartarlo',
+    discardHint: 'El trabajo se pierde. No se puede deshacer.',
+    submit: 'Borrar',
+  },
+  done: {
+    wiped: 'Borrado',
+    queued: 'En cola: se borra cuando su dispositivo se conecte',
+    saved: 'Guardado en {branch} y luego borrado',
+    refused: 'No se borró: {reason}',
+    summary: 'Borrados: {wiped} · en cola: {queued} · no borrados: {refused}',
+  },
+  refusal: {
+    canonical: 'es el repositorio canónico',
+    already_wiped: 'ya estaba borrado',
+    wiping: 'se está borrando',
+    not_cuck_tree: 'su dispositivo dice que la carpeta no la creó esta aplicación',
+    changed: 'cambió desde la última vez que se vio; vuelve a mirar',
+    forbidden: 'no puedes borrarlo',
+    failed: 'el dispositivo respondió con un error',
+  },
+  wipeAll: {
+    button: 'Borrar todos los demás árboles',
+    title: '¿Borrar todos los árboles de trabajo de este proyecto?',
+    description: 'Se borran todos los árboles de trabajo en todos los dispositivos. El repositorio canónico se queda.',
+    confirm: 'Borrar todos',
+  },
+  inputsSetting: {
+    title: 'Entradas locales',
+    intro:
+      'Carpetas ignoradas que necesita un árbol nuevo, como datos grandes que el repositorio no contiene. Cada dispositivo las enlaza desde una carpeta que guarda él mismo; el servidor nunca la lee.',
+    how: 'En cada dispositivo, indica esa carpeta con la línea de comandos: tree inputs set {projectId} <carpeta>',
+    label: 'Rutas, una por línea',
+    description: 'Relativas a la raíz del repositorio. Se permiten patrones como games/**/disc.',
+    none: 'Ninguna declarada.',
+    save: 'Guardar',
+    saved: 'Entradas locales guardadas',
+    failed: 'No se pudieron guardar las entradas locales',
+    invalid: 'No es una ruta dentro del repositorio: {path}',
+    errorTitle: 'No se pudieron cargar las entradas locales',
+  },
+  devicePanel: {
+    title: 'Árboles de trabajo en este dispositivo',
+    errorTitle: 'No se pudieron cargar los árboles de trabajo de este dispositivo',
+    empty: 'No hay árboles de trabajo en este dispositivo.',
+    hidden: 'Árboles de proyectos que no puedes abrir: {count}',
+    queued: 'Esperando a que se conecte: {count}',
+    project: 'Proyecto {project}',
+    wipeAll: 'Borrar todo en este dispositivo',
+    wipeAllTitle: '¿Borrar todos los árboles de trabajo en {device}?',
+    wipeAllDescription:
+      'Se borran todos sus árboles de trabajo que puedes cambiar. Los repositorios canónicos nunca se tocan.',
+  },
+} as const satisfies Translation<Catalog['worktrees']>;

@@ -1,0 +1,84 @@
+/*
+ * Subtle status fills with fg text (checked pairs); the icon carries the tone's ink. Title and body break a word
+ * that cannot fit (like Text and Heading): at 200% text in a phone's settings row the column is only a few words wide.
+ */
+@layer components {
+  .callout {
+    display: flex;
+    gap: var(--cc-space-3);
+    align-items: flex-start;
+    min-inline-size: 0;
+    padding: var(--cc-space-4);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-container);
+    color: var(--cc-color-fg);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    padding-block-start: var(--cc-space-0_5);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--cc-font-display);
+    font-size: var(--cc-font-size-lg);
+    line-height: var(--cc-line-height-lg);
+    overflow-wrap: anywhere;
+  }
+
+  .body {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .neutral {
+    background-color: var(--cc-color-surface-sunken);
+
+    .icon {
+      color: var(--cc-color-fg-muted);
+    }
+  }
+
+  .accent {
+    background-color: var(--cc-color-accent-subtle);
+
+    .icon {
+      color: var(--cc-color-accent);
+    }
+  }
+
+  .success {
+    background-color: var(--cc-color-success-subtle);
+
+    .icon {
+      color: var(--cc-color-success);
+    }
+  }
+
+  .warning {
+    background-color: var(--cc-color-warning-subtle);
+
+    .icon {
+      color: var(--cc-color-warning);
+    }
+  }
+
+  .danger {
+    background-color: var(--cc-color-danger-subtle);
+
+    .icon {
+      color: var(--cc-color-danger);
+    }
+  }
+}

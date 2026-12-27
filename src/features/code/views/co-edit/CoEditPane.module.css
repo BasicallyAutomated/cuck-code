@@ -1,0 +1,7 @@
+/* The editor's own block inside the dialog: a bounded height, so the editor fills it and scrolls inside. */
+@layer features {
+  .editor {
+    block-size: 50vh;
+    min-block-size: 12rem;
+  }
+}

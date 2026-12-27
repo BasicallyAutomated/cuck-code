@@ -1,0 +1,23 @@
+/* CompareGrid: one column on compact, equal columns from medium up. */
+@layer components {
+  .compare-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cc-space-4);
+    align-items: stretch;
+    min-inline-size: 0;
+  }
+
+  :global([data-layout='medium']) .two,
+  :global([data-layout='expanded']) .two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :global([data-layout='expanded']) .three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :global([data-layout='medium']) .three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

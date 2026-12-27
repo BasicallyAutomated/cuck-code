@@ -1,0 +1,35 @@
+/* MethodBadge: a fixed-width monospace chip so paths line up after it; the tone tints its ground and ink. */
+@layer components {
+  .method-badge {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: 7ch;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-1_5);
+    border-radius: var(--cc-radius-inline);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+
+    &[data-tone='accent'] {
+      background-color: var(--cc-color-accent-subtle);
+      color: var(--cc-color-accent);
+    }
+
+    &[data-tone='warning'] {
+      background-color: var(--cc-color-warning-subtle);
+      color: var(--cc-color-warning);
+    }
+
+    &[data-tone='danger'] {
+      background-color: var(--cc-color-danger-subtle);
+      color: var(--cc-color-danger);
+    }
+  }
+}

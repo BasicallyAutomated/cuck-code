@@ -1,0 +1,26 @@
+/* Terminal mode (./TerminalMode.tsx): the pane fills the chat's place, its bar on top, the terminal under it. */
+@layer features {
+  .pane {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-block-size: 0;
+    padding: var(--space-2);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .screen {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: calc(var(--layout-touch-target) * 6);
+  }
+}

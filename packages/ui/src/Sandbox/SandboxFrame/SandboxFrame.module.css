@@ -1,0 +1,53 @@
+/*
+ * SandboxFrame: the frame on a quiet bordered ground (`framed`), or bare inside a panel that has its own edge
+ * (`plain`), as tall as its content says (`--_height`, clamped by the lifecycle), never wider than its column. While it
+ * starts, a spinner covers the (still invisible) frame. `hidden` runs out of sight and takes no room.
+ */
+@layer components {
+  .sandbox-frame {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    overflow: hidden;
+
+    &[data-appearance='framed'],
+    &[data-state='stopped'],
+    &[data-state='unavailable'] {
+      border: thin solid var(--cc-color-border);
+      border-radius: var(--cc-radius-container);
+      background-color: var(--cc-color-surface);
+    }
+
+    &[data-appearance='hidden'] {
+      position: absolute;
+      inline-size: 0;
+      block-size: 0;
+      clip-path: inset(50%);
+      pointer-events: none;
+    }
+  }
+
+  .frame {
+    /* The content's height, set by the frame's `resize` (an inline value overrides this starting one). */
+    --_height: calc(var(--cc-layout-min-row) * 6);
+
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: var(--_height);
+    border: 0;
+  }
+
+  [data-state='starting'] > .frame {
+    visibility: hidden;
+  }
+
+  .spinner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

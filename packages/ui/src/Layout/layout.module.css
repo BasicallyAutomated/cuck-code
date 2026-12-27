@@ -1,0 +1,262 @@
+/*
+ * Token props → classes for Stack, Inline, Grid, Box and Card (no inline styles, no free values): one class
+ * per spacing step (SpaceStep in brand/types.ts: add a class per prop here when the scale grows) and alignment.
+ */
+@layer components {
+  .gap-0 {
+    gap: var(--cc-space-0);
+  }
+
+  .gap-0-5 {
+    gap: var(--cc-space-0_5);
+  }
+
+  .gap-1 {
+    gap: var(--cc-space-1);
+  }
+
+  .gap-1-5 {
+    gap: var(--cc-space-1_5);
+  }
+
+  .gap-2 {
+    gap: var(--cc-space-2);
+  }
+
+  .gap-3 {
+    gap: var(--cc-space-3);
+  }
+
+  .gap-4 {
+    gap: var(--cc-space-4);
+  }
+
+  .gap-5 {
+    gap: var(--cc-space-5);
+  }
+
+  .gap-6 {
+    gap: var(--cc-space-6);
+  }
+
+  .gap-8 {
+    gap: var(--cc-space-8);
+  }
+
+  .gap-10 {
+    gap: var(--cc-space-10);
+  }
+
+  .gap-12 {
+    gap: var(--cc-space-12);
+  }
+
+  .gap-16 {
+    gap: var(--cc-space-16);
+  }
+
+  .padding-0 {
+    padding: var(--cc-space-0);
+  }
+
+  .padding-0-5 {
+    padding: var(--cc-space-0_5);
+  }
+
+  .padding-1 {
+    padding: var(--cc-space-1);
+  }
+
+  .padding-1-5 {
+    padding: var(--cc-space-1_5);
+  }
+
+  .padding-2 {
+    padding: var(--cc-space-2);
+  }
+
+  .padding-3 {
+    padding: var(--cc-space-3);
+  }
+
+  .padding-4 {
+    padding: var(--cc-space-4);
+  }
+
+  .padding-5 {
+    padding: var(--cc-space-5);
+  }
+
+  .padding-6 {
+    padding: var(--cc-space-6);
+  }
+
+  .padding-8 {
+    padding: var(--cc-space-8);
+  }
+
+  .padding-10 {
+    padding: var(--cc-space-10);
+  }
+
+  .padding-12 {
+    padding: var(--cc-space-12);
+  }
+
+  .padding-16 {
+    padding: var(--cc-space-16);
+  }
+
+  .padding-block-0 {
+    padding-block: var(--cc-space-0);
+  }
+
+  .padding-block-0-5 {
+    padding-block: var(--cc-space-0_5);
+  }
+
+  .padding-block-1 {
+    padding-block: var(--cc-space-1);
+  }
+
+  .padding-block-1-5 {
+    padding-block: var(--cc-space-1_5);
+  }
+
+  .padding-block-2 {
+    padding-block: var(--cc-space-2);
+  }
+
+  .padding-block-3 {
+    padding-block: var(--cc-space-3);
+  }
+
+  .padding-block-4 {
+    padding-block: var(--cc-space-4);
+  }
+
+  .padding-block-5 {
+    padding-block: var(--cc-space-5);
+  }
+
+  .padding-block-6 {
+    padding-block: var(--cc-space-6);
+  }
+
+  .padding-block-8 {
+    padding-block: var(--cc-space-8);
+  }
+
+  .padding-block-10 {
+    padding-block: var(--cc-space-10);
+  }
+
+  .padding-block-12 {
+    padding-block: var(--cc-space-12);
+  }
+
+  .padding-block-16 {
+    padding-block: var(--cc-space-16);
+  }
+
+  .padding-inline-0 {
+    padding-inline: var(--cc-space-0);
+  }
+
+  .padding-inline-0-5 {
+    padding-inline: var(--cc-space-0_5);
+  }
+
+  .padding-inline-1 {
+    padding-inline: var(--cc-space-1);
+  }
+
+  .padding-inline-1-5 {
+    padding-inline: var(--cc-space-1_5);
+  }
+
+  .padding-inline-2 {
+    padding-inline: var(--cc-space-2);
+  }
+
+  .padding-inline-3 {
+    padding-inline: var(--cc-space-3);
+  }
+
+  .padding-inline-4 {
+    padding-inline: var(--cc-space-4);
+  }
+
+  .padding-inline-5 {
+    padding-inline: var(--cc-space-5);
+  }
+
+  .padding-inline-6 {
+    padding-inline: var(--cc-space-6);
+  }
+
+  .padding-inline-8 {
+    padding-inline: var(--cc-space-8);
+  }
+
+  .padding-inline-10 {
+    padding-inline: var(--cc-space-10);
+  }
+
+  .padding-inline-12 {
+    padding-inline: var(--cc-space-12);
+  }
+
+  .padding-inline-16 {
+    padding-inline: var(--cc-space-16);
+  }
+
+  .align-start {
+    align-items: flex-start;
+  }
+
+  .align-center {
+    align-items: center;
+  }
+
+  .align-end {
+    align-items: flex-end;
+  }
+
+  .align-stretch {
+    align-items: stretch;
+  }
+
+  .align-baseline {
+    align-items: baseline;
+  }
+
+  .justify-start {
+    justify-content: flex-start;
+  }
+
+  .justify-center {
+    justify-content: center;
+  }
+
+  .justify-end {
+    justify-content: flex-end;
+  }
+
+  .justify-between {
+    justify-content: space-between;
+  }
+
+  .grow {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  /* List semantics without list styling (as="ul" | "ol"). */
+  .list {
+    margin: 0;
+    padding-inline-start: 0;
+    list-style: none;
+  }
+}

@@ -1,0 +1,14 @@
+#!/bin/sh
+# git-clean ARGS…        git the way this host's root runs it: only ever on the root-owned mirror (CCSU_MIRROR)
+#
+# Root never runs git in the canonical repository itself: that folder is the one an agent in the container can
+# write, and a repository's own config (a filter driver, diff.external, gpg.program, core.fsmonitor…) runs commands.
+# The mirror is root's own bare repository, filled from bundles (lib/common.sh ccsu_mirror_sync), so its config is
+# only what root wrote. This wrapper also shuts out every other source of config or attributes: no system or global
+# config, no inherited GIT_* variable (env -i), no attributes file, no hooks, no fsmonitor, no signatures, and no
+# transport at all (a bundle is read with `bundle unbundle`, which needs none).
+exec env -i PATH="${PATH:-/usr/bin:/bin}" LC_ALL=C HOME=/nonexistent \
+  GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_ATTR_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 \
+  GIT_NO_REPLACE_OBJECTS=1 GIT_OPTIONAL_LOCKS=0 \
+  git -c core.attributesFile=/dev/null -c core.hooksPath=/dev/null -c core.fsmonitor=false \
+  -c log.showSignature=false -c protocol.allow=never "$@"

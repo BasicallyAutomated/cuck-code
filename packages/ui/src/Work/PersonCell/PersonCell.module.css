@@ -1,0 +1,36 @@
+/* PersonCell: avatar, then the name over its second line, both truncating. */
+@layer components {
+  .person-cell {
+    display: inline-flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .name,
+  .secondary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .name {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .secondary {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+}

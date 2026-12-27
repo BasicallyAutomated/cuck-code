@@ -1,0 +1,21 @@
+/*
+ * AudioPlayer: a pill-shaped row on the sunken surface: play, the waveform (or a track) with its thumb, the time and
+ * the speed. The waveform's bars are borders (forced colors still draw them); the played part takes the accent
+ * ink. The thumb is a ring the focus ring wraps when the slider has keyboard focus.
+ */
+@layer components {
+  .player {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: min(100%, calc(var(--cc-layout-sidebar-width) * 1.2));
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-1) var(--cc-space-2);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+  }
+}

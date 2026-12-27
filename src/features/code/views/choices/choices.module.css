@@ -1,0 +1,30 @@
+/*
+ * The Choices page's layout (layout only: tokens, layer features; every look is the library's). The options sit side
+ * by side from a medium window up, and stack on a phone; each is a card whose actions stay at its foot.
+ */
+@layer features {
+  .options {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
+  }
+
+  .option {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .grow {
+    flex: 1 1 auto;
+  }
+}

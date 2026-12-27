@@ -1,0 +1,17 @@
+/*
+ * PlanCard: the parts down a column inside its Card (the accent edge on the recommended plan is the Card's). The
+ * highlights take the free height, so the actions of cards in one row line up.
+ */
+@layer components {
+  .plan-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    min-inline-size: 0;
+  }
+
+  .highlights {
+    flex: 1 1 auto;
+  }
+}

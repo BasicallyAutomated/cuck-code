@@ -1,0 +1,59 @@
+/*
+ * Page header: sticky inside the main scroller so the title and page actions stay reachable. No divider: it
+ * shares the page colour at the top of main's wash, and a short fade below it lets content drift out of view
+ * under it instead of being cut at a rule.
+ */
+@layer features {
+  .header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-sticky);
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    min-block-size: var(--layout-header-height);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-4);
+    background: var(--color-bg);
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      padding-inline: var(--space-6) var(--space-4);
+    }
+
+    /* The fade: the page colour masked from solid to clear (gradients are not tokens; colours are). */
+    &::after {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      block-size: var(--space-4);
+      background: var(--color-bg);
+      content: '';
+      pointer-events: none;
+      mask-image: linear-gradient(currentcolor, transparent);
+    }
+  }
+
+  /*
+   * The title takes what the controls leave and truncates; once less than its basis is left (a phone at 200% text
+   * with page actions, search, the bell and the picture), the controls wrap onto a line of their own instead of
+   * squeezing the title to nothing.
+   */
+  .title {
+    flex: 1 1 var(--space-16);
+    min-inline-size: 0;
+  }
+
+  /* Page actions keep their size, and wrap among themselves when the line is narrower than all of them (320 px). */
+  .actions {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: flex-end;
+    min-inline-size: 0;
+  }
+}

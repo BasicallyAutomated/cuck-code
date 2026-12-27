@@ -1,0 +1,28 @@
+{
+  "name": "@cuckcode/chat-ui",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "The chat kit: the conversation components and the session view, over a SessionTransport adapter. Peer-depends on @cuckcode/ui.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./session": "./src/adapters/session.ts",
+    "./types": "./src/types.ts",
+    "./internal/*": "./src/*"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.8.0"
+  },
+  "peerDependencies": {
+    "@cuckcode/ui": "workspace:^",
+    "@tanstack/react-query": "^5.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@cuckcode/ui": "workspace:*"
+  }
+}

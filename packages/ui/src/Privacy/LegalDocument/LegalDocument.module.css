@@ -1,0 +1,22 @@
+/* LegalDocument: tokens only (Stylelint refuses raw values), logical properties, the library's layer. */
+@layer components {
+  .legal-document {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-6);
+    max-inline-size: var(--cc-layout-content-max-width);
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+  }
+
+  .body {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

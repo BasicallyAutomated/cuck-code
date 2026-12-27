@@ -1,0 +1,225 @@
+/*
+ * TimeGrid: one scroller with a sticky head (day names, the all-day lane) over the hours. The hours are a box
+ * `24 × --_hour` tall: slot rows underneath, event lists placed over them in percentages of the day, and the
+ * current-time line on top. Sizes are rem, so 200% text makes every hour taller instead of clipping its events.
+ */
+@layer components {
+  .time-grid {
+    /* Overridden inline: the number of day columns. */
+    --_days: 7;
+    --_gutter: 4rem;
+    --_hour: 3.5rem;
+
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+
+    /* A bounded parent caps the grid (the hours then scroll inside); otherwise the scroller's own cap applies. */
+    max-block-size: 100%;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface);
+    overflow: hidden;
+  }
+
+  .scroller {
+    /* Overridden inline with the sticky head's measured height. */
+    --_head-size: 0rem;
+
+    min-block-size: 0;
+    max-block-size: min(70dvh, 44rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block-start: var(--_head-size);
+  }
+
+  .head {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--cc-z-sticky);
+    display: grid;
+    grid-template-columns: var(--_gutter) repeat(var(--_days), minmax(0, 1fr));
+    border-block-end: thin solid var(--cc-color-border);
+    background-color: var(--cc-color-surface);
+  }
+
+  .day-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+    padding-block: var(--cc-space-2);
+  }
+
+  .weekday {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .day-number {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2em;
+    block-size: 2em;
+    border-radius: var(--cc-radius-full);
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .day-head[data-today] .day-number {
+    background-color: var(--cc-color-accent-subtle);
+    font-weight: var(--cc-font-weight-bold);
+  }
+
+  .lane-label {
+    grid-column: 1;
+    align-self: center;
+    padding-inline-end: var(--cc-space-2);
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-align: end;
+  }
+
+  .lane {
+    grid-column: 2 / -1;
+    display: grid;
+    grid-template-columns: repeat(var(--_days), minmax(0, 1fr));
+    gap: var(--cc-space-0_5) 0;
+    min-block-size: 1.75rem;
+    margin: 0;
+    padding-block: var(--cc-space-1);
+    padding-inline: 0;
+    list-style: none;
+  }
+
+  .lane-item {
+    display: flex;
+    min-inline-size: 0;
+    padding-inline: var(--cc-space-0_5);
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: var(--_gutter) minmax(0, 1fr);
+  }
+
+  .hours {
+    position: relative;
+  }
+
+  .hour {
+    position: absolute;
+    inset-inline-end: var(--cc-space-2);
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    white-space: nowrap;
+    translate: 0 -50%;
+  }
+
+  .canvas {
+    position: relative;
+    isolation: isolate;
+    block-size: calc(var(--_hour) * 24);
+  }
+
+  .slots {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slot-row {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: repeat(var(--_days), minmax(0, 1fr));
+    min-block-size: 0;
+  }
+
+  .slot-row[data-hour-start] {
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  .slot-cell {
+    display: flex;
+    min-inline-size: 0;
+    border-inline-start: thin solid var(--cc-color-border);
+  }
+
+  .slot {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    min-block-size: 0;
+    border-radius: 0;
+  }
+
+  /*
+   * A day's events (its share of the width comes inline as --_day-size). They end short of the day's inline end:
+   * every slot keeps a strip that a click (and the grid's roving focus) reaches even under a run of events, a
+   * touch target wide (WCAG 2.5.8) where the day has room, a quarter of the day where it is narrow, and never so
+   * much that the events themselves drop below a touch target (a week on a phone). In rem, so 200% text widens it.
+   */
+  .column {
+    --_day-size: 100%;
+
+    position: absolute;
+    inline-size: max(
+      calc(var(--_day-size) - min(var(--cc-space-6), var(--_day-size) / 4)),
+      min(var(--_day-size), var(--cc-space-6))
+    );
+    inset-block: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .segment {
+    position: absolute;
+    display: flex;
+    box-sizing: border-box;
+    min-block-size: 1.25rem;
+    padding-block-end: var(--cc-space-0_5);
+    padding-inline: min(var(--cc-space-0_5), 5%);
+    pointer-events: auto;
+  }
+
+  .title {
+    overflow: hidden;
+    font-weight: var(--cc-font-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .time,
+  .detail {
+    overflow: hidden;
+    color: var(--cc-color-fg-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .now {
+    position: absolute;
+    z-index: var(--cc-z-sticky);
+    block-size: 0;
+    border-block-start: var(--cc-space-0_5) solid var(--cc-color-accent);
+    pointer-events: none;
+  }
+
+  .now::before {
+    position: absolute;
+    inset-block-start: calc(var(--cc-space-1) * -1 - var(--cc-space-0_5) / 2);
+    inset-inline-start: calc(var(--cc-space-1) * -1);
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-accent);
+    content: '';
+  }
+}

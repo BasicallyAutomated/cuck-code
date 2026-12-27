@@ -1,0 +1,107 @@
+/*
+ * CallTile: a rounded 16:9 box on the deepest surface (video reads well on it in both schemes), the avatar centred
+ * when there is no video, the name in a strip at the bottom start. Speaking: an inset accent ring that fades in
+ * (no motion beyond the fade; none under reduced motion).
+ */
+@layer components {
+  .tile {
+    display: grid;
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: calc(var(--cc-space-16) * 3);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-code-bg);
+    color: var(--cc-color-code-fg);
+  }
+
+  .tile::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 var(--cc-space-1) var(--cc-color-accent);
+    content: '';
+    opacity: 0;
+    transition: opacity var(--cc-duration-fast) var(--cc-easing-standard);
+    pointer-events: none;
+  }
+
+  .speaking::after {
+    opacity: 1;
+  }
+
+  .featured {
+    block-size: 100%;
+    aspect-ratio: auto;
+  }
+
+  .mini {
+    inline-size: calc(var(--cc-space-16) * 2.5);
+    min-inline-size: 0;
+    border-radius: var(--cc-radius-control);
+  }
+
+  .media {
+    grid-area: 1 / 1;
+    min-block-size: 0;
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    block-size: 100%;
+    background-color: var(--cc-color-surface-raised);
+  }
+
+  .sound {
+    position: absolute;
+    inline-size: 0;
+    block-size: 0;
+    overflow: hidden;
+  }
+
+  .label {
+    display: flex;
+    grid-area: 1 / 1;
+    gap: var(--cc-space-1);
+    align-items: center;
+    place-self: end start;
+    max-inline-size: calc(100% - var(--cc-space-4));
+    margin: var(--cc-space-2);
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-2);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .mini .label {
+    margin: var(--cc-space-1);
+  }
+
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .status {
+    flex: none;
+    font-style: italic;
+  }
+
+  :root[data-reduced-motion='true'] .tile::after {
+    transition: none;
+  }
+}

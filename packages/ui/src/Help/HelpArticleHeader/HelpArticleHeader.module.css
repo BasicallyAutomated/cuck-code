@@ -1,0 +1,26 @@
+/* HelpArticleHeader: eyebrow, title, updated date, tight together; the eyebrow in the accent ink, small and wide. */
+@layer components {
+  .help-article-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--cc-color-accent);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+    letter-spacing: var(--cc-letter-spacing-wide);
+    overflow-wrap: anywhere;
+  }
+
+  .updated {
+    margin: 0;
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+}

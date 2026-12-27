@@ -1,0 +1,13 @@
+/* PluginFrame: tokens only (Stylelint refuses raw values), logical properties, the library's layer. */
+@layer components {
+  .plugin-frame {
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-control);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+  }
+}

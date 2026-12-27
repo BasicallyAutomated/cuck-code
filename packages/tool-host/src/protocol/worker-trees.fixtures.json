@@ -1,0 +1,146 @@
+{
+  "about": "One example of every protocol 1.5 frame (./worker-trees.ts), as it goes on the wire. The TypeScript test (./worker-trees.fixtures.test.ts) parses each with the hub's own readers; the Rust worker (src-tauri/tool-host/src/protocol15_tests.rs) decodes the orders and writes the worker frames byte-for-byte equal to these.",
+  "orders": {
+    "tree.create": {
+      "type": "tree.create",
+      "id": "op-1",
+      "treeId": "tree-1",
+      "projectId": "0b2c6f9e-3d41-4f5a-9c1e-7a8b9c0d1e2f",
+      "folder": "0b2c6f9e-3d41-4f5a-9c1e-7a8b9c0d1e2f/feature_x",
+      "branch": "feature/x",
+      "base": "1111111111111111111111111111111111111111",
+      "head": "2222222222222222222222222222222222222222",
+      "path": "/v1/machines/transfers/abcdefgh12345678",
+      "token": "tttttttttttttttttttttttttttttttttttttttt",
+      "size": 4096,
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "inputs": [
+        { "path": "RawAssets", "mode": "link" },
+        { "path": "games/**/disc", "mode": "copy" }
+      ],
+      "source": { "root": "/srv/nested-game", "paths": { "RawAssets": "/mnt/nas/discs" } }
+    },
+    "tree.sync": {
+      "type": "tree.sync",
+      "id": "op-2",
+      "treeId": "tree-1",
+      "branch": "feature/x",
+      "from": "2222222222222222222222222222222222222222",
+      "head": "4444444444444444444444444444444444444444",
+      "path": "/v1/machines/transfers/bcdefghi12345678",
+      "token": "tttttttttttttttttttttttttttttttttttttttt",
+      "size": 512,
+      "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "fastForward": true
+    },
+    "tree.push": {
+      "type": "tree.push",
+      "id": "op-3",
+      "treeId": "tree-1",
+      "branch": "feature/x",
+      "base": "4444444444444444444444444444444444444444",
+      "maxBytes": 1048576,
+      "path": "/v1/machines/transfers/cdefghij12345678",
+      "token": "tttttttttttttttttttttttttttttttttttttttt",
+      "wip": { "branch": "wip/feature/x", "message": "Work in progress (saved by Cuck Code)" }
+    },
+    "tree.wipe": {
+      "type": "tree.wipe",
+      "id": "op-4",
+      "treeId": "tree-1",
+      "discard": true,
+      "expectHead": "6666666666666666666666666666666666666666"
+    }
+  },
+  "worker": {
+    "tree.inventory": {
+      "type": "tree.inventory",
+      "trees": [
+        {
+          "treeId": "tree-1",
+          "projectId": "0b2c6f9e-3d41-4f5a-9c1e-7a8b9c0d1e2f",
+          "laneId": null,
+          "folder": "/var/lib/autohub-agent/code-worker/work/trees/0b2c6f9e-3d41-4f5a-9c1e-7a8b9c0d1e2f/feature_x",
+          "branch": "feature/x",
+          "head": "2222222222222222222222222222222222222222",
+          "syncedCommit": "1111111111111111111111111111111111111111",
+          "dirtyFiles": 2,
+          "aheadOfSynced": 1,
+          "missingInputs": ["games/**/disc"]
+        },
+        {
+          "treeId": null,
+          "projectId": null,
+          "laneId": "lane-7",
+          "folder": "/var/lib/autohub-agent/code-worker/work/trees/lanes/lane-7",
+          "branch": null,
+          "head": null,
+          "syncedCommit": null,
+          "dirtyFiles": 0,
+          "aheadOfSynced": null,
+          "missingInputs": []
+        }
+      ],
+      "complete": true,
+      "inputSources": {}
+    },
+    "tree.result.create": {
+      "type": "tree.result",
+      "id": "op-1",
+      "treeId": "tree-1",
+      "op": "create",
+      "ok": true,
+      "tree": {
+        "treeId": "tree-1",
+        "projectId": "0b2c6f9e-3d41-4f5a-9c1e-7a8b9c0d1e2f",
+        "laneId": null,
+        "folder": "/w/trees/0b2c6f9e-3d41-4f5a-9c1e-7a8b9c0d1e2f/feature_x",
+        "branch": "feature/x",
+        "head": "2222222222222222222222222222222222222222",
+        "syncedCommit": "1111111111111111111111111111111111111111",
+        "dirtyFiles": 0,
+        "aheadOfSynced": 1,
+        "missingInputs": []
+      },
+      "linkedInputs": ["RawAssets"]
+    },
+    "tree.result.sync": {
+      "type": "tree.result",
+      "id": "op-2",
+      "treeId": "tree-1",
+      "op": "sync",
+      "ok": true,
+      "tree": null,
+      "fetched": 3,
+      "fastForwarded": false
+    },
+    "tree.result.push": {
+      "type": "tree.result",
+      "id": "op-3",
+      "treeId": "tree-1",
+      "op": "push",
+      "ok": true,
+      "tree": null,
+      "size": 900,
+      "sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "branch": "wip/feature/x"
+    },
+    "tree.result.wipe": {
+      "type": "tree.result",
+      "id": "op-4",
+      "treeId": "tree-1",
+      "op": "wipe",
+      "ok": true,
+      "tree": null
+    },
+    "tree.result.refused": {
+      "type": "tree.result",
+      "id": "op-4",
+      "treeId": "tree-1",
+      "op": "wipe",
+      "ok": false,
+      "reason": "not_cuck_tree",
+      "error": "tree tree-1 is not a working tree this device made"
+    }
+  }
+}

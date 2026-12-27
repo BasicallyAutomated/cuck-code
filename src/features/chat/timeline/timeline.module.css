@@ -1,0 +1,71 @@
+/*
+ * The message timeline. Virtuoso measures each article with a ResizeObserver, so article roots establish a
+ * block formatting context (flow-root: inner margins cannot collapse out of them) and carry no margins; all
+ * spacing is padding. No content-visibility and no text-wrap: pretty in rows (a streaming row must measure
+ * the same way every frame). The scroller (the library's ScrollAreaViewport) never smooth-scrolls and has no
+ * overscroll bounce: pinning and prepend compensation write scrollTop directly.
+ */
+@layer features {
+  .feed {
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+
+  .article {
+    display: flow-root;
+    box-sizing: border-box;
+    padding-block: var(--space-2);
+    padding-inline: var(--space-4);
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+
+  .article:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  }
+
+  /*
+   * Constant height in every state (loading, error, end, idle, with or without the button). Its top is padded by
+   * the length of the fade under the header (`.timeline` in chat.module.css), so at the very start of the thread
+   * its status and "Load earlier" sit clear of the fade.
+   */
+  .history-edge {
+    --_fade: calc(var(--space-12) + var(--space-2));
+
+    display: grid;
+    box-sizing: border-box;
+    grid-template-rows: auto minmax(0, 1fr);
+    block-size: calc(var(--_fade) + var(--layout-history-loader-height) + var(--layout-touch-target) + var(--space-2));
+    padding-block: var(--_fade) var(--space-2);
+    overflow: hidden;
+
+    :global([data-layout='compact']) & {
+      --_fade: var(--space-6);
+    }
+  }
+
+  .load-earlier {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Compact messages (the setting): less air between them. The row inside tightens itself (MessageFrame). */
+  .compact {
+    padding-block: var(--space-1);
+  }
+
+  /*
+   * A message that just arrived (sent, or started by a reply) glides in (MessageFrame's `entrance`). Its article
+   * clips the rise, so it never adds scrollable overflow under a view pinned to the bottom. Rows mounted again
+   * (virtualization, history pages, reopening a conversation) never glide.
+   */
+  .glide {
+    overflow: clip;
+  }
+
+  .jump {
+    position: absolute;
+    inset-block-end: var(--space-3);
+    inset-inline-end: var(--space-4);
+    z-index: var(--z-sticky);
+  }
+}

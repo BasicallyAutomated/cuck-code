@@ -1,0 +1,24 @@
+/** The CLI never opens a browser for a process nobody is watching (a test, CI, a pipe, a remote job). */
+import { describe, expect, it } from 'vitest';
+import { browserAllowed } from '../src/auth.ts';
+
+describe('browserAllowed', () => {
+  it('allows an interactive terminal with no opt-out', () => {
+    expect(browserAllowed({}, true)).toBe(true);
+  });
+  it('refuses a process with no terminal (a test run, a pipe, a remote job)', () => {
+    expect(browserAllowed({}, false)).toBe(false);
+  });
+  it('refuses when CUCK_NO_BROWSER is set, even in a terminal', () => {
+    expect(browserAllowed({ CUCK_NO_BROWSER: '1' }, true)).toBe(false);
+    expect(browserAllowed({ CUCK_NO_BROWSER: '0' }, true)).toBe(true);
+  });
+  it('refuses BROWSER=none and CI', () => {
+    expect(browserAllowed({ BROWSER: 'none' }, true)).toBe(false);
+    expect(browserAllowed({ CI: 'true' }, true)).toBe(false);
+    expect(browserAllowed({ CI: 'false' }, true)).toBe(true);
+  });
+  it('refuses inside this test run (no TTY on stdin and stdout)', () => {
+    expect(browserAllowed()).toBe(false);
+  });
+});

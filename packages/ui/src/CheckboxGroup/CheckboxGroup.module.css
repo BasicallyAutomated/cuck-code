@@ -1,0 +1,103 @@
+/*
+ * CheckboxGroup: the legend and its notes, then each group (a sub-heading with its Select all, then the choices, one
+ * column or two where there is room). A choice's badge sits after its label.
+ */
+@layer components {
+  .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  .legend {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .required {
+    margin-inline-start: var(--cc-space-1);
+    color: var(--cc-color-fg-muted);
+    font-weight: var(--cc-font-weight-regular);
+  }
+
+  .description,
+  .error {
+    display: flex;
+    gap: var(--cc-space-1);
+    align-items: center;
+    margin: 0;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .error {
+    color: var(--cc-color-danger);
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .group-title {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    letter-spacing: var(--cc-letter-spacing-wide);
+    text-transform: uppercase;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cc-space-2) var(--cc-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-columns='2'] .options {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cc-layout-sidebar-width) * 1.1)), 1fr));
+  }
+
+  .option {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: flex-start;
+    min-inline-size: 0;
+
+    & > :first-child {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+    }
+
+    &[data-mono] label {
+      font-family: var(--cc-font-mono);
+    }
+  }
+
+  .badge {
+    flex: none;
+  }
+}

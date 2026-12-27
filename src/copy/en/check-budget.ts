@@ -1,0 +1,93 @@
+/**
+ * Copy owned by the check budget (src/features/code/views/check-budget): the extra AI checks as switches with their
+ * measured cost, the presets, the switch-off suggestions and the crew card's "why".
+ */
+export const checkBudget = {
+  verbatim: '{text}',
+  label: 'Checks',
+  title: 'Check budget',
+  regionLabel: 'The extra AI checks, what each costs here and how they are set',
+  errorTitle: 'Couldn’t load the check budget',
+  empty: {
+    title: 'Nothing measured yet',
+    description:
+      'No check has run in this project yet. The switches below apply from the first task; their cost shows here once checks have run.',
+  },
+  scope: {
+    label: 'Set it for',
+    project: 'This project',
+    session: 'This session',
+    workflow: 'A workflow',
+    workflowPick: 'Workflow',
+    noWorkflows: 'This project has no workflows yet.',
+  },
+  preset: {
+    label: 'Preset for this project',
+    full: 'Full',
+    balanced: 'Balanced',
+    conservative: 'Conservative',
+    from: {
+      project: 'Set for this project',
+      session: 'Set for this session',
+      workflow: 'Set for this workflow',
+      default: 'The default',
+      preset: 'From the preset',
+    },
+    help: 'Balanced is the default. Conservative spends fewer tokens. Nothing a push, a deploy, Full access or a line’s proof needs is ever skipped.',
+  },
+  kind: {
+    reviewer: 'Reviewer',
+    verifierDepth: 'Verifier depth',
+    mutation: 'Mutation testing',
+    ladderReview: 'Review by the next model',
+    planCritic: 'Plan critic',
+    research: 'Research',
+    supervisor: 'Supervisor sweeps',
+  },
+  switch: {
+    label: '{kind}',
+    on: 'Always',
+    auto: 'By risk',
+    off: 'Off',
+  },
+  spend: {
+    title: 'What each check costs here',
+    window: 'Over the last {days} days.',
+    cost: '{cost} over {calls} calls',
+    perCall: '{cost} a call',
+    floor: 'at least {cost}',
+    unpriced: 'Unpriced: {names}',
+    notMeasured: 'Not measured yet',
+    runs: 'Ran {runs} times, caught something {caught} times',
+  },
+  suggestions: {
+    title: 'Suggested off',
+    body: '{kind} ran {runs} times here and never caught anything.',
+    note: 'It stays on until you decide.',
+    accept: 'Switch off',
+    dismiss: 'Keep it on',
+    failed: 'Couldn’t save that',
+  },
+  saveFailed: 'Couldn’t change the check budget',
+  readOnly: 'You can see this project’s check budget but not change it.',
+  crew: {
+    label: 'Checks',
+    risk: { low: 'low risk', medium: 'medium risk', high: 'high risk' },
+    runs: 'Runs {kinds}',
+    skips: 'Skips {kinds}',
+    none: 'none',
+    required: '{kind} (needed by {by})',
+    reason: {
+      tripwire: 'touches tripwire {detail}',
+      sensitive_path: 'touches {detail}',
+      many_files: '{detail} files',
+      some_files: '{detail} files',
+      large_change: '{detail} lines changed',
+      earlier_failures: 'failed {detail} times before',
+      risky_action: 'a {detail}',
+      classifier: 'rated: {detail}',
+      small_change: 'a small change',
+    },
+    by: { push: 'a push', deploy: 'a deploy', fullAccess: 'Full access', proof: 'the line’s proof' },
+  },
+} as const;

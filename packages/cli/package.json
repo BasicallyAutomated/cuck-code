@@ -1,0 +1,28 @@
+{
+  "name": "@cuckcode/cli",
+  "version": "0.3.2",
+  "private": true,
+  "description": "The app's command line: an interactive coding agent in the terminal, and a headless -p mode for scripts and CI.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "bin": {
+    "cuck": "./dist/cli.js"
+  },
+  "files": [
+    "dist/"
+  ],
+  "scripts": {
+    "build": "node build.ts",
+    "test": "vitest run --root ../.. --project node packages/cli"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "ink": "8.0.0",
+    "ink-testing-library": "4.0.0",
+    "react": "19.3.0",
+    "ws": "8.22.0"
+  }
+}

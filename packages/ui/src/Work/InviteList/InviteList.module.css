@@ -1,0 +1,47 @@
+/* InviteList: rows separated by hairlines; text on the start, actions on the end (wrapping under on narrow rows). */
+@layer components {
+  .invite-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2) var(--cc-space-4);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--cc-space-3);
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .main {
+    display: flex;
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) * 0.9);
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+  }
+
+  .title {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+  }
+}

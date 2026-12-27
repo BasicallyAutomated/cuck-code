@@ -1,0 +1,11 @@
+/* FileEditCard: the edit's summary with its DiffStat at the end (it wraps under on a narrow reply). */
+@layer components {
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-3);
+    align-items: baseline;
+    justify-content: space-between;
+    min-inline-size: 0;
+  }
+}

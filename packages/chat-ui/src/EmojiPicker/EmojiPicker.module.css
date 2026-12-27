@@ -1,0 +1,137 @@
+/*
+ * EmojiPicker: the search field, the category tabs, the grid and a quiet preview line. About eight cells wide where
+ * there is room, fewer where there is not (the grid measures a probe one cell wide). The grid scrolls inside a
+ * capped height, so the picker keeps its size from category to category.
+ */
+@layer components {
+  .picker {
+    --_cell: var(--cc-space-10);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    inline-size: min(100%, calc(var(--_cell) * 8 + var(--cc-space-4)));
+    min-inline-size: 0;
+  }
+
+  .search {
+    min-inline-size: 0;
+  }
+
+  .tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-0_5);
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_cell);
+    block-size: var(--_cell);
+    font-size: var(--cc-font-size-lg);
+    line-height: 1;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+    outline: none;
+  }
+
+  .category {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .grid-frame {
+    position: relative;
+    max-block-size: calc(var(--_cell) * 5);
+    min-inline-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* One cell wide, never seen: the grid divides its width by this to pick its column count. */
+  .probe {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: var(--_cell);
+    block-size: 0;
+    visibility: hidden;
+  }
+
+  .grid,
+  .row {
+    display: flex;
+  }
+
+  .grid {
+    flex-direction: column;
+  }
+
+  .cell {
+    display: flex;
+  }
+
+  .emoji {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_cell);
+    block-size: var(--_cell);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-xl);
+    line-height: 1;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: calc(var(--_cell) * 2);
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .preview {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-block-size: var(--cc-space-8);
+    margin: 0;
+    padding-block-start: var(--cc-space-1);
+    border-block-start: thin solid var(--cc-color-border);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .preview-emoji {
+    font-size: var(--cc-font-size-xl);
+    line-height: 1;
+  }
+
+  .preview-name {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

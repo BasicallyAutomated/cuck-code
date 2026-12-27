@@ -1,0 +1,89 @@
+#!/bin/sh
+# restore [--site <file>] <snapshotPath>        put a snapshot (bin/snapshot) back into the data folder
+#
+# Used by the runner's rollback (rollback-stop → rollback-restore → rollback-retag → rollback-restart) only while the
+# job never reached `deployed`: no turn ran on the new version, so the snapshot is exactly the drained state. After
+# that it is a person's choice (the status page), never automatic, and the watchdog follows the same rule.
+#   1. takes the target lock unless the caller holds it;
+#   2. checks the snapshot: COMPLETE, and every file against manifest.sha256 (a damaged copy changes nothing);
+#   3. stops the service;
+#   4. moves every entry of the data folder aside to <snapshotPath>.replaced-<time> (never deleted here), except the
+#      excluded ones (CCSU_SNAPSHOT_EXCLUDE: the projects, the logs) and the protected ones (CCSU_PROTECTED: the
+#      deploy record self-deploy.json and the deploy settings deploys.json, which must survive the rollback or the
+#      old version would not know a deploy was open);
+#   5. copies the snapshot back, owned by CCSU_DATA_OWNER, and checks it against the manifest;
+#   6. leaves the service stopped (the rollback's restart brings the old image up).
+# A failure in step 5 puts the moved-aside files back.
+set -eu
+CCSU_SCRIPT="restore"
+here="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+# shellcheck source=../lib/common.sh
+. "$here/../lib/common.sh"
+ccsu_parse_site "$@"
+shift "$CCSU_SHIFT"
+ccsu_need CCSU_DATA_DIR
+[ $# -eq 1 ] || CCSU_DIE_CODE=2 ccsu_die "usage: restore [--site <file>] <snapshotPath>"
+snap="$1"
+ccsu_safe_dir "the snapshot path" "$snap"
+ccsu_safe_dir "CCSU_DATA_DIR" "$CCSU_DATA_DIR"
+[ -d "$CCSU_DATA_DIR" ] || ccsu_die "no data folder at $CCSU_DATA_DIR"
+ccsu_relock "$@"
+
+ccsu_snapshot_ok "$snap" || ccsu_die "the snapshot at $snap is incomplete or damaged: nothing was changed"
+
+keep() { ccsu_list_has "$CCSU_SNAPSHOT_EXCLUDE" "$1" || ccsu_list_has "$CCSU_PROTECTED" "$1"; }
+
+ccsu_say "stopping $CCSU_SERVICE"
+ccsu_compose stop -t "$CCSU_STOP_TIMEOUT" "$CCSU_SERVICE"
+
+aside="$snap.replaced-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -m 0700 -- "$aside"
+list="$aside/.entries"
+ccsu_entries "$CCSU_DATA_DIR" >"$list"
+
+phase=moving
+on_exit() {
+  status=$?
+  [ "$phase" = finished ] && return 0
+  ccsu_say "the restore failed ($phase): putting the replaced files back"
+  if [ "$phase" = copying ]; then
+    ccsu_entries "$snap" | while IFS= read -r name; do
+      case "$name" in manifest.sha256 | COMPLETE) continue ;; esac
+      keep "$name" && continue
+      rm -rf -- "${CCSU_DATA_DIR:?}/$name"
+    done
+  fi
+  while IFS= read -r name; do
+    keep "$name" && continue
+    [ -e "$aside/$name" ] || [ -L "$aside/$name" ] || continue
+    mv -- "$aside/$name" "$CCSU_DATA_DIR/" || ccsu_say "could not put $name back (it is in $aside)"
+  done <"$list"
+  exit "$status"
+}
+trap on_exit EXIT
+trap 'exit 130' INT TERM
+
+while IFS= read -r name; do
+  keep "$name" && continue
+  mv -- "$CCSU_DATA_DIR/$name" "$aside/"
+done <"$list"
+
+phase=copying
+ccsu_entries "$snap" | while IFS= read -r name; do
+  case "$name" in manifest.sha256 | COMPLETE) continue ;; esac
+  keep "$name" && continue
+  cp -a --sparse=always -- "$snap/$name" "$CCSU_DATA_DIR/"
+  chown -R -h "$CCSU_DATA_OWNER" -- "$CCSU_DATA_DIR/$name"
+done
+
+# The restored files, checked against the manifest (the protected and excluded entries are not part of it here).
+(
+  cd "$CCSU_DATA_DIR"
+  awk -v keep="$CCSU_SNAPSHOT_EXCLUDE:$CCSU_PROTECTED" '
+    BEGIN { n = split(keep, k, ":"); for (i = 1; i <= n; i++) skip[k[i]] = 1 }
+    { path = substr($0, index($0, "  ") + 2); sub(/^\.\//, "", path); split(path, part, "/"); if (!(part[1] in skip)) print }
+  ' "$snap/manifest.sha256" | sha256sum --quiet --strict -c -
+) || ccsu_die "the restored files do not match the snapshot's manifest"
+sync
+phase=finished
+ccsu_say "restored $snap into $CCSU_DATA_DIR; the replaced files are kept in $aside; $CCSU_SERVICE stays stopped"

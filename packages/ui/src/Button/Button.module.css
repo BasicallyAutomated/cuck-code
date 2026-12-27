@@ -1,0 +1,63 @@
+/* Button geometry per size (airy: generous inline padding, semibold labels). Colors and states: primitives/pressable.module.css. */
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cc-space-2);
+    flex-shrink: 0;
+    max-inline-size: 100%;
+    border-radius: var(--cc-radius-control);
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  /*
+   * A label keeps one line while the button fits its container (the button never shrinks in a row), and wraps
+   * when even the whole width is too narrow (200% text on a phone): never painted outside, and its width never
+   * forces the container wider. Only a container that forbids wrapping (white-space: nowrap) gets the ellipsis.
+   */
+  .label {
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    text-align: center;
+    text-overflow: ellipsis;
+  }
+
+  .start .label {
+    text-align: start;
+  }
+
+  .sm {
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .md {
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-4);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .lg {
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-5);
+    font-size: var(--cc-font-size-lg);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .full-width {
+    inline-size: 100%;
+  }
+
+  .touch {
+    min-block-size: var(--cc-layout-touch-target);
+    min-inline-size: var(--cc-layout-touch-target);
+  }
+
+  .start {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,21 @@
+/* DiffStat: two tabular figures in the diff's addition and deletion tones, in the mono face. */
+@layer components {
+  .diff-stat {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+    white-space: nowrap;
+  }
+
+  .added {
+    color: var(--cc-color-syntax-addition);
+  }
+
+  .removed {
+    color: var(--cc-color-syntax-deletion);
+  }
+}

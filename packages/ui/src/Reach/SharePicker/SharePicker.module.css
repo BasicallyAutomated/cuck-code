@@ -1,0 +1,32 @@
+/* SharePicker: the preview, then each group's heading over its list of destinations; an empty group says so quietly. */
+@layer components {
+  .share-picker {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-5);
+    min-inline-size: 0;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .empty {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

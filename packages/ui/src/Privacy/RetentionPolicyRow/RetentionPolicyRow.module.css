@@ -1,0 +1,34 @@
+/* RetentionPolicyRow: tokens only (Stylelint refuses raw values), logical properties, the library's layer. */
+@layer components {
+  /* In a settings section's card, a hairline from whatever row comes before (as between SettingRows). */
+  * + .retention-policy-row {
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  /* Set above the user: the name, then the value and who set it, wrapping at 200% text. */
+  .locked {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cc-space-2);
+  }
+
+  .title {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .value {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-2);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

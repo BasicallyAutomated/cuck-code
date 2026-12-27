@@ -1,0 +1,93 @@
+/*
+ * HelpArticleList: rows separated by space (like the notification list), each a full-width item button: the text
+ * column grows, the chevron says "opens". Summaries clamp to two lines; titles wrap whole.
+ */
+@layer components {
+  .help-article-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    display: flex;
+    gap: var(--cc-space-3);
+    align-items: center;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: var(--cc-space-2) var(--cc-space-3);
+    border-radius: var(--cc-radius-control);
+    text-align: start;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .title {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .summary {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .category {
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .chevron {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-subtle);
+  }
+
+  .empty {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

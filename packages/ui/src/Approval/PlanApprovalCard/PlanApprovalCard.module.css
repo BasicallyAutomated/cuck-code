@@ -1,0 +1,65 @@
+/*
+ * PlanApprovalCard: the steps editor's geometry (the card itself is ApprovalCard's). At rest a step reads as text
+ * after its number (A2.40, UI-SPEC CC-7): the field shows its box on hover and focus, and with a fine pointer the
+ * step's tools (move, remove) show only for the step under the pointer or in focus. A touch screen shows them for the
+ * step last touched (`data-active`, set by the card as focus enters the row, so a tap on a tool never loses them).
+ */
+@layer components {
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    margin: 0;
+    padding-inline-start: var(--cc-space-5);
+  }
+
+  .step {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .field :where(input):not(:focus, :hover) {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .step:not(:hover, :focus-within) .tools {
+      opacity: 0;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .step:not([data-active]) .tools {
+      display: none;
+    }
+  }
+
+  .field {
+    flex: 1 1 calc(var(--cc-space-16) * 2);
+    min-inline-size: 0;
+  }
+
+  .tools {
+    display: inline-flex;
+    flex: none;
+    gap: var(--cc-space-0_5);
+  }
+
+  .read {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+}

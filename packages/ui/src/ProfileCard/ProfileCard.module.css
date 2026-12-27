@@ -1,0 +1,74 @@
+/* ProfileCard: identity row, quiet detail rows, actions at the foot. Long names and handles wrap, never spill. */
+@layer components {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    min-inline-size: 0;
+  }
+
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  .names {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .subtitle {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .presence {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1_5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--cc-space-2);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /* The icon centres on the first line of its text. */
+  .row-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    inline-size: var(--cc-icon-size-sm);
+    block-size: var(--cc-line-height-sm);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .row-content {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+  }
+}

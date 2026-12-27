@@ -1,0 +1,43 @@
+/* Track colors/states come from the `control` palette (checked = accent); the thumb slides by its own width. */
+@layer components {
+  .track {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    box-sizing: content-box;
+    inline-size: calc(var(--cc-icon-size-sm) * 2);
+    padding: var(--cc-space-0_5);
+    border-radius: var(--cc-radius-full);
+  }
+
+  .thumb {
+    display: block;
+    inline-size: var(--cc-icon-size-sm);
+    block-size: var(--cc-icon-size-sm);
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-sm);
+    transition-property: translate, background-color;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  /*
+   * Off, and operable: a solid knob in the ink of the track's edge, >= 3:1 against the track as that edge is against
+   * the surface (borderStrong's brand check), so off reads at a glance. A knob the track's own colour, told apart only
+   * by its hairline ring, was faint (in dark most of all). Disabled keeps that quieter knob.
+   */
+  .thumb:not([data-checked], [data-disabled]) {
+    background-color: var(--cc-color-border-strong);
+  }
+
+  .thumb[data-checked] {
+    border-color: var(--cc-color-accent-fg);
+    translate: 100% 0;
+  }
+
+  .thumb[data-checked]:dir(rtl) {
+    translate: -100% 0;
+  }
+}

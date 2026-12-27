@@ -1,0 +1,24 @@
+#!/bin/sh
+# locked [--site <file>] [--wait <seconds>] -- CMD…
+#
+# Runs CMD holding the target lock (CCSU_LOCK in the site file): the one lock every docker-changing step on this host
+# takes, so the runner's steps, bin/snapshot, bin/restore and the watchdog's rollback (bin/watchdog-rollback) never
+# run at once, even when the network is half down (HTTP blocked, ssh open). CMD sees CCSU_LOCK_HELD=1, so a script
+# that takes the lock itself does not wait on its own caller. Exit 75 when the lock stays busy for --wait seconds
+# (default 900), otherwise CMD's own exit code.
+set -eu
+CCSU_SCRIPT=locked
+here="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+# shellcheck source=../lib/common.sh
+. "$here/../lib/common.sh"
+ccsu_parse_site "$@"
+shift "$CCSU_SHIFT"
+if [ "${1:-}" = "--wait" ]; then
+  CCSU_LOCK_WAIT="${2:?--wait needs seconds}"
+  export CCSU_LOCK_WAIT
+  shift 2
+fi
+[ "${1:-}" = "--" ] || CCSU_DIE_CODE=2 ccsu_die "usage: locked [--site <file>] [--wait <s>] -- CMD…"
+shift
+[ $# -gt 0 ] || CCSU_DIE_CODE=2 ccsu_die "no command"
+ccsu_with_target_lock "$@"

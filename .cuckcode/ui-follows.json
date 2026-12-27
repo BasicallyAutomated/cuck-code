@@ -1,0 +1,9 @@
+{
+  "contract": ["src/api/contract/**", "server/core/config.ts"],
+  "ui": [
+    "src/features/**/*.tsx",
+    "src/app/**/*.tsx",
+    "packages/ui/src/**/*.tsx",
+    "packages/chat-ui/src/**/*.tsx"
+  ]
+}

@@ -1,0 +1,70 @@
+# The workspace: the app (this root) and its packages — the tool host (packages/tool-host), the SDK (packages/sdk)
+# and the CLI (packages/cli) — and the static landing + docs site (site/, docs/recipes/customise-and-deploy-the-site.md).
+# The tool host and the SDK declare no third-party dependencies of their own (they run on Node 24's built-ins and
+# share the root's dev tooling); the CLI's (Ink, React, esbuild, ink-testing-library) are dev dependencies bundled
+# into one file at build time. These supply-chain settings cover them all.
+packages:
+  - packages/*
+  - site
+  # The server (docs/backend/README.md).
+  - server
+# Supply-chain posture (mirrors the team's house policy). pnpm 10 reads these
+# settings from this file for the root package and every workspace package.
+minimumReleaseAge: 10080 # 7 days, in minutes — fresh publishes are where worms land
+minimumReleaseAgeExclude: [] # "pkg@x.y.z" only for urgent CVE fixes, with a comment why
+trustPolicy: no-downgrade # refuse a version whose provenance is weaker than earlier ones
+trustPolicyExclude:
+  # Legit maintenance backport (CVE-2022-25883 ReDoS fix, 2023-07) published after 7.x
+  # gained provenance; flagged only because trust checks order by publish date.
+  - semver@6.3.1
+  # Same maintainer (paulmillr) published 4.0.2/4.0.3 by hand (Dec 2024) between attested 4.0.1 and
+  # 5.0.0; dev-only (WebdriverIO CLI watch mode).
+  - chokidar@4.0.3
+  # WebdriverIO monorepo / Node types packages published by their maintainers without provenance
+  # between attested releases; dev-only (native E2E tooling).
+  - '@wdio/repl@9.16.2'
+  - 'undici-types@6.21.0'
+blockExoticSubdeps: true # no git/tarball deps hiding in the tree
+strictDepBuilds: true # lifecycle scripts only where explicitly decided below
+allowBuilds:
+  fsevents: false # macOS-only optional dep of vite; prebuilt, no build needed
+  edgedriver: false # WebdriverIO pulls driver downloaders; drivers are pinned separately
+  geckodriver: false
+  esbuild: false # postinstall only verifies the binary; pnpm installs @esbuild/<platform> directly
+  # SSH machines' transport (server/features/machines/ssh): its install script only tries an optional native crypto
+  # binding, and cpu-features is its optional native helper; both have pure-JS paths, so neither is built.
+  ssh2: false
+  cpu-features: false
+# Resolve the darwin/win32 optional binaries too, so platform-specific install
+# problems surface on the Linux host on day one rather than on the build machines.
+supportedArchitectures:
+  os: [current, linux, darwin, win32]
+  cpu: [current, x64, arm64]
+overrides:
+  '@tauri-apps/api': 2.12.4 # must match the tauri crate's major.minor (Cargo.toml)
+  'lowlight>highlight.js': 11.12.0 # ReDoS fixes in the c/cpp and xml grammars
+  # One KaTeX, the app's own: micromark-extension-math 3.1.0 asks for ^0.16 (GHSA-238p-pmpm-9mq7, fixed in 0.18.2).
+  # Only its HTML extension (lib/html.js, never imported: the worker renders with src/workers/markdown/math.ts)
+  # calls KaTeX, so the syntax extension the worker uses is unaffected by the major jump.
+  'micromark-extension-math>katex': 0.19.0
+  # WebdriverIO 9 (and @wdio/tauri-service, which pins it) asks @puppeteer/browsers ^2, whose last line (2.13.x)
+  # still unpacks with extract-zip (GHSA symlink path traversal and arbitrary file write, no patched release,
+  # unmaintained since 2020) and downloads through proxy-agent > pac-proxy-agent > get-uri > basic-ftp (CPU DoS
+  # fixed only in 6.2.1; get-uri wants ^5) and socks > ip-address. 3.x drops extract-zip and proxy-agent for
+  # modern-tar; @wdio/utils 10 already depends on it. Dev-only (native E2E driver downloads). Drop this once
+  # @wdio/utils 9.x or the tauri service moves to @puppeteer/browsers 3.
+  '@puppeteer/browsers': 3.2.5
+  # mocha 10 (via @wdio/mocha-framework, which pins ^10.8.2) asks serialize-javascript ^6.0.2; every fix (RCE via
+  # RegExp.flags, DoS, XSS) is in 7.x only. mocha uses it just to serialise parallel-mode results (same API in 7).
+  # Dev-only. 7.1.3 (2026-10-22) is the last of the XSS fixes (GHSA-m5mm-p8h7-m29v).
+  'mocha>serialize-javascript': 7.1.3
+  # glob 9 to 14.0.1 keeps walking after an abort (GHSA-3g3m-2fjr-6pw4) and minimatch 7 to 11.0.0 amplifies
+  # attacker-supplied patterns (GHSA-g3hv-75wg-m249); neither has a fix on its 9.x/10.x line. glob 10 comes from
+  # @wdio/config 9 and archiver-utils 5 (dev-only, native E2E; both call only glob.sync / globSync, which 14 keeps),
+  # minimatch 10 from eslint 10.12, @eslint/config-array 0.23.5, typescript-eslint 8.71 and eslint-plugin-jsx-a11y-x
+  # (they use `minimatch()`, `new Minimatch(p, { dot: true })` and `.match(path, partial)`, all unchanged in 11;
+  # eslint 10.15 and config-array 0.23.6 already ask ^11.0.5). Drop both once @wdio/config, archiver-utils and the
+  # eslint set ask a fixed range themselves.
+  'glob@>=9.0.0 <14.0.2': 14.0.6
+  'minimatch@>=7.0.0 <11.0.1': 11.0.8
+# (No pnpm patches: react-virtuoso's one fix lives in packages/react-virtuoso so a published kit carries it.)

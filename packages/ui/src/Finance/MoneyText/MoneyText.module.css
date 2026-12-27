@@ -1,0 +1,60 @@
+/* MoneyText: tabular figures at a fixed step of the type scale; money in takes the success ink (the sign carries it). */
+@layer components {
+  .money-text {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0 var(--cc-space-1_5);
+    align-items: baseline;
+    min-inline-size: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .amount {
+    color: var(--cc-color-fg);
+    white-space: nowrap;
+  }
+
+  .in {
+    color: var(--cc-color-success);
+  }
+
+  .converted {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-regular);
+    line-height: var(--cc-line-height-xs);
+    white-space: nowrap;
+  }
+
+  .sm {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .md {
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .lg {
+    font-size: var(--cc-font-size-lg);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .xl {
+    font-size: var(--cc-font-size-2xl);
+    line-height: var(--cc-line-height-2xl);
+  }
+
+  .regular {
+    font-weight: var(--cc-font-weight-regular);
+  }
+
+  .medium {
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .semibold {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+}

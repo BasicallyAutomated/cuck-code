@@ -1,0 +1,141 @@
+{
+  "languages": [
+    {
+      "name": "TypeScript",
+      "files": 1,
+      "bytes": 108
+    },
+    {
+      "name": "HTML",
+      "files": 1,
+      "bytes": 90
+    },
+    {
+      "name": "CSS",
+      "files": 1,
+      "bytes": 22
+    },
+    {
+      "name": "Python",
+      "files": 1,
+      "bytes": 19
+    }
+  ],
+  "frameworks": [
+    {
+      "name": "React",
+      "source": "package.json"
+    },
+    {
+      "name": "TypeScript",
+      "source": "package.json"
+    },
+    {
+      "name": "Vite",
+      "source": "package.json"
+    },
+    {
+      "name": "Vitest",
+      "source": "package.json"
+    }
+  ],
+  "manifests": ["Makefile", "package.json"],
+  "commands": [
+    {
+      "kind": "build",
+      "command": "make build",
+      "source": "Makefile"
+    },
+    {
+      "kind": "build",
+      "command": "pnpm run build",
+      "source": "package.json"
+    },
+    {
+      "kind": "dev",
+      "command": "pnpm run dev",
+      "source": "package.json"
+    },
+    {
+      "kind": "install",
+      "command": "pnpm install",
+      "source": "package.json"
+    },
+    {
+      "kind": "lint",
+      "command": "pnpm run lint",
+      "source": "package.json"
+    },
+    {
+      "kind": "test",
+      "command": "make test",
+      "source": "Makefile"
+    },
+    {
+      "kind": "test",
+      "command": "pnpm test",
+      "source": "package.json"
+    }
+  ],
+  "entryPoints": ["index.html", "src/main.tsx"],
+  "size": {
+    "files": 17,
+    "bytes": 1139,
+    "lines": 11
+  },
+  "git": {
+    "commits": 3,
+    "firstCommitAt": "2025-01-02T10:00:00.000Z",
+    "lastCommitAt": "2025-06-07T12:00:00.000Z",
+    "branches": 2,
+    "contributors": [
+      {
+        "name": "Ada Park",
+        "commits": 2
+      },
+      {
+        "name": "Sam Ortiz",
+        "commits": 1
+      }
+    ]
+  },
+  "ci": [".github/workflows/ci.yml"],
+  "docker": ["Dockerfile"],
+  "envVarNames": [
+    {
+      "name": "API_TOKEN",
+      "source": ".env.example"
+    },
+    {
+      "name": "API_URL",
+      "source": ".env.example"
+    },
+    {
+      "name": "EMPTY",
+      "source": ".env.example"
+    }
+  ],
+  "licence": {
+    "spdx": "MIT",
+    "files": ["LICENSE"],
+    "declared": "MIT"
+  },
+  "otherTools": [
+    {
+      "tool": "Cursor",
+      "path": ".cursor/rules/"
+    },
+    {
+      "tool": "Serena",
+      "path": ".serena/memories/"
+    },
+    {
+      "tool": "OpenCode",
+      "path": "AGENTS.md"
+    },
+    {
+      "tool": "Claude Code",
+      "path": "CLAUDE.md"
+    }
+  ]
+}

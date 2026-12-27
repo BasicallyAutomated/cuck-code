@@ -1,0 +1,373 @@
+/*
+ * Every chart's styles, in one place. Marks read their color from `--_ink`, set per series slot from the brand's
+ * chart palette (`--color-chart-<n>`); gridlines and axis text use the quiet border and subtle-text roles, so a
+ * chart sits softly in its tile. Lines use a non-scaling stroke: plots stretch to their box, the pen does not.
+ * In forced colors every slot is one ink (the token remap); marks keep an edge, and the legend order, labels and
+ * the data table carry the series.
+ */
+@layer components {
+  [data-series='1'] {
+    --_ink: var(--cc-color-chart-1);
+  }
+
+  [data-series='2'] {
+    --_ink: var(--cc-color-chart-2);
+  }
+
+  [data-series='3'] {
+    --_ink: var(--cc-color-chart-3);
+  }
+
+  [data-series='4'] {
+    --_ink: var(--cc-color-chart-4);
+  }
+
+  [data-series='5'] {
+    --_ink: var(--cc-color-chart-5);
+  }
+
+  [data-series='6'] {
+    --_ink: var(--cc-color-chart-6);
+  }
+
+  .chart {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  /* ── cartesian frame: value axis | plot, then the category axis under the plot ── */
+
+  .frame {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: calc(var(--cc-layout-min-row) * 4) auto;
+    gap: var(--cc-space-1_5) var(--cc-space-2);
+  }
+
+  .y-axis {
+    position: relative;
+    min-inline-size: var(--cc-space-6);
+  }
+
+  .y-tick {
+    position: absolute;
+    inset-inline-end: 0;
+    translate: 0 -50%;
+  }
+
+  .axis-text {
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-xs);
+    white-space: nowrap;
+  }
+
+  .plot {
+    position: relative;
+    min-inline-size: 0;
+  }
+
+  .svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .grid-line {
+    fill: none;
+    stroke: var(--cc-color-border);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--_ink);
+    stroke-width: calc(var(--cc-icon-stroke) * 1.25);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .area {
+    stroke: none;
+  }
+
+  .fade-top {
+    stop-color: var(--_ink);
+    stop-opacity: 0.18;
+  }
+
+  .fade-bottom {
+    stop-color: var(--_ink);
+    stop-opacity: 0;
+  }
+
+  .x-axis {
+    position: relative;
+    grid-column: 2;
+    block-size: var(--cc-line-height-xs);
+  }
+
+  .x-tick {
+    position: absolute;
+    translate: -50% 0;
+  }
+
+  .x-tick:dir(rtl) {
+    translate: 50% 0;
+  }
+
+  /* On a point axis (lines) the first and last labels sit on the plot's edges: align them inward, not overhanging. */
+  .x-axis-points > .x-tick:first-child {
+    translate: 0 0;
+  }
+
+  .x-axis-points > .x-tick:last-child:not(:first-child) {
+    translate: -100% 0;
+  }
+
+  .x-axis-points > .x-tick:dir(rtl):last-child:not(:first-child) {
+    translate: 100% 0;
+  }
+
+  /* Labels that make room on compact layouts: every other one goes. */
+  .x-minor {
+    :global([data-layout='compact']) & {
+      display: none;
+    }
+  }
+
+  /* ── marks: time runs with the reading direction, so plots mirror in RTL (the HTML axes follow on their own) ── */
+
+  .svg:dir(rtl) {
+    scale: -1 1;
+  }
+
+  /* Column bands: one per category, bars side by side (or stacked) at its foot, rounded on top. */
+  .bar-bands {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .bar-band {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--cc-space-0_5);
+    align-items: flex-end;
+    justify-content: center;
+    min-inline-size: 0;
+    padding-inline: var(--cc-space-0_5);
+  }
+
+  .bar-stacked {
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .bar {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    max-inline-size: var(--cc-space-5);
+    border: thin solid transparent;
+    border-start-start-radius: var(--cc-radius-inline);
+    border-start-end-radius: var(--cc-radius-inline);
+    background-color: var(--_ink);
+
+    .bar-stacked & {
+      flex: none;
+      inline-size: 100%;
+      border-radius: var(--cc-radius-inline);
+    }
+  }
+
+  /* Donut: ring beside its legend (stacked when narrow); the total sits in the hole in the display face. */
+  .donut-layout {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    place-content: center;
+    gap: var(--cc-space-4) var(--cc-space-6);
+    align-items: center;
+  }
+
+  .donut-ring {
+    position: relative;
+    flex: none;
+    inline-size: calc(var(--cc-layout-min-row) * 3.5);
+    aspect-ratio: 1;
+  }
+
+  .donut-svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .donut-track,
+  .donut-slice {
+    fill: none;
+  }
+
+  .donut-track {
+    stroke: var(--cc-color-surface-sunken);
+  }
+
+  .donut-slice {
+    stroke: var(--_ink);
+  }
+
+  .donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .donut-total {
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-display);
+    font-size: var(--cc-font-size-xl);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-xl);
+  }
+
+  .donut-total-label {
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  /* Bar list: label and value above a slim rounded bar in the first series color. */
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .list-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .list-head {
+    display: flex;
+    gap: var(--cc-space-3);
+    align-items: baseline;
+    justify-content: space-between;
+    min-inline-size: 0;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .list-label {
+    overflow: hidden;
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .list-value {
+    flex: none;
+    color: var(--cc-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .list-track {
+    display: block;
+    block-size: var(--cc-space-1_5);
+  }
+
+  .list-bar {
+    display: block;
+    block-size: 100%;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--_ink);
+  }
+
+  /* Sparkline: a small trend under its figure. */
+  .spark {
+    display: block;
+    inline-size: 100%;
+    block-size: var(--cc-space-10);
+    overflow: visible;
+  }
+
+  .spark:dir(rtl) {
+    scale: -1 1;
+  }
+
+  /* ── legend ── */
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A donut's legend: one part per line, with its share at the end. */
+  .donut-layout > .legend {
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) / 2);
+    flex-flow: column nowrap;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    gap: var(--cc-space-1_5);
+    align-items: center;
+    min-inline-size: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .swatch {
+    flex: none;
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    border: thin solid var(--_ink);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--_ink);
+  }
+
+  .legend-value {
+    margin-inline-start: auto;
+    padding-inline-start: var(--cc-space-2);
+    color: var(--cc-color-fg);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  @media (forced-colors: active) {
+    .bar,
+    .list-bar {
+      border-color: var(--cc-color-fg);
+    }
+
+    .swatch {
+      background-color: var(--cc-color-bg);
+    }
+  }
+}

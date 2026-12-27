@@ -1,0 +1,46 @@
+/* TourStepCard: progress small and muted, the title semibold, the text, the actions spread across the foot. */
+@layer components {
+  .tour-step-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+    max-inline-size: var(--cc-layout-sidebar-width);
+    color: var(--cc-color-fg);
+  }
+
+  .progress {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .body {
+    margin: 0;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    justify-content: space-between;
+    padding-block-start: var(--cc-space-1);
+  }
+
+  .steps {
+    display: inline-flex;
+    gap: var(--cc-space-2);
+    margin-inline-start: auto;
+  }
+}

@@ -1,0 +1,61 @@
+/* EndpointDetail: the heading line (badge + path), its meta line, then each part a step apart. */
+@layer components {
+  .endpoint-detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-5);
+    min-inline-size: 0;
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+  }
+
+  .path {
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-md);
+    overflow-wrap: anywhere;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+  }
+
+  .summary {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .part {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .example {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .example-label {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+  }
+}

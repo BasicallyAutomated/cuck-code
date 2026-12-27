@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+header {
+  height: 60px;
+  background: #222;
+  color: #fff;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.band {
+  height: 900px;
+  color: #fff;
+  font-size: 40px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.red {
+  background: rgb(200, 30, 30);
+}
+.green {
+  background: rgb(30, 160, 60);
+}
+.blue {
+  background: rgb(30, 60, 200);
+}

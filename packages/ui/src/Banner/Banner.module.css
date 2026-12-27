@@ -1,0 +1,103 @@
+/*
+ * A full-width strip in the tone's soft fill (the Callout's checked pairs: regular ink on every tint, the icon in the
+ * tone's ink). The actions wrap under the text when the row runs out of room (compact layout, 200% text). The
+ * transparent edge outlines it in forced colors.
+ */
+@layer components {
+  .banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2) var(--cc-space-3);
+    align-items: center;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-3);
+    padding-inline: var(--cc-space-4);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-container);
+    color: var(--cc-color-fg);
+  }
+
+  /* The icon stays beside the text at any width; only the actions wrap under it. */
+  .message {
+    display: flex;
+    flex: 1 1 calc(var(--cc-layout-content-max-width) / 3);
+    gap: var(--cc-space-3);
+    align-items: flex-start;
+    min-inline-size: 0;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    padding-block-start: var(--cc-space-0_5);
+  }
+
+  .content {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .description {
+    margin: 0;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .actions {
+    display: flex;
+    flex: none;
+    gap: var(--cc-space-2);
+    align-items: center;
+    margin-inline-start: auto;
+  }
+
+  .neutral {
+    background-color: var(--cc-color-surface-sunken);
+
+    .icon {
+      color: var(--cc-color-fg-muted);
+    }
+  }
+
+  .accent {
+    background-color: var(--cc-color-accent-subtle);
+
+    .icon {
+      color: var(--cc-color-accent);
+    }
+  }
+
+  .success {
+    background-color: var(--cc-color-success-subtle);
+
+    .icon {
+      color: var(--cc-color-success);
+    }
+  }
+
+  .warning {
+    background-color: var(--cc-color-warning-subtle);
+
+    .icon {
+      color: var(--cc-color-warning);
+    }
+  }
+
+  .danger {
+    background-color: var(--cc-color-danger-subtle);
+
+    .icon {
+      color: var(--cc-color-danger);
+    }
+  }
+}

@@ -1,0 +1,11 @@
+@layer components {
+  .chevron {
+    display: inline-flex;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--cc-space-3);
+    align-items: center;
+    color: var(--cc-color-fg-muted);
+    pointer-events: none;
+  }
+}

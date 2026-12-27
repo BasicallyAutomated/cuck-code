@@ -1,0 +1,37 @@
+/* UsageBar: the Meter's track; the fill takes the level's colour (forced colors: the text colour). */
+@layer components {
+  .usage-bar {
+    position: relative;
+    overflow: hidden;
+    block-size: var(--cc-space-2);
+    min-inline-size: 0;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .fill {
+    display: block;
+    block-size: 100%;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-accent);
+  }
+
+  .warning .fill {
+    background-color: var(--cc-color-warning);
+  }
+
+  .reached .fill {
+    background-color: var(--cc-color-danger);
+  }
+
+  @media (forced-colors: active) {
+    .usage-bar {
+      border-color: CanvasText;
+    }
+
+    .fill {
+      background-color: var(--cc-color-fg);
+    }
+  }
+}

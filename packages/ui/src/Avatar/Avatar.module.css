@@ -1,0 +1,127 @@
+@layer components {
+  .avatar {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-full);
+    font-weight: var(--cc-font-weight-semibold);
+    user-select: none;
+  }
+
+  .initials {
+    text-transform: uppercase;
+  }
+
+  /* The picture lies over the initials and fades in once loaded (no broken-image glyph, no flash of empty circle). */
+  .picture {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--cc-duration-base) var(--cc-easing-standard);
+  }
+
+  .shown {
+    opacity: 1;
+  }
+
+  .sm {
+    inline-size: var(--cc-space-6);
+    block-size: var(--cc-space-6);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .md {
+    inline-size: var(--cc-space-8);
+    block-size: var(--cc-space-8);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .lg {
+    inline-size: var(--cc-space-12);
+    block-size: var(--cc-space-12);
+    font-size: var(--cc-font-size-lg);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .neutral {
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+  }
+
+  .accent {
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .danger {
+    background-color: var(--cc-color-danger-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  .success {
+    background-color: var(--cc-color-success-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  .warning {
+    background-color: var(--cc-color-warning-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  /* With presence: the circle in a positioned frame, so the mark can sit over its edge, outside the clip. */
+  .frame {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+  }
+
+  /*
+   * A page-coloured ring cuts the mark out of the picture beneath it. The ring's outer edge meets the bottom end
+   * corner of the avatar's square box and never leaves it: the circle curves away from that corner, so the mark
+   * still straddles the circle's edge, while the avatar's box stays the size it is without presence and a row, a
+   * table cell or a scrolling list never clips or overflows it (the reflow check measures exactly that).
+   */
+  .presence {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    display: inline-flex;
+    box-sizing: content-box;
+    padding: var(--cc-space-0_5);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-bg);
+  }
+
+  .presence-sm {
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+  }
+
+  .presence-md {
+    inline-size: var(--cc-space-3);
+    block-size: var(--cc-space-3);
+  }
+
+  .presence-lg {
+    inline-size: var(--cc-space-4);
+    block-size: var(--cc-space-4);
+  }
+
+  /* Forced colors: accent-fg (HighlightText) initials on the UA's Canvas text backplate would vanish. */
+  @media (forced-colors: active) {
+    .accent {
+      border-color: var(--cc-color-fg);
+      background-color: var(--cc-color-bg);
+      color: var(--cc-color-fg);
+    }
+  }
+}

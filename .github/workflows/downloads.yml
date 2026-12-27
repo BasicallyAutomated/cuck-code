@@ -1,0 +1,53 @@
+# Installs the published downloads the way a person does, on every system they are built for, and opens the app.
+# Run it by hand after a release is on the site (docs/recipes/publish-downloads.md). It needs no secret.
+name: Downloads
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: Install (macOS, Linux)
+        if: runner.os != 'Windows'
+        run: |
+          curl -fsSL https://cuckcode.dev/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install (Windows PowerShell)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          irm https://cuckcode.dev/install.ps1 | iex
+          Add-Content -Path $env:GITHUB_PATH -Value "$env:LOCALAPPDATA\Programs\cuck-code-cli\bin"
+
+      - name: The command answers
+        shell: pwsh
+        run: cuck --version
+
+      - name: The app opens and serves its page
+        shell: pwsh
+        run: |
+          $log = Join-Path $env:RUNNER_TEMP 'open.log'
+          $command = if ($IsWindows) { 'cuck.cmd' } else { 'cuck' }
+          $app = Start-Process $command -ArgumentList 'open', '--no-browser' -RedirectStandardOutput $log -RedirectStandardError "$log.err" -PassThru
+          $url = $null
+          foreach ($i in 1..90) {
+            Start-Sleep 1
+            $found = Select-String -Path $log -Pattern 'http://\S+' -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($found) { $url = $found.Matches[0].Value; break }
+            if ($app.HasExited) { break }
+          }
+          Get-Content $log, "$log.err" -ErrorAction SilentlyContinue
+          if (-not $url) { throw 'The app did not open.' }
+          $page = Invoke-WebRequest $url -TimeoutSec 30
+          if ($page.StatusCode -ne 200 -or $page.Content -notmatch '<title>') { throw 'The app did not serve its page.' }
+          Write-Host "Opened at $url"

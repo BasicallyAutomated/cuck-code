@@ -1,0 +1,33 @@
+/*
+ * Segments keep their label on one line and share the row; when the row is too narrow (200% text on a phone)
+ * whole segments wrap onto another row instead of shrinking under their labels, and a segment alone on a
+ * row narrower than its label wraps the label itself (WCAG 1.4.4 / 1.4.10).
+ */
+@layer components {
+  .group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-0_5);
+    max-inline-size: 100%;
+    padding: var(--cc-space-0_5);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-control);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .segment {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cc-space-1_5);
+    min-inline-size: auto;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+    border-radius: calc(var(--cc-radius-control) - var(--cc-space-0_5));
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+}

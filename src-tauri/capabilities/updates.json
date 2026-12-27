@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "updates",
+  "description": "Desktop auto-update (src/updates.rs, CAPABILITIES.lifecycle.autoUpdate): the app's four updater commands, desktop only. The webview names a channel (stable | beta), never a feed URL; feeds and the public key live in tauri.conf.json plugins.updater, and without a public key every command answers not-configured. No updater:* plugin permission: the plugin's own JS commands stay unreachable. Every change here must update tests/acl.snapshot (cargo test --test acl).",
+  "windows": ["main"],
+  "platforms": ["linux", "macOS", "windows"],
+  "permissions": ["allow-update-check", "allow-update-download", "allow-update-install", "allow-update-restart"]
+}

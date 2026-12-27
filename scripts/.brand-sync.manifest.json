@@ -1,0 +1,77 @@
+{
+  "//": "GENERATED from brand/brand.config.ts — do not edit. Written by scripts/brand-sync.ts; lists what it owns.",
+  "files": {
+    "docs/native-builds.md": {
+      "regions": ["install"]
+    },
+    "packages/cli/package.json": {
+      "keys": [["name"], ["bin"]]
+    },
+    "packages/ui/src/theme/default.css": {
+      "whole": true
+    },
+    "packaging/flatpak/app.cuckcode.desktop.metainfo.xml": {
+      "whole": true
+    },
+    "packaging/flatpak/app.flatpak.yml": {
+      "whole": true
+    },
+    "packaging/linux/app.cuckcode.desktop.desktop": {
+      "whole": true
+    },
+    "packaging/linux/app.cuckcode.desktop.metainfo.xml": {
+      "whole": true
+    },
+    "src-tauri/brand.gen.json": {
+      "whole": true
+    },
+    "src-tauri/Entitlements.plist": {
+      "whole": true
+    },
+    "src-tauri/Info.plist": {
+      "whole": true
+    },
+    "src-tauri/tauri.conf.json": {
+      "keys": [
+        ["productName"],
+        ["mainBinaryName"],
+        ["identifier"],
+        ["plugins", "deep-link", "desktop", "schemes"],
+        ["app", "windows", "[label=main]", "title"],
+        ["app", "windows", "[label=main]", "backgroundColor"],
+        ["app", "security", "csp"],
+        ["bundle", "icon"],
+        ["bundle", "publisher"],
+        ["bundle", "copyright"],
+        ["bundle", "category"],
+        ["bundle", "shortDescription"],
+        ["bundle", "longDescription"],
+        ["bundle", "homepage"],
+        ["bundle", "resources", "../licenses/THIRD-PARTY-NOTICES.txt"],
+        ["bundle", "macOS", "minimumSystemVersion"],
+        ["bundle", "windows", "wix", "upgradeCode"]
+      ]
+    },
+    "src-tauri/tauri.linux.conf.json": {
+      "keys": [
+        ["bundle", "targets"],
+        ["bundle", "linux", "deb", "files", "/usr/share/metainfo/app.cuckcode.desktop.metainfo.xml"],
+        ["bundle", "linux", "rpm", "files", "/usr/share/metainfo/app.cuckcode.desktop.metainfo.xml"]
+      ]
+    },
+    "src-tauri/tauri.macos.conf.json": {
+      "keys": [
+        ["bundle", "targets"],
+        ["bundle", "macOS", "entitlements"]
+      ]
+    },
+    "src-tauri/tauri.windows.conf.json": {
+      "keys": [["bundle", "targets"]]
+    }
+  },
+  "dirs": ["public/brand", "src-tauri/icons"],
+  "releases": {
+    "0.1.0": "2026-10-13",
+    "0.2.0": "2026-12-07"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@cuckcode/site",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "description": "The static landing page and docs site, built from the app's brand file, config and docs (docs/recipes/customise-and-deploy-the-site.md).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/check-budgets.ts",
+    "preview": "vite preview",
+    "check:links": "node scripts/check-links.ts",
+    "test:smoke": "playwright test -c playwright.config.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0",
+    "@types/hast": "3.0.5",
+    "@types/mdast": "4.0.4",
+    "@types/node": "24.19.1",
+    "browserslist": "4.29.3",
+    "lightningcss": "1.33.0",
+    "lucide-react": "1.52.0",
+    "playwright": "1.63.0",
+    "react": "19.3.0",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "unified": "11.0.5",
+    "vite": "8.3.3"
+  }
+}

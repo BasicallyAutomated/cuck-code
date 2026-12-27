@@ -1,0 +1,54 @@
+@layer components {
+  .chord {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-0_5);
+    font-family: var(--cc-font-sans);
+    white-space: nowrap;
+  }
+
+  .key {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--cc-icon-size-md);
+    padding-inline: var(--cc-space-1);
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-inline);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-sans);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .separator {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  /* Plain: the key names in the surrounding text's size and ink, a word space apart, no caps. */
+  .plain {
+    gap: var(--cc-space-1);
+    font-size: inherit;
+  }
+
+  /* No edge at all (a transparent one would still be drawn in forced colors). */
+  .plain .key {
+    min-inline-size: 0;
+    padding-inline: 0;
+    border-style: none;
+    background-color: transparent;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .plain .separator {
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+}

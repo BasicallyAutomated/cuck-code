@@ -1,0 +1,23 @@
+@layer features {
+  /* The bar never takes the composer's room: on a short panel (a phone, a laptop at 100%) it stays a few lines and
+     scrolls inside itself, so the transcript and the composer below it are always on screen (2026-11-25). */
+  .bar {
+    flex: 0 0 auto;
+    max-block-size: min(32vh, 12rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline: var(--space-3);
+    padding-block-end: var(--space-2);
+  }
+
+  /* A long command or reason (a multi-line script) shows its first two lines; the whole text is in the title and in
+     the card itself. */
+  .clamp {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}

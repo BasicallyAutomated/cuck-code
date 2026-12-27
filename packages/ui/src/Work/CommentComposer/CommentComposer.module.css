@@ -1,0 +1,25 @@
+/* CommentComposer: the field, then any files, then the controls at the end of the row. */
+@layer components {
+  .comment-composer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+    justify-content: flex-end;
+  }
+}

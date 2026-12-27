@@ -1,0 +1,37 @@
+/*
+ * The splash covers its positioned container (IntroSequence): the page colour of the scheme in force, the mark
+ * centred. Leaving: the whole screen fades out over the base duration (about 200 ms) on the standard curve, no
+ * movement; pointer input passes through from its first frame. The fade's own end is the sequence's end. Reduced
+ * motion zeroes the duration tokens, so the fade runs on a fixed short opacity-only time instead (the breath loop,
+ * which the brand keeps for opacity-only motion, over 27.5: 200 ms at the default brand) and still ends the sequence.
+ */
+@layer components {
+  .splash {
+    position: absolute;
+    z-index: var(--cc-z-overlay);
+    display: grid;
+    place-items: center;
+    inset: 0;
+    background: var(--cc-color-bg);
+  }
+
+  .mark {
+    inline-size: clamp(calc(var(--cc-space-16) * 1.5), 20vmin, calc(var(--cc-space-16) * 3));
+    aspect-ratio: 1;
+  }
+
+  .splash[data-phase='leaving'] {
+    animation: fade var(--cc-duration-base) var(--cc-easing-standard) both;
+    pointer-events: none;
+  }
+
+  :root[data-reduced-motion='true'] .splash[data-phase='leaving'] {
+    animation-duration: calc(var(--cc-loop-breath) / 27.5);
+  }
+
+  @keyframes fade {
+    to {
+      opacity: 0;
+    }
+  }
+}

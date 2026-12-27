@@ -1,0 +1,22 @@
+/* SidePanelHeader: one row of the header's height; the title takes the room, the actions keep theirs. */
+@layer components {
+  .side-panel-header {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-block-size: var(--cc-layout-header-height);
+    padding-inline: var(--cc-space-4) var(--cc-space-2);
+  }
+
+  .title {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--cc-space-1);
+  }
+}

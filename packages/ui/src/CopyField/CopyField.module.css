@@ -1,0 +1,20 @@
+/* CopyField: the field takes the row, Copy sits at its end aligned with the input; the value in mono. */
+@layer components {
+  .copy-field {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: flex-end;
+    min-inline-size: 0;
+  }
+
+  .field {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .input {
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    text-overflow: ellipsis;
+  }
+}

@@ -1,0 +1,63 @@
+/* FilterBar: the filters in a wrapping row aligned on their fields' bottoms; search takes the most room. */
+@layer components {
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3) var(--cc-space-4);
+    align-items: flex-end;
+  }
+
+  .filter {
+    min-inline-size: 0;
+  }
+
+  .search {
+    flex: 2 1 calc(var(--cc-layout-sidebar-width) * 0.9);
+  }
+
+  .select {
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) * 0.6);
+  }
+
+  .date-range {
+    flex: 2 1 var(--cc-layout-sidebar-width);
+  }
+
+  /* A segmented choice keeps its natural width (its options never squeeze). */
+  .segmented {
+    flex: 0 0 auto;
+    max-inline-size: 100%;
+  }
+
+  .number-range {
+    flex: 2 1 var(--cc-layout-sidebar-width);
+  }
+
+  /* A number range's two fields side by side, wrapping under each other when narrow. */
+  .range {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+  }
+
+  .range-end {
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) * 0.4);
+    min-inline-size: 0;
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--cc-space-2);
+    margin-inline-start: auto;
+  }
+
+  /* The count: a quiet line of its own under the filters. */
+  .summary {
+    flex-basis: 100%;
+    margin: 0;
+    margin-block-start: calc(var(--cc-space-1) - var(--cc-space-3));
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+}

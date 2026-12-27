@@ -1,0 +1,371 @@
+{
+  "base": "integ-w3",
+  "rev": "d7a6cc250ea931a36d050acb9b35bcb89ece00fc",
+  "changed": [
+    "docs/architecture/co-editing.md",
+    "packages/ui/src/Code/CodeEditor/CodeEditor.tsx",
+    "packages/ui/src/Code/CodeEditor/collab-engine.ts",
+    "packages/ui/src/Code/CodeEditor/collab-types.ts",
+    "packages/ui/src/Code/CodeEditor/collab-view.ts",
+    "packages/ui/src/Code/CodeEditor/collab.ts",
+    "packages/ui/src/code.ts",
+    "packages/ui/src/types.ts",
+    "scripts/check-backend/probes/code.ts",
+    "scripts/strip-server.ts",
+    "server/features/co-editing/e2e-server.ts",
+    "server/features/co-editing/inboxes.ts",
+    "server/features/co-editing/module.ts",
+    "server/features/co-editing/people-api.ts",
+    "server/features/co-editing/people-fanout.ts",
+    "server/features/co-editing/people-live.ts",
+    "server/features/co-editing/people-mutants.ts",
+    "server/features/co-editing/people-routes.ts",
+    "server/features/co-editing/people-views.ts",
+    "server/features/co-editing/people.ts",
+    "server/features/co-editing/service.ts",
+    "server/features/co-editing/shared-core.ts",
+    "server/features/co-editing/shared-file.ts",
+    "server/features/co-editing/tool-port.ts",
+    "server/features/co-editing/workspace.ts",
+    "src/api/contract/co-editing.ts",
+    "src/api/worker/http/co-editing.ts",
+    "src/api/worker/mock/co-editing.ts",
+    "src/copy/en/coEditing.ts",
+    "src/copy/es/coEditing.ts",
+    "src/copy/pt/coEditing.ts",
+    "src/features/code/views/co-edit/CoEditPane.module.css",
+    "src/features/code/views/co-edit/CoEditPane.tsx",
+    "src/features/code/views/co-edit/SharedFilesView.browser.test.tsx",
+    "src/features/code/views/co-edit/SharedFilesView.tsx",
+    "src/features/code/views/co-edit/people-api.ts",
+    "src/mocks/co-editing.mock.ts",
+    "tests/browser/co-edit/collab.test.tsx",
+    "tests/browser/co-edit/pane.test.tsx",
+    "tests/e2e/co-edit/playwright.config.ts",
+    "tests/e2e/co-edit/run.sh",
+    "tests/e2e/code.co-edit.spec.ts",
+    "tests/node/co-editing/people.test.ts"
+  ],
+  "checks": [
+    {
+      "name": "static-fast",
+      "selected": true,
+      "reasons": [
+        "lint:css",
+        "format:check",
+        "brand:check",
+        "check:docs",
+        "check:locales",
+        "check:openapi",
+        "check:secrets",
+        "identifiers",
+        "any change (format:check, brand:check, check:docs and the identifiers read every file)"
+      ],
+      "scope": null
+    },
+    {
+      "name": "static-types",
+      "selected": true,
+      "reasons": [
+        "typecheck"
+      ],
+      "scope": null
+    },
+    {
+      "name": "lint-src",
+      "selected": true,
+      "reasons": [
+        "packages/ui/src/Code/CodeEditor/CodeEditor.tsx",
+        "packages/ui/src/Code/CodeEditor/collab-engine.ts",
+        "packages/ui/src/Code/CodeEditor/collab-types.ts",
+        "packages/ui/src/Code/CodeEditor/collab-view.ts",
+        "packages/ui/src/Code/CodeEditor/collab.ts",
+        "packages/ui/src/code.ts",
+        "packages/ui/src/types.ts",
+        "src/api/contract/co-editing.ts",
+        "src/api/worker/http/co-editing.ts",
+        "src/api/worker/mock/co-editing.ts",
+        "src/copy/en/coEditing.ts",
+        "src/copy/es/coEditing.ts",
+        "src/copy/pt/coEditing.ts",
+        "src/features/code/views/co-edit/CoEditPane.module.css",
+        "src/features/code/views/co-edit/CoEditPane.tsx",
+        "src/features/code/views/co-edit/SharedFilesView.browser.test.tsx",
+        "src/features/code/views/co-edit/SharedFilesView.tsx",
+        "src/features/code/views/co-edit/people-api.ts",
+        "src/mocks/co-editing.mock.ts"
+      ],
+      "scope": null
+    },
+    {
+      "name": "lint-packages",
+      "selected": true,
+      "reasons": [
+        "packages/ui/src/Code/CodeEditor/CodeEditor.tsx",
+        "packages/ui/src/Code/CodeEditor/collab-engine.ts",
+        "packages/ui/src/Code/CodeEditor/collab-types.ts",
+        "packages/ui/src/Code/CodeEditor/collab-view.ts",
+        "packages/ui/src/Code/CodeEditor/collab.ts",
+        "packages/ui/src/code.ts",
+        "packages/ui/src/types.ts",
+        "src/api/contract/co-editing.ts",
+        "src/api/worker/http/co-editing.ts",
+        "src/api/worker/mock/co-editing.ts",
+        "src/copy/en/coEditing.ts",
+        "src/copy/es/coEditing.ts",
+        "src/copy/pt/coEditing.ts",
+        "src/mocks/co-editing.mock.ts"
+      ],
+      "scope": null
+    },
+    {
+      "name": "lint-server",
+      "selected": true,
+      "reasons": [
+        "packages/ui/src/Code/CodeEditor/collab-engine.ts",
+        "packages/ui/src/Code/CodeEditor/collab-types.ts",
+        "packages/ui/src/code.ts",
+        "server/features/co-editing/e2e-server.ts",
+        "server/features/co-editing/inboxes.ts",
+        "server/features/co-editing/module.ts",
+        "server/features/co-editing/people-api.ts",
+        "server/features/co-editing/people-fanout.ts",
+        "server/features/co-editing/people-live.ts",
+        "server/features/co-editing/people-mutants.ts",
+        "server/features/co-editing/people-routes.ts",
+        "server/features/co-editing/people-views.ts",
+        "server/features/co-editing/people.ts",
+        "server/features/co-editing/service.ts",
+        "server/features/co-editing/shared-core.ts",
+        "server/features/co-editing/shared-file.ts",
+        "server/features/co-editing/tool-port.ts",
+        "server/features/co-editing/workspace.ts",
+        "src/api/contract/co-editing.ts",
+        "src/api/worker/http/co-editing.ts",
+        "src/api/worker/mock/co-editing.ts",
+        "src/mocks/co-editing.mock.ts"
+      ],
+      "scope": null
+    },
+    {
+      "name": "lint-rest",
+      "selected": true,
+      "reasons": [
+        "packages/ui/src/Code/CodeEditor/CodeEditor.tsx",
+        "packages/ui/src/Code/CodeEditor/collab-engine.ts",
+        "packages/ui/src/Code/CodeEditor/collab-types.ts",
+        "packages/ui/src/Code/CodeEditor/collab-view.ts",
+        "packages/ui/src/Code/CodeEditor/collab.ts",
+        "packages/ui/src/code.ts",
+        "packages/ui/src/types.ts",
+        "scripts/check-backend/probes/code.ts",
+        "scripts/strip-server.ts",
+        "server/features/co-editing/inboxes.ts",
+        "server/features/co-editing/module.ts",
+        "server/features/co-editing/people-api.ts",
+        "server/features/co-editing/people-fanout.ts",
+        "server/features/co-editing/people-live.ts",
+        "server/features/co-editing/people-mutants.ts",
+        "server/features/co-editing/people-routes.ts",
+        "server/features/co-editing/people-views.ts",
+        "server/features/co-editing/people.ts",
+        "server/features/co-editing/service.ts",
+        "server/features/co-editing/shared-core.ts",
+        "server/features/co-editing/shared-file.ts",
+        "server/features/co-editing/tool-port.ts",
+        "server/features/co-editing/workspace.ts",
+        "src/api/contract/co-editing.ts",
+        "src/api/worker/http/co-editing.ts",
+        "src/api/worker/mock/co-editing.ts",
+        "src/copy/en/coEditing.ts",
+        "src/copy/es/coEditing.ts",
+        "src/copy/pt/coEditing.ts",
+        "src/features/code/views/co-edit/CoEditPane.module.css",
+        "src/features/code/views/co-edit/CoEditPane.tsx",
+        "src/features/code/views/co-edit/SharedFilesView.browser.test.tsx",
+        "src/features/code/views/co-edit/SharedFilesView.tsx",
+        "src/features/code/views/co-edit/people-api.ts",
+        "src/mocks/co-editing.mock.ts",
+        "tests/browser/co-edit/collab.test.tsx",
+        "tests/browser/co-edit/pane.test.tsx",
+        "tests/e2e/co-edit/playwright.config.ts",
+        "tests/e2e/code.co-edit.spec.ts",
+        "tests/node/co-editing/people.test.ts"
+      ],
+      "scope": null
+    },
+    {
+      "name": "unit",
+      "selected": true,
+      "reasons": [
+        "vitest node + unit: the tests the change reaches",
+        "runs config/app.config.test.ts, packages/chat-ui/src/AppCard/AppCard.test.tsx, packages/chat-ui/src/AudioPlayer/AudioPlayer.test.tsx and 891 more"
+      ],
+      "scope": "894 files"
+    },
+    {
+      "name": "server",
+      "selected": true,
+      "reasons": [
+        "vitest server: the tests the change reaches",
+        "runs server/core/db/dialect.test.ts, server/core/db/dual.test.ts, server/core/db/migrate.test.ts and 131 more"
+      ],
+      "scope": null
+    },
+    {
+      "name": "browser-chromium",
+      "selected": true,
+      "reasons": [
+        "vitest browser: the tests the change reaches",
+        "runs packages/chat-ui/src/chat-kit.browser.test.tsx, packages/ui/src/Apps/AppCodeFrame/AppCodeFrame.browser.test.tsx, packages/ui/src/Avatar/Avatar.browser.test.tsx and 50 more"
+      ],
+      "scope": null
+    },
+    {
+      "name": "backend",
+      "selected": true,
+      "reasons": [
+        "scripts/check-backend/probes/code.ts",
+        "src/api/contract/co-editing.ts",
+        "src/api/worker/http/co-editing.ts",
+        "src/api/worker/mock/co-editing.ts",
+        "src/mocks/co-editing.mock.ts"
+      ],
+      "scope": null
+    },
+    {
+      "name": "e2e-chromium-*",
+      "selected": true,
+      "reasons": [
+        "every spec"
+      ],
+      "scope": "all"
+    },
+    {
+      "name": "e2e-gallery-*",
+      "selected": true,
+      "reasons": [
+        "every spec"
+      ],
+      "scope": "all"
+    },
+    {
+      "name": "generators-*",
+      "selected": true,
+      "reasons": [
+        "packages/ui/src/types.ts",
+        "src/api/contract/co-editing.ts",
+        "src/api/worker/http/co-editing.ts",
+        "src/api/worker/mock/co-editing.ts",
+        "src/mocks/co-editing.mock.ts"
+      ],
+      "scope": null
+    },
+    {
+      "name": "capabilities-*",
+      "selected": false,
+      "reasons": [
+        "not reached: it reads the capability switches, or a group’s tests"
+      ],
+      "scope": null
+    },
+    {
+      "name": "bundles",
+      "selected": true,
+      "reasons": [
+        "packages/ui/src/Code/CodeEditor/CodeEditor.tsx",
+        "packages/ui/src/Code/CodeEditor/collab-engine.ts",
+        "packages/ui/src/Code/CodeEditor/collab-view.ts",
+        "packages/ui/src/Code/CodeEditor/collab.ts",
+        "packages/ui/src/code.ts",
+        "packages/ui/src/types.ts",
+        "src/api/contract/co-editing.ts",
+        "src/api/worker/http/co-editing.ts",
+        "src/api/worker/mock/co-editing.ts",
+        "src/copy/en/coEditing.ts",
+        "src/copy/es/coEditing.ts",
+        "src/copy/pt/coEditing.ts",
+        "src/features/code/views/co-edit/CoEditPane.module.css",
+        "src/features/code/views/co-edit/CoEditPane.tsx",
+        "src/features/code/views/co-edit/SharedFilesView.tsx",
+        "src/features/code/views/co-edit/people-api.ts",
+        "src/mocks/co-editing.mock.ts"
+      ],
+      "scope": null
+    },
+    {
+      "name": "vitals",
+      "selected": true,
+      "reasons": [
+        "packages/ui/src/Code/CodeEditor/CodeEditor.tsx",
+        "packages/ui/src/Code/CodeEditor/collab-engine.ts",
+        "packages/ui/src/Code/CodeEditor/collab-view.ts",
+        "packages/ui/src/Code/CodeEditor/collab.ts",
+        "packages/ui/src/code.ts",
+        "packages/ui/src/types.ts",
+        "src/api/contract/co-editing.ts",
+        "src/api/worker/http/co-editing.ts",
+        "src/api/worker/mock/co-editing.ts",
+        "src/copy/en/coEditing.ts",
+        "src/copy/es/coEditing.ts",
+        "src/copy/pt/coEditing.ts",
+        "src/features/code/views/co-edit/CoEditPane.module.css",
+        "src/features/code/views/co-edit/CoEditPane.tsx",
+        "src/features/code/views/co-edit/SharedFilesView.tsx",
+        "src/features/code/views/co-edit/people-api.ts",
+        "src/mocks/co-editing.mock.ts"
+      ],
+      "scope": null
+    },
+    {
+      "name": "rebrand",
+      "selected": true,
+      "reasons": [
+        "tests/e2e/boot.spec.ts (selected)",
+        "tests/e2e/gallery/brand.spec.ts (selected)",
+        "tests/e2e/gallery/code-csp.spec.ts (selected)",
+        "tests/e2e/gallery/gallery.spec.ts (selected)",
+        "tests/e2e/gallery/settle.spec.ts (selected)",
+        "tests/e2e/gallery/three-d-csp.spec.ts (selected)",
+        "tests/e2e/gallery/tune.spec.ts (selected)",
+        "tests/e2e/rebrand/rebrand.spec.ts (selected)"
+      ],
+      "scope": null
+    },
+    {
+      "name": "rust",
+      "selected": false,
+      "reasons": [
+        "not reached: it reads the cargo crates and the tool-host conformance"
+      ],
+      "scope": null
+    },
+    {
+      "name": "windows",
+      "selected": false,
+      "reasons": [
+        "not reached: it reads the tool host, ConPTY, Job Objects and Rust"
+      ],
+      "scope": null
+    },
+    {
+      "name": "secrets",
+      "selected": true,
+      "reasons": [
+        "the new commits (gitleaks reads the history)"
+      ],
+      "scope": null
+    }
+  ],
+  "waveOnly": [
+    "e2e-cross-*",
+    "e2e-cross-gallery-*",
+    "e2e-visual",
+    "browser-cross",
+    "macos",
+    "win-tool-host",
+    "win-cli",
+    "win-server-code"
+  ],
+  "outsideGate": []
+}

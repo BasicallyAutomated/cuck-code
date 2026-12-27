@@ -1,0 +1,7 @@
+/* TimeField: FieldBase's control, sized to a time rather than a sentence, with steady digits while stepping. */
+@layer components {
+  .input:is(input) {
+    max-inline-size: 12ch;
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,0 +1,10 @@
+# Pinned Rust toolchain (all builders: host, docker/linux-ubuntu2204, CI). Bump together with
+# RUST_TOOLCHAIN in docker/lib/toolchain.sh — the containers' pin, from which the builder image also takes
+# its default toolchain; `docker/run.sh rust-check` fails while the two differ — and only to a release at
+# least 7 days old.
+# Cross targets (e.g. the two darwin slices for universal macOS builds) are added per job, not here,
+# so a developer checkout only ever downloads the host toolchain.
+[toolchain]
+channel = "1.99.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

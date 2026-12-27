@@ -1,0 +1,86 @@
+/*
+ * ApprovalQueueRow: a list row whose title button covers the whole row (its ::after), the selection box above it.
+ * The keyboard cursor (active) takes the hover surface and an accent edge; selected rows the accent-subtle surface.
+ */
+@layer components {
+  .row {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-3);
+    align-items: flex-start;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border-inline-start: var(--cc-space-1) solid transparent;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .row:hover {
+    background: var(--cc-color-surface-hover);
+  }
+
+  .selected {
+    background: var(--cc-color-accent-subtle);
+  }
+
+  .active {
+    border-inline-start-color: var(--cc-color-accent);
+    background: var(--cc-color-surface-hover);
+  }
+
+  .check {
+    position: relative;
+
+    /* Above the title's ::after, inside the row's own stacking context (isolation). */
+    z-index: var(--cc-z-sticky);
+    display: inline-flex;
+    flex: none;
+  }
+
+  .body {
+    display: flex;
+    flex: 1 1 calc(var(--cc-space-16) * 2);
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: baseline;
+    min-inline-size: 0;
+  }
+
+  .open {
+    min-inline-size: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--cc-font-weight-semibold);
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .open::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .end {
+    display: inline-flex;
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .timer {
+    color: var(--cc-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}

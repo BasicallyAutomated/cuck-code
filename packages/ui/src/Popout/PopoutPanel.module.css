@@ -1,0 +1,92 @@
+/*
+ * A pinned Popout. Both modes sit on the drawer layer (below dialogs, popovers and toasts: a popout or a dialog
+ * opened from the page covers them). `float`: a raised card near the top-end corner until it is dragged, then at
+ * the position the script writes as --_start / --_top (inline-start and block-start offsets in px). `dock`: full
+ * height at the inline-end edge, the width of an end Sheet, a SidePanel inside.
+ */
+@layer components {
+  .float {
+    /* Written by the script while dragging (inline-start and block-start offsets in px). */
+    --_start: 0;
+    --_top: 0;
+
+    display: flex;
+    position: fixed;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    z-index: var(--cc-z-drawer);
+    box-sizing: border-box;
+    inset-block-start: calc(var(--cc-space-16) + env(safe-area-inset-top, 0));
+    inset-inline-end: var(--cc-space-6);
+    inline-size: min(calc(var(--cc-layout-sidebar-width) * 1.5), calc(100vw - var(--cc-space-8)));
+    max-block-size: calc(100dvh - var(--cc-space-8));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--cc-space-3);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-panel);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-lg);
+  }
+
+  .placed {
+    inset-block-start: var(--_top);
+    inset-inline: var(--_start) auto;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .bar:active {
+    cursor: grabbing;
+  }
+
+  .title {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+  }
+
+  .body {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .footer {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--cc-space-2);
+  }
+
+  .dock {
+    position: fixed;
+    z-index: var(--cc-z-drawer);
+    box-sizing: border-box;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: min(calc(var(--cc-layout-sidebar-width) * 1.5), calc(100vw - var(--cc-layout-touch-target)));
+    padding-block: env(safe-area-inset-top, 0) env(safe-area-inset-bottom, 0);
+    border-inline-start: thin solid var(--cc-color-border);
+    background-color: var(--cc-color-bg);
+    box-shadow: var(--cc-shadow-lg);
+  }
+}

@@ -1,0 +1,241 @@
+/*
+ * CommandPalette: a raised panel near the top of the window (the eye lands where the search starts, and the
+ * list grows downwards without moving the field), with the search row, the status/empty line, the scrolling
+ * list and a quiet footer of key hints. Items take the shared `item` palette from pressable.module.css; the
+ * highlighted one (Base UI `data-highlighted`, the active descendant) adds the accent tick, so the cue is never
+ * colour alone.
+ */
+@layer components {
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--cc-z-overlay);
+    background-color: var(--cc-color-overlay);
+    transition-property: opacity;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .backdrop[data-starting-style],
+  .backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  .popup {
+    display: flex;
+    position: fixed;
+    flex-direction: column;
+    z-index: var(--cc-z-overlay);
+    box-sizing: border-box;
+    inset-block-start: calc(env(safe-area-inset-top, 0) + var(--cc-space-16) * 1.5);
+    inset-inline-start: 50%;
+    inline-size: min(calc(var(--cc-layout-content-max-width) * 0.75), calc(100vw - var(--cc-space-8)));
+    max-block-size: calc(
+      100dvh - var(--cc-space-16) * 1.5 - var(--cc-space-8) - env(safe-area-inset-top, 0) -
+        env(safe-area-inset-bottom, 0)
+    );
+    overflow: hidden;
+
+    /* Elevation, not an edge: the transparent hairline only shows in forced colors. */
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-panel);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-lg);
+    transform-origin: top center;
+    translate: -50% 0;
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-emphasized);
+  }
+
+  .popup:dir(rtl) {
+    translate: 50% 0;
+  }
+
+  .popup:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  /* Phones: the panel spans the width at the top, clear of the status bar. */
+  :global([data-layout='compact']) .popup {
+    inset-block-start: calc(env(safe-area-inset-top, 0) + var(--cc-space-4));
+    max-block-size: calc(100dvh - var(--cc-space-8) - env(safe-area-inset-top, 0) - env(safe-area-inset-bottom, 0));
+  }
+
+  .search {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--cc-space-2);
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-4) var(--cc-space-2);
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .search-icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  /* The field is the panel's headline: no box of its own, the focus ring drawn inside the row. */
+  .input {
+    flex: 1 1 auto;
+    padding-inline: var(--cc-space-1);
+    border-color: transparent;
+    background-color: transparent;
+    font-size: var(--cc-font-size-lg);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .input:focus-visible {
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    padding-inline: var(--cc-space-4);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .status:not(:empty) {
+    padding-block: var(--cc-space-3);
+  }
+
+  .empty {
+    padding-inline: var(--cc-space-4);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .empty:not(:empty) {
+    padding-block: var(--cc-space-6);
+    text-align: center;
+  }
+
+  .list {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--cc-space-2);
+    scroll-padding-block: var(--cc-space-2);
+  }
+
+  .list:empty {
+    display: none;
+  }
+
+  .group + .group {
+    margin-block-start: var(--cc-space-2);
+  }
+
+  .group-label {
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+    letter-spacing: var(--cc-letter-spacing-wide);
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-3);
+    padding-block: var(--cc-space-1_5);
+    padding-inline: var(--cc-space-3);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .item[data-highlighted]::before {
+    position: absolute;
+    inset-block: 30%;
+    inset-inline-start: var(--cc-space-1);
+    inline-size: var(--cc-focus-ring-width);
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-accent);
+    content: '';
+  }
+
+  .item[data-disabled] {
+    color: var(--cc-color-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  .item-icon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--cc-icon-size-sm);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .item-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .item-title {
+    overflow-wrap: anywhere;
+  }
+
+  .item-hint {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .footer {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--cc-space-4);
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-4);
+    border-block-start: thin solid var(--cc-color-border);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .hint {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+  }
+
+  /* Touch has no arrow keys: the hints would only take room. */
+  @media (pointer: coarse) {
+    .footer {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .item[data-highlighted] {
+      border-color: var(--cc-color-accent);
+      background-color: var(--cc-color-accent);
+      color: var(--cc-color-accent-fg);
+      forced-color-adjust: none;
+    }
+
+    .item[data-highlighted] * {
+      color: inherit;
+    }
+  }
+}

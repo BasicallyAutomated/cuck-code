@@ -1,0 +1,50 @@
+/*
+ * PushToTalkButton: a large accent disc (the primary palette paints it and its states), with a soft ring behind it
+ * that grows with the voice while held (--_level, 0…1). Pressing must not select text or start a native drag.
+ */
+@layer components {
+  .wrap {
+    --_size: calc(var(--cc-layout-touch-target) * 1.75);
+
+    display: inline-grid;
+    position: relative;
+    place-items: center;
+    inline-size: calc(var(--_size) + var(--cc-space-6));
+    block-size: calc(var(--_size) + var(--cc-space-6));
+  }
+
+  .ring {
+    --_level: 0;
+
+    position: absolute;
+    inset: var(--cc-space-3);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-accent-subtle);
+    scale: 1;
+    opacity: 0;
+    transition:
+      opacity var(--cc-duration-base) var(--cc-easing-standard),
+      scale var(--cc-duration-fast) var(--cc-easing-standard);
+  }
+
+  .wrap[data-active] .ring {
+    scale: calc(1 + var(--_level) * 0.35);
+    opacity: 1;
+  }
+
+  .button {
+    display: inline-grid;
+    position: relative;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border-radius: var(--cc-radius-full);
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  :root[data-reduced-motion='true'] .wrap[data-active] .ring {
+    scale: 1.15;
+  }
+}

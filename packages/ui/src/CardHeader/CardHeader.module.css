@@ -1,0 +1,89 @@
+/*
+ * CardHeader: the icon tile, a text column that takes the room (eyebrow; title row with the badges, wrapping;
+ * subtitle; status), then the trailing slot, which wraps under the text on a narrow card. Tokens only.
+ */
+@layer components {
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3);
+    align-items: flex-start;
+    min-inline-size: 0;
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 calc(var(--cc-space-16) * 2);
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .eyebrow {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+    justify-content: space-between;
+    min-inline-size: 0;
+  }
+
+  /* A title that is not a heading: the weight of one, at the header's size. */
+  .title {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .title.sm {
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .title.md {
+    font-size: var(--cc-font-size-lg);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .title.lg {
+    font-size: var(--cc-font-size-xl);
+    line-height: var(--cc-line-height-xl);
+  }
+
+  .badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    align-items: center;
+  }
+
+  .subtitle {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .open {
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .open:hover {
+    text-decoration: underline;
+  }
+
+  .trailing {
+    display: flex;
+    flex: none;
+    gap: var(--cc-space-2);
+    align-items: center;
+  }
+}

@@ -1,0 +1,33 @@
+@layer components {
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    min-inline-size: 0;
+  }
+
+  /* Flush with the card below it: heading and rows share one edge. */
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+  }
+
+  .description {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /* The rows float as one soft card (no visible edge; the transparent hairline outlines it in forced colors). */
+  .rows {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-sm);
+  }
+}

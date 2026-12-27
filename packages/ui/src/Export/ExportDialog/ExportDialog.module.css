@@ -1,0 +1,28 @@
+/* ExportDialog: the format, then what to include, then the content's state, in one column. */
+@layer components {
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-5);
+  }
+
+  .status {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+  }
+
+  .status-text {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .failure {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+}

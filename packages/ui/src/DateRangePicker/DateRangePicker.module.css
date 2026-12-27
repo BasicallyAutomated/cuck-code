@@ -1,0 +1,34 @@
+/*
+ * DateRangePicker: the start and end fields side by side, each with its small label above; the calendar button
+ * sits inside the end field. On a narrow screen (or at 200% text) the fields wrap under each other.
+ */
+@layer components {
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2) var(--cc-space-3);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .part {
+    display: grid;
+    flex: 1 1 8rem;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .part-label {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  /* Holds an input (and, in the end field, the calendar button inside its inline end). */
+  .slot {
+    display: flex;
+    position: relative;
+    min-inline-size: 0;
+  }
+}

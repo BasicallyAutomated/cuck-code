@@ -1,0 +1,39 @@
+/*
+ * CallControls: round buttons in a wrapping row (the pressable palettes paint them and their states); leave is a
+ * wider pill so it is told apart by shape as well as colour.
+ */
+@layer components {
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sm {
+    gap: var(--cc-space-1);
+  }
+
+  .control {
+    display: inline-grid;
+    place-items: center;
+    inline-size: calc(var(--cc-layout-touch-target) * 1.25);
+    block-size: calc(var(--cc-layout-touch-target) * 1.25);
+    border-radius: var(--cc-radius-full);
+  }
+
+  .sm .control {
+    inline-size: var(--cc-layout-touch-target);
+    block-size: var(--cc-layout-touch-target);
+  }
+
+  .leave {
+    inline-size: calc(var(--cc-layout-touch-target) * 1.75);
+    border-radius: var(--cc-radius-pill);
+  }
+
+  .sm .leave {
+    inline-size: calc(var(--cc-layout-touch-target) * 1.5);
+  }
+}

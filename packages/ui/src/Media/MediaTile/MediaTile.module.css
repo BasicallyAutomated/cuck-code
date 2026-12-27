@@ -1,0 +1,92 @@
+/*
+ * MediaTile: a card (hairline, rounded) with the preview on top and two quiet lines under it. The open control's
+ * hit area stretches over the whole tile (::after); the actions come after it in the DOM, so they paint above it.
+ */
+@layer components {
+  .tile {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--cc-space-2);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface);
+    color: var(--cc-color-fg);
+  }
+
+  .preview {
+    display: grid;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--cc-radius-control);
+  }
+
+  .image {
+    --_aspect: 1;
+
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: var(--_aspect);
+    object-fit: cover;
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .play {
+    display: grid;
+    position: absolute;
+    place-items: center;
+    place-self: center;
+    inline-size: var(--cc-space-10);
+    block-size: var(--cc-space-10);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-overlay);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .open {
+    position: static;
+    text-align: start;
+  }
+
+  .open::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--cc-radius-container);
+    content: '';
+  }
+
+  .caption {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .actions {
+    position: absolute;
+    inset-block-start: var(--cc-space-3);
+    inset-inline-end: var(--cc-space-3);
+    border-radius: var(--cc-radius-control);
+    background-color: var(--cc-color-surface-raised);
+  }
+}

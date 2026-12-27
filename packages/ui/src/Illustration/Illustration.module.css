@@ -1,0 +1,60 @@
+/*
+ * Spot illustrations: a 96-unit square scaled to the size step, drawn with the icon pen a touch heavier (spots are
+ * seen larger than glyphs) and with non-scaling strokes, so the line weight is the same at every size.
+ */
+@layer components {
+  .illustration {
+    display: block;
+    flex: none;
+    block-size: auto;
+    aspect-ratio: 1;
+    overflow: visible;
+    color: var(--cc-color-fg);
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: calc(var(--cc-icon-stroke) * 1.25);
+  }
+
+  .illustration path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* The iris: the red thread, filled. */
+  .accent {
+    fill: var(--cc-color-motif);
+    stroke: var(--cc-color-motif);
+  }
+
+  /* A tonal shape: the ink at a low opacity, as a flat fill (no line). */
+  .tone {
+    fill: currentcolor;
+    fill-opacity: 0.1;
+    stroke: none;
+  }
+
+  @media (forced-colors: active) {
+    .accent {
+      fill: currentcolor;
+      stroke: currentcolor;
+    }
+
+    .tone {
+      fill: none;
+      stroke: currentcolor;
+    }
+  }
+
+  .sm {
+    inline-size: var(--cc-space-16);
+  }
+
+  .md {
+    inline-size: calc(var(--cc-space-16) * 1.5);
+  }
+
+  .lg {
+    inline-size: calc(var(--cc-space-16) * 2);
+  }
+}

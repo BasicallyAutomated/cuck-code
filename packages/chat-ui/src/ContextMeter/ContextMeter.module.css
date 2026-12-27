@@ -1,0 +1,40 @@
+/* ContextMeter: a compact chip (ring and share) that opens its details; the details stack the ring, the list, a note. */
+@layer components {
+  .context-meter {
+    display: inline-flex;
+  }
+
+  .trigger {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    align-items: center;
+    min-block-size: var(--cc-layout-touch-target);
+    padding-inline: var(--cc-space-1_5);
+    border-radius: var(--cc-radius-pill);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .header {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .word {
+    color: var(--cc-color-fg);
+  }
+
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: calc(var(--cc-layout-sidebar-width) * 0.75);
+  }
+
+  .note {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+  }
+}

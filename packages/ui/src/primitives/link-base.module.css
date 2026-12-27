@@ -1,0 +1,33 @@
+/* Link visuals; the focus ring comes from pressable.module.css (one ring for every interactive element). */
+@layer components {
+  .link {
+    border-radius: var(--cc-radius-inline);
+    color: var(--cc-color-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: var(--cc-space-0_5);
+    cursor: pointer;
+    transition-property: color, text-decoration-color;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-thickness: var(--cc-focus-ring-width);
+    }
+  }
+
+  /*
+   * Settings › Accessibility › Underline links (`data-underline-links`, config/personalize.ts): the hover weight all
+   * the time, so a link never depends on colour or a pointer to be found.
+   */
+  :root[data-underline-links='true'] .link {
+    text-decoration-thickness: var(--cc-focus-ring-width);
+    text-underline-offset: var(--cc-space-1);
+  }
+
+  .refused {
+    color: var(--cc-color-fg-muted);
+  }
+}

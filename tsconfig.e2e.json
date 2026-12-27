@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.e2e.tsbuildinfo",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"]
+  },
+  "include": [
+    "tests/e2e/**/*.ts",
+    "tests/vitals/**/*.ts",
+    "tests/native/**/*.ts",
+    "tests/harness/**/*.ts",
+    "scripts/check-backend/**/*.ts",
+    "scripts/mock-server/**/*.ts",
+    "src/vite-env-worker.d.ts"
+  ]
+}

@@ -1,0 +1,22 @@
+pnpm-lock.yaml
+dist/
+coverage/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/icons/
+artifacts/
+node_modules/
+*.generated.*
+.claude/
+# A verbatim Word clipboard sample (the paste sanitiser's gallery specimen): its odd markup is the point.
+src/features/dev-gallery/sample-word-paste.html
+# The project's own records (the build ledger and plans): hand-written, and left out of public release snapshots.
+LEDGER.md
+docs/design/
+docs/w0/
+# Written by brand-sync from brand/brand.config.ts (scripts/brand-default-theme.ts); its drift test pins the bytes.
+packages/ui/src/theme/default.css
+# react-virtuoso with its one patch applied: upstream's built output.
+packages/react-virtuoso/lib/
+# Two real records t2.sh wrote, kept byte for byte (server/features/fleet/merge-checks.test.ts reads them as recorded).
+server/features/fleet/testing/merge-checks/

@@ -1,0 +1,77 @@
+/*
+ * ImageOption: the picture fills the button at its shape; chosen draws an inset accent ring and a check disc at the
+ * top end (shape and icon, not colour alone). The bare palette gives the focus ring and the cursor.
+ */
+@layer components {
+  .option {
+    display: grid;
+    position: relative;
+    inline-size: 100%;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--cc-radius-container);
+  }
+
+  .option::after {
+    position: absolute;
+    inset: 0;
+    border: thin solid var(--cc-color-border);
+    border-radius: inherit;
+    content: '';
+    pointer-events: none;
+  }
+
+  .selected::after {
+    border: var(--cc-space-1) solid var(--cc-color-accent);
+  }
+
+  .image {
+    --_aspect: 1;
+
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: var(--_aspect);
+    object-fit: cover;
+    background-color: var(--cc-color-surface-sunken);
+    transition: scale var(--cc-duration-base) var(--cc-easing-standard);
+  }
+
+  .option:hover .image {
+    scale: 1.02;
+  }
+
+  .check {
+    display: grid;
+    position: absolute;
+    place-items: center;
+    inset-block-start: var(--cc-space-2);
+    inset-inline-end: var(--cc-space-2);
+    inline-size: var(--cc-space-6);
+    block-size: var(--cc-space-6);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .badge {
+    position: absolute;
+    inset-block-end: var(--cc-space-2);
+    inset-inline-start: var(--cc-space-2);
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  :root[data-reduced-motion='true'] .image {
+    transition: none;
+  }
+
+  :root[data-reduced-motion='true'] .option:hover .image {
+    scale: 1;
+  }
+}

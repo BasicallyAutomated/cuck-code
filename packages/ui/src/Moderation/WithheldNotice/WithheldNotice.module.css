@@ -1,0 +1,29 @@
+/* WithheldNotice: a quiet dashed frame (nothing is inside it), the icon at the start; tokens only. */
+@layer components {
+  .withheld {
+    display: flex;
+    gap: var(--cc-space-3);
+    align-items: flex-start;
+    min-inline-size: 0;
+    padding: var(--cc-space-3);
+    border: thin dashed var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    padding-block-start: var(--cc-space-0_5);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+}

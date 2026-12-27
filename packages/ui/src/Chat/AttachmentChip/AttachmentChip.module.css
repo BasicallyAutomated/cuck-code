@@ -1,0 +1,90 @@
+/*
+ * AttachmentChip: a raised chip with a hairline edge (like a secondary control) holding the thumb, the name over
+ * one detail line and the actions. Upload progress is a thin bar along the chip's bottom edge; a failure turns the
+ * edge and the detail line to the danger tone (the icon and the words carry it too).
+ */
+@layer components {
+  .attachment-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    inline-size: calc(var(--cc-layout-sidebar-width) * 0.9);
+    max-inline-size: 100%;
+    padding: var(--cc-space-1_5);
+    padding-inline-end: var(--cc-space-1);
+    overflow: hidden;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+  }
+
+  .failed {
+    border-color: var(--cc-color-danger);
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .name {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .details,
+  .error {
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .details {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .error {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    color: var(--cc-color-danger);
+  }
+
+  .progress {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+  }
+
+  .track {
+    block-size: var(--cc-focus-ring-width);
+    overflow: hidden;
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  .indicator {
+    block-size: 100%;
+    background-color: var(--cc-color-accent);
+    transition-property: inline-size;
+    transition-duration: var(--cc-duration-base);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  @media (forced-colors: active) {
+    .indicator {
+      background-color: var(--cc-color-fg);
+    }
+  }
+}

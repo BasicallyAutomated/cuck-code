@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "remote",
+  "description": "A server instead of this computer (src/remote.rs, docs/recipes/connect-the-desktop-app-to-a-server.md): read which one the window is on, read a server's certificate fingerprint, sign in to a server (the password goes to a short-lived Node process's stdin and is never stored; the server's session cookie is kept in an owner-only file), and go back to this computer. The window keeps its own page: no remote origin gets IPC. With local mode off every command answers not-enabled. Desktop only. Every change here must update tests/acl.snapshot (cargo test --test acl).",
+  "windows": ["main"],
+  "platforms": ["linux", "macOS", "windows"],
+  "permissions": ["allow-remote-status", "allow-remote-probe", "allow-remote-connect", "allow-remote-disconnect"]
+}

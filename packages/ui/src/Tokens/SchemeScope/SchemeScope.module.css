@@ -1,0 +1,21 @@
+/*
+ * One scheme for the subtree: `color-scheme` makes every light-dark() colour token inside resolve to it. The scope
+ * paints that scheme's page, ink and quiet edge, so it reads as a small window onto that theme.
+ */
+@layer components {
+  .scheme-scope {
+    min-inline-size: 0;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-bg);
+    color: var(--cc-color-fg);
+  }
+
+  .light {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+}

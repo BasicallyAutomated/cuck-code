@@ -1,0 +1,242 @@
+/** Portuguese: the `lab` module of the English catalog, translated (same keys; standard naming style). */
+import type { Catalog } from '../en/index.ts';
+import type { Translation } from '../types.ts';
+
+export const lab = {
+  /** Lab › Models › Evaluations and Learned routing (A4b.10). */
+  evaluations: {
+    title: 'Avaliações',
+    description:
+      'Tarefas padrão de programação e automação, cada uma com sua verificação, executadas quando você pede: para os modelos que entraram ou mudaram de lugar nas cadeias ou na escada, ou para todos. Salvar uma cadeia nunca as executa sozinho. Um modelo que pontua abaixo da pontuação de confiança fica retido: o roteador não o usa até você aceitá-lo.',
+    regionLabel: 'Avaliações de modelos',
+    errorTitle: 'Não foi possível carregar as avaliações',
+    empty: {
+      title: 'Nenhuma avaliação foi executada ainda',
+      description:
+        'O conjunto é executado quando você avalia os modelos que mudaram de lugar nas cadeias ou na escada, ou quando você o executa.',
+    },
+    modelTitle: '{model} ({id})',
+    suite: 'Conjunto {version}: {count} tarefas',
+    runAll: 'Executar agora',
+    runQueued: 'As avaliações estão na fila',
+    pending: {
+      title: 'Modelos sem avaliação no novo lugar: {count}',
+      models: 'Mudaram de lugar desde a última avaliação: {models}',
+      estimate:
+        'Avaliá-los executa o conjunto com as chaves das suas contas: até {calls} chamadas a modelos ({perModel} por modelo). Salvar uma cadeia nunca o executa sozinho.',
+      autoRun: 'Este servidor também o executa sozinho quando uma cadeia ou a escada é salva.',
+      run: 'Avaliar estes modelos',
+      queued: 'Os modelos que mudaram de lugar estão na fila para avaliação',
+    },
+    runFailed: 'As avaliações não entraram na fila',
+    accept: 'Aceitar',
+    accepted: 'De confiança outra vez: o roteador pode usá-lo',
+    acceptFailed: 'O modelo não foi aceito',
+    status: {
+      trusted: 'De confiança',
+      held: 'Retido',
+    },
+    acceptedByPerson: 'Aceito por uma pessoa',
+    heldNote: 'Não é roteado até uma pessoa aceitá-lo',
+    score: 'Pontuação {score}',
+    baseline: 'Pontuação de confiança {score}',
+    floor: 'Nenhum modelo de confiança no seu nível: precisa de {score}',
+    runs: 'Execuções recentes',
+    runState: {
+      running: 'Em andamento',
+      done: 'Concluída',
+      failed: 'Falhou',
+    },
+    trigger: {
+      chainChanged: 'Uma cadeia mudou',
+      ladderChanged: 'A escada mudou',
+      catalogueChanged: 'O modelo ou o conjunto mudou',
+      newModel: 'Um modelo novo',
+      manual: 'Executada por uma pessoa',
+    },
+    failedTasks: 'Falharam: {tasks}',
+    passed: '{passed} de {total} tarefas aprovadas',
+    learned: {
+      title: 'Roteamento aprendido',
+      description:
+        'Como cada entrada da escada se saiu em cada tipo de tarefa. O verificador passar ou uma pessoa aceitar o trabalho é um acerto; o verificador falhar ou o trabalho ser desfeito, uma falha. Um tipo sem tarefas ainda não tem taxa.',
+      regionLabel: 'Roteamento aprendido',
+      errorTitle: 'Não foi possível carregar o roteamento aprendido',
+      empty: {
+        title: 'Ainda não há resultados',
+        description: 'As taxas aparecem quando as tarefas da escada forem verificadas, aceitas ou desfeitas.',
+      },
+      kindOn: 'Tarefas {kind} com {model}',
+      rate: '{rate} de {tasks} tarefas',
+      cost: '{cost} gastos',
+      unpriced: '{count} sem preço',
+      starts: 'Onde começa a próxima tarefa',
+      startsAt: '{kind}: começa em {entry}',
+      noStart: '{kind}: ainda não há evidência suficiente, o roteador decide',
+      bar: 'Uma entrada começa um tipo de tarefa quando chega a {threshold} em pelo menos {count} tarefas.',
+      held: 'Modelos retidos, fora da escada: {models}',
+    },
+  },
+  navLabel: 'Seções do Laboratório',
+  views: {
+    traces: 'Rastros',
+    experiments: 'Experimentos',
+    evals: 'Avaliações',
+    compare: 'Comparar',
+    platform: 'Plataforma',
+  },
+  viewDescriptions: {
+    traces: 'Latência, erros e cada solicitação que o assistente atendeu',
+    experiments: 'O que está sendo testado e até onde foi implantado',
+    evals: 'Conjuntos de testes para executar antes de alterar qualquer coisa',
+    compare: 'Um mesmo prompt, dois ou três modelos lado a lado',
+    platform: 'Flags remotas, eventos de análise e tours',
+  },
+  errorTitle: 'Não foi possível carregar o Laboratório',
+  regions: {
+    traces: 'Dados de rastros',
+    experiments: 'Lista de experimentos',
+    evals: 'Conjuntos de testes',
+  },
+  empty: {
+    title: 'Ainda não há nada no Laboratório',
+    description: 'Os rastros, experimentos e conjuntos de testes ficarão aqui quando houver algo para investigar.',
+  },
+  summary: 'Atualizado {time}',
+  none: {
+    title: 'Não há nada no Laboratório',
+    description: 'As ferramentas de IA deste app estão em outros lugares.',
+  },
+  denied: {
+    title: 'O Laboratório não está aberto para você',
+    description: 'O Laboratório não está disponível neste aplicativo no momento.',
+  },
+  accessErrorTitle: 'Não foi possível verificar seu acesso ao Laboratório',
+  back: 'Todas as seções do Laboratório',
+  investigate: {
+    tracesTitle: 'Rastros recentes',
+    tracesDescription: 'Cada solicitação que o assistente atendeu, da mais recente para a mais antiga.',
+    tracesTable: 'Lista de rastros',
+    search: {
+      label: 'Pesquisar rastros',
+      placeholder: 'Pesquise solicitações ou modelos',
+    },
+    statusFilter: 'Status',
+    filter: {
+      all: 'Todos',
+      ok: 'OK',
+      slow: 'Lentos',
+      error: 'Erros',
+    },
+    shown: {
+      one: '{count} rastro',
+      other: '{count} rastros',
+    },
+    columns: {
+      request: 'Solicitação',
+      model: 'Modelo',
+      status: 'Status',
+      latency: 'Latência',
+      tokens: 'Tokens',
+      started: 'Início',
+    },
+    status: {
+      ok: 'OK',
+      slow: 'Lento',
+      error: 'Erro',
+    },
+    noMatch: {
+      title: 'Nenhum rastro corresponde',
+      description: 'Tente outra pesquisa ou outro status.',
+    },
+  },
+  manage: {
+    status: {
+      draft: 'Rascunho',
+      running: 'Em andamento',
+      paused: 'Pausado',
+      complete: 'Concluído',
+    },
+    serving: 'Tráfego atendido',
+    rollout: 'Implantação',
+    owner: 'Responsável',
+    updated: 'Atualizado',
+    saveFailed: 'O experimento não foi atualizado',
+    empty: {
+      title: 'Ainda não há experimentos',
+      description: 'Os experimentos que você configurar aparecerão aqui.',
+    },
+  },
+  test: {
+    cases: {
+      one: '{count} caso',
+      other: '{count} casos',
+    },
+    run: 'Executar o conjunto',
+    neverRun: 'Ainda não executado',
+    lastRun: 'Última execução {time} · levou {duration}',
+    passing: 'Aprovado',
+    results: {
+      passed: '{count} aprovados',
+      failed: '{count} com falha',
+      skipped: '{count} ignorados',
+    },
+    showResults: 'Mostrar os resultados',
+    hideResults: 'Ocultar os resultados',
+    caseStatus: {
+      passed: 'Aprovado',
+      failed: 'Falhou',
+      skipped: 'Ignorado',
+    },
+    finished: '{suite} terminou: {passed} aprovados, {failed} com falha',
+    runFailed: 'Não foi possível executar o conjunto',
+    empty: {
+      title: 'Ainda não há conjuntos de testes',
+      description: 'Os conjuntos de casos de teste que você adicionar aparecerão aqui.',
+    },
+  },
+  compare: {
+    description:
+      'Pergunte uma vez e leia lado a lado as respostas de dois ou três modelos. Nada disto é salvo no seu histórico.',
+    formLabel: 'Comparação',
+    prompt: {
+      label: 'Prompt',
+      placeholder: 'Pergunte algo para comparar as respostas…',
+      required: 'Digite um prompt para comparar',
+    },
+    models: {
+      label: 'Modelos',
+      description: 'Escolha dois ou três.',
+      option: '{model}',
+      unavailable: '{model} (indisponível)',
+      count: 'Escolha dois ou três modelos',
+      regionLabel: 'Modelos para comparar',
+      errorTitle: 'Não foi possível carregar os modelos',
+      empty: {
+        title: 'Não há modelos para comparar',
+        description: 'Aqui aparecerão os modelos que você pode usar.',
+      },
+    },
+    run: 'Comparar',
+    stopAll: 'Parar tudo',
+    reset: 'Nova comparação',
+    resultsLabel: 'Respostas lado a lado',
+    stop: 'Parar {model}',
+    columnActions: 'Ações de {model}',
+    status: {
+      starting: 'Iniciando',
+      streaming: 'Escrevendo',
+      done: 'Concluído',
+      stopped: 'Interrompido',
+      error: 'Falhou',
+    },
+    waiting: 'Aguardando as primeiras palavras…',
+    stoppedEmpty: 'Foi interrompido antes de responder.',
+    tokens: {
+      one: '{count} token',
+      other: '{count} tokens',
+    },
+    took: 'Levou {duration}',
+    finished: 'Comparação concluída',
+  },
+} as const satisfies Translation<Catalog['lab']>;

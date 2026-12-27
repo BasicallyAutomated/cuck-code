@@ -1,0 +1,6 @@
+/* ElapsedTime: digits that do not jump as they tick. */
+@layer components {
+  .time {
+    font-variant-numeric: tabular-nums;
+  }
+}

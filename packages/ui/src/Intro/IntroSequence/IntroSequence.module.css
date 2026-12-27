@@ -1,0 +1,8 @@
+/* The sequence is the splash's positioned container: the splash covers exactly the UI it introduces. */
+@layer components {
+  .sequence {
+    position: relative;
+    isolation: isolate;
+    block-size: 100%;
+  }
+}

@@ -1,0 +1,26 @@
+/* ReportReceipt: the tile beside the text, the next steps as a numbered list; tokens only. */
+@layer components {
+  .receipt {
+    display: flex;
+    gap: var(--cc-space-3);
+    align-items: flex-start;
+    min-inline-size: 0;
+  }
+
+  .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding-inline-start: var(--cc-space-5);
+    color: var(--cc-color-fg-muted);
+  }
+}

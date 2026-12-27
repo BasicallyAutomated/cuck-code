@@ -1,0 +1,38 @@
+/* PrintToolbar: on screen only; it never prints. */
+@layer components {
+  .toolbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--cc-z-sticky);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3);
+    align-items: center;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-4);
+    border-block-end: thin solid var(--cc-color-border);
+    background-color: var(--cc-color-surface);
+  }
+
+  .hint {
+    flex: 1 1 0;
+    min-inline-size: 12em;
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    margin-inline-start: auto;
+  }
+
+  @media print {
+    .toolbar {
+      display: none;
+    }
+  }
+}

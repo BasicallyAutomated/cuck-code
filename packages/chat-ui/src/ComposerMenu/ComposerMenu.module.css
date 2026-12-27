@@ -1,0 +1,255 @@
+/*
+ * ComposerMenu: a quiet trigger (the options glyph, the model's short name on wide layouts, a small accent dot when a
+ * setting is changed) and a list of rows in sections divided by a hairline. Rows are at least one list-row tall;
+ * labels on the inline start, values and switches at the inline end. On the compact layout the list sits in the
+ * library's bottom sheet and its rows grow to the touch target.
+ */
+@layer components {
+  .trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    min-block-size: var(--cc-icon-size-lg);
+    min-inline-size: 0;
+    max-inline-size: calc(var(--cc-layout-sidebar-width) / 2);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .compact {
+    min-inline-size: var(--cc-layout-touch-target);
+    min-block-size: var(--cc-layout-touch-target);
+    justify-content: center;
+    padding-inline: var(--cc-space-1);
+  }
+
+  .glyph {
+    display: inline-flex;
+    position: relative;
+    flex: none;
+  }
+
+  .dot {
+    position: absolute;
+    inset-block-start: calc(var(--cc-space-0_5) * -1);
+    inset-inline-end: calc(var(--cc-space-0_5) * -1);
+    inline-size: var(--cc-space-1_5);
+    block-size: var(--cc-space-1_5);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-accent);
+    box-shadow: 0 0 0 var(--cc-space-0_5) var(--cc-color-surface-raised);
+  }
+
+  .model {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    inline-size: calc(var(--cc-layout-sidebar-width) + var(--cc-space-8));
+    max-inline-size: 100%;
+    max-block-size: 70vh;
+    overflow-y: auto;
+  }
+
+  .sheet {
+    inline-size: auto;
+    max-block-size: none;
+  }
+
+  .context {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border-block-end: thin solid var(--cc-color-border);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .context-value {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    padding-block: var(--cc-space-1);
+  }
+
+  .section + .section {
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  .slot {
+    display: contents;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .drill,
+  .option {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--cc-layout-min-row);
+    padding-inline: var(--cc-space-3);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    text-align: start;
+  }
+
+  .label {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .value {
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chevron,
+  .icon,
+  .check {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .check {
+    inline-size: var(--cc-icon-size-sm);
+    color: var(--cc-color-accent);
+  }
+
+  .field {
+    justify-content: center;
+    min-block-size: var(--cc-layout-min-row);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+  }
+
+  .segmented {
+    flex-flow: row wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-block-size: var(--cc-layout-min-row);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .reason {
+    padding-block-end: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .option .reason {
+    padding: 0;
+  }
+
+  .subhead {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-1) var(--cc-space-3);
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--cc-icon-size-lg);
+    min-block-size: var(--cc-icon-size-lg);
+    border-radius: var(--cc-radius-control);
+  }
+
+  .subtitle {
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    padding-block: var(--cc-space-1);
+  }
+
+  .option-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-1_5);
+  }
+
+  .option-name {
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .option-description {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .status {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    align-items: flex-start;
+    padding: var(--cc-space-3);
+  }
+
+  .retry {
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+  }
+
+  .empty {
+    margin: 0;
+    padding: var(--cc-space-3);
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /* Phone: rows as tall as a touch target. */
+  .sheet .drill,
+  .sheet .option,
+  .sheet .field,
+  .sheet .segmented {
+    min-block-size: var(--cc-layout-touch-target);
+  }
+}

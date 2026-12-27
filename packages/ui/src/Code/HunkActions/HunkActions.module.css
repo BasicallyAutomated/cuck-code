@@ -1,0 +1,39 @@
+/*
+ * HunkActions: two small buttons in a row; once decided, the decision as an icon and a word in its tone. The note
+ * Reject opens (`askNote`) takes a line of its own, its field over its two buttons.
+ */
+@layer components {
+  .hunk-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-1);
+  }
+
+  .note {
+    display: flex;
+    flex: 1 1 100%;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .decision {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    color: var(--cc-color-fg-muted);
+    font-family: var(--cc-font-sans);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .accepted {
+    color: var(--cc-color-success);
+  }
+
+  .rejected {
+    color: var(--cc-color-danger);
+  }
+}

@@ -1,0 +1,23 @@
+/* CommitBox: the field, its facts in small muted lines, and Commit at the inline end. */
+@layer components {
+  .commit-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+}

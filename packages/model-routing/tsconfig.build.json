@@ -1,0 +1,16 @@
+{
+  "//": "The published entry: JavaScript and declarations in dist, built by `pnpm run build` (prepack). Declarations are what keep a host without exactOptionalPropertyTypes from typechecking this package's source.",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "lib": ["ES2023", "DOM"],
+    "types": [],
+    "incremental": false
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}

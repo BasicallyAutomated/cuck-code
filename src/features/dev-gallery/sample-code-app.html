@@ -1,0 +1,14 @@
+<!-- The gallery's sample code app (AppCodeFrame specimen): a counter kept in the app's own bridge storage. -->
+<p>Clicked <strong id="count">0</strong> times.</p>
+<button id="more" type="button">Count</button>
+<script>
+  const shown = document.getElementById('count');
+  app.storage.get('count').then((value) => {
+    shown.textContent = value ?? '0';
+  });
+  document.getElementById('more').addEventListener('click', async () => {
+    const next = Number((await app.storage.get('count')) ?? '0') + 1;
+    await app.storage.set('count', String(next));
+    shown.textContent = String(next);
+  });
+</script>

@@ -1,0 +1,57 @@
+/*
+ * Chip: a sunken pill with a hairline edge (it also outlines the chip in forced colors), the value in the regular
+ * ink, and the remove button tucked into its inline end. Long values wrap rather than overflow (200% text).
+ * TagInput and Combobox reuse `.chip`, `.label` and `.removable` for their own chips.
+ */
+@layer components {
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-block-size: calc(var(--cc-line-height-sm) + var(--cc-space-1) * 2);
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-2);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .removable {
+    padding-inline-end: var(--cc-space-0_5);
+  }
+
+  .label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .remove {
+    display: inline-flex;
+    flex: none;
+  }
+
+  /* The × sits inside the pill, so it takes the pill's round shape. */
+  .chip .remove > * {
+    border-radius: var(--cc-radius-full);
+  }
+
+  .invalid {
+    border-color: var(--cc-color-danger);
+    background-color: var(--cc-color-danger-subtle);
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+    font-weight: var(--cc-font-weight-regular);
+  }
+
+  .chip[data-disabled] {
+    color: var(--cc-color-fg-subtle);
+  }
+}

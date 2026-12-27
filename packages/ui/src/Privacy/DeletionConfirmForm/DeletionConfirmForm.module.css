@@ -1,0 +1,15 @@
+/* DeletionConfirmForm: tokens only (Stylelint refuses raw values), logical properties, the library's layer. */
+@layer components {
+  .fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    max-inline-size: calc(var(--cc-layout-content-max-width) * 0.6);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+  }
+}

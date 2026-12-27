@@ -1,0 +1,14 @@
+/* ShareDialog: the choices, the link and the actions down a column with section spacing. */
+@layer components {
+  .share-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-5);
+  }
+
+  .link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+  }
+}

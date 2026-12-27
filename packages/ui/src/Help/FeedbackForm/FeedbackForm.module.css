@@ -1,0 +1,22 @@
+/* FeedbackForm: the fields down a column (Form spaces them); the diagnostics switch and its preview kept together. */
+@layer components {
+  .feedback-form {
+    min-inline-size: 0;
+  }
+
+  .attachment {
+    min-inline-size: 0;
+  }
+
+  .diagnostics {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+}

@@ -1,0 +1,64 @@
+/* LimitNotice: the Callout's subtle tone fills (checked pairs), compact; the action wraps under the text. */
+@layer components {
+  .limit-notice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2) var(--cc-space-3);
+    align-items: center;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-control);
+    color: var(--cc-color-fg);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    align-self: flex-start;
+    padding-block-start: var(--cc-space-0_5);
+  }
+
+  .content {
+    display: flex;
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) * 0.8);
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .description {
+    margin: 0;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .action {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .warning {
+    background-color: var(--cc-color-warning-subtle);
+
+    .icon {
+      color: var(--cc-color-warning);
+    }
+  }
+
+  .reached {
+    background-color: var(--cc-color-danger-subtle);
+
+    .icon {
+      color: var(--cc-color-danger);
+    }
+  }
+}

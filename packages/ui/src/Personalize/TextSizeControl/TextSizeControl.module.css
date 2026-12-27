@@ -1,0 +1,34 @@
+/*
+ * TextSizeControl: the SegmentedControl's track and segments (shared classes), each segment a letter at its step's
+ * scale of the body size (`--_size`), aligned on a common baseline; the sample line under it in the body ink.
+ */
+@layer components {
+  .text-size-control {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  .step {
+    align-items: baseline;
+    min-inline-size: var(--cc-layout-touch-target);
+  }
+
+  /* `--_size` is the body size times the step's scale, set inline on each letter (TextSizeControl.tsx). */
+  .letter {
+    --_size: var(--cc-font-size-md);
+
+    font-size: var(--_size);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .sample {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,60 @@
+/** Portuguese: the `coEditing` module of the English catalog, translated (same keys; standard naming style). */
+import type { Catalog } from '../en/index.ts';
+import type { Translation } from '../types.ts';
+
+export const coEditing = {
+  label: 'Arquivos compartilhados',
+  intro:
+    'Arquivos que os agentes de uma mesma funcionalidade editam juntos. Cada agente reserva os caracteres que altera, uma reserva expira quando não é usada, e a verificação de tipos e os testes afetados rodam de novo após cada alteração para todos os agentes do arquivo. Um arquivo compartilhado chega ao disco e ao git somente pela sua cópia compartilhada.',
+  listLabel: 'Arquivos que os agentes compartilham neste projeto',
+  errorTitle: 'Não foi possível carregar os arquivos compartilhados',
+  empty: {
+    title: 'Nenhum arquivo compartilhado',
+    description:
+      'Quando o supervisor coloca dois ou três agentes de uma mesma funcionalidade em um arquivo, ele aparece aqui.',
+  },
+  data: '{text}',
+  feature: 'Funcionalidade: {feature}',
+  revision: 'Revisão {revision}',
+  unwritten: { one: '{count} edição ainda não está no disco', other: '{count} edições ainda não estão no disco' },
+  written: 'Tudo está no disco',
+  lastCommit: 'Último commit {sha}',
+  agents: 'Agentes neste arquivo',
+  claims: 'Regiões reservadas',
+  noClaims: 'Ninguém tem uma região agora',
+  claim: 'Linhas {start}–{end}',
+  expires: 'Até',
+  checksLabel: 'Verificações após a última alteração',
+  checking: 'Verificando…',
+  noChecks: 'Nenhuma alteração foi verificada ainda',
+  typecheck: 'Tipos',
+  tests: 'Testes',
+  testFiles: { one: '{count} arquivo de teste afetado', other: '{count} arquivos de teste afetados' },
+  allTests: 'Todos os testes (não foi possível situar a alteração)',
+  status: { passed: 'Passou', failed: 'Falhou', error: 'Não rodou', none: 'Nada a rodar' },
+  people: 'Pessoas neste arquivo',
+  noPeople: 'Ninguém está editando ainda',
+  you: '{name} (você)',
+  edit: {
+    open: 'Editar juntos',
+    title: 'Editando {path} juntos',
+    description:
+      'Você e as outras pessoas deste arquivo editam uma cópia compartilhada. Todos veem o seu cursor, os agentes mantêm suas regiões reservadas e Salvar grava a cópia no disco.',
+    editorLabel: 'Cópia compartilhada de {path}',
+    save: 'Salvar no disco',
+    saved: 'Revisão {revision} salva',
+    saveFailed: 'Não foi possível salvar a cópia. O arquivo mudou no disco ou a cópia não está mais aberta.',
+    close: 'Fechar',
+    connecting: 'Conectando…',
+    live: 'Ao vivo',
+    offline: 'Reconectando…',
+    sending: 'Enviando suas alterações…',
+    held: 'Um agente reservou essa parte. Edite ao redor ou espere a reserva expirar.',
+    refused: 'A cópia compartilhada não aceitou essa alteração. O texto volta ao que a cópia contém.',
+    heldBy: 'Reservada por {name}',
+    peopleLabel: 'Pessoas editando este arquivo',
+    claimsLabel: 'Regiões que os agentes mantêm',
+    behind: 'Revisão {revision}, no disco: revisão {written}',
+  },
+  covers: 'Revisão {revision}',
+} as const satisfies Translation<Catalog['coEditing']>;

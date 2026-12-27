@@ -1,0 +1,232 @@
+/*
+ * The tag eye (art.tsx): the logo at rest, the watching eye while something works. Geometry is the mark's 24-unit
+ * drawing. Every stroke moves about a point of its own box (transform-box: fill-box): a tag's stroke runs from the
+ * tag's corner to its end, a 5.5-unit square, so a percentage here is of 5.5 units. Each stroke turns about its tag's
+ * centre (`rotate`), travels (`translate`), and folds about the corner (`transform`: the `<` opens from 90° to 130°,
+ * a lid over the pupil; the `>` opens flat, a line under it).
+ *
+ * In: the tags turn and travel over two slow durations and fold in the second. Out: they unfold in the first and
+ * turn back over both. The pupil drifts to one side and the other and blinks once a cycle (twelve slow durations,
+ * the watcher's cycle); its look is scaled by `--_reach`, which eases in and out with the morph, so it never jumps
+ * home. At rest its animation is paused, so a resting mark costs nothing per frame. A mark that first renders
+ * watching (a reply that starts streaming, a Watcher) opens from the logo (@starting-style), unless it was already
+ * watching before it was drawn (`data-open='shown'`).
+ *
+ * Reduced motion zeroes the durations: the states swap at once, and the pupil holds still, centred (the eye stays
+ * open). `still` does the same for a preview. Colours never change between the states.
+ */
+@property --_reach {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --_gaze {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --_shut {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@layer components {
+  .art {
+    --_travel: calc(var(--cc-duration-slow) * 2);
+    --_fold: var(--cc-duration-slow);
+    --_cycle: calc(var(--cc-duration-slow) * 12);
+    --_iris: var(--cc-color-motif);
+
+    flex: none;
+    block-size: auto;
+    aspect-ratio: 1;
+    overflow: visible;
+    color: var(--cc-color-fg);
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* One ink for the whole mark: the accent, or the muted ink (BrandMark's signatures). */
+  .art[data-ink='accent'] {
+    --_iris: var(--cc-color-accent);
+
+    color: var(--cc-color-accent);
+  }
+
+  .art[data-ink='ink'] {
+    --_iris: var(--cc-color-fg-muted);
+
+    color: var(--cc-color-fg-muted);
+  }
+
+  .upper,
+  .lower {
+    transition:
+      rotate var(--_travel) var(--cc-easing-standard),
+      translate var(--_travel) var(--cc-easing-standard),
+      transform var(--_fold) var(--cc-easing-standard);
+    stroke: currentcolor;
+    stroke-width: calc(var(--cc-icon-stroke) * 1.1);
+    transform-box: fill-box;
+  }
+
+  /* The tag's centre, in each stroke's box: `a` ends above the corner, `b` below it. */
+  .a {
+    transform-origin: 50% 100%;
+  }
+
+  .b {
+    transform-origin: 50% 0;
+  }
+
+  /* A fold about the corner: half a box towards it (the `<`'s corner is at the start, the `>`'s at the end). */
+  .upper {
+    transform: translate(-50%) rotate(0deg) translate(50%);
+  }
+
+  .lower {
+    transform: translate(50%) rotate(0deg) translate(-50%);
+  }
+
+  .iris {
+    --_reach: 0;
+
+    transition: --_reach var(--_travel) var(--cc-easing-standard);
+    animation:
+      gaze var(--_cycle) var(--cc-easing-standard) infinite paused,
+      blink var(--_cycle) var(--cc-easing-standard) infinite paused;
+    translate: calc(var(--_gaze) * var(--_reach) * 100%) calc(var(--_reach) * 0.45 / 5.2 * 100%);
+    scale: 1 calc(1 - var(--_shut) * var(--_reach));
+    fill: var(--_iris);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* ── Watching: the eye ── */
+
+  /* The `<` turns a quarter to the right, about its centre, and travels to the top: the apex at (12, 6.6). */
+  .art[data-state='watching'] .upper {
+    transition:
+      rotate var(--_travel) var(--cc-easing-standard),
+      translate var(--_travel) var(--cc-easing-standard),
+      transform var(--_fold) var(--cc-easing-standard) var(--_fold);
+    translate: calc(6.75 / 5.5 * 100%) calc(-2.65 / 5.5 * 100%);
+    rotate: 90deg;
+  }
+
+  .art[data-state='watching'] .upper.a {
+    transform: translate(-50%) rotate(-20deg) translate(50%);
+  }
+
+  .art[data-state='watching'] .upper.b {
+    transform: translate(-50%) rotate(20deg) translate(50%);
+  }
+
+  /* The `>` turns a quarter the other way and goes under the pupil, flattening into a line at y 17.35. */
+  .art[data-state='watching'] .lower {
+    transition:
+      rotate var(--_travel) var(--cc-easing-standard),
+      translate var(--_travel) var(--cc-easing-standard),
+      transform var(--_fold) var(--cc-easing-standard) var(--_fold);
+    translate: calc(-6.75 / 5.5 * 100%) calc(8.1 / 5.5 * 100%);
+    rotate: -90deg;
+  }
+
+  .art[data-state='watching'] .lower.a {
+    transform: translate(50%) rotate(45deg) translate(-50%);
+  }
+
+  .art[data-state='watching'] .lower.b {
+    transform: translate(50%) rotate(-45deg) translate(-50%);
+  }
+
+  /* The pupil settles a little lower (between the lid and the line) and looks around. */
+  .art[data-state='watching'] .iris {
+    --_reach: 1;
+
+    animation-play-state: running;
+  }
+
+  /* One look around (`initial` is a single iteration), then it rests, open. */
+  .art[data-motion='once'] .iris {
+    animation-iteration-count: initial;
+  }
+
+  /*
+   * A mark that first renders watching opens from the logo (the same selectors, later: they win the tie), unless it was
+   * watching before it was drawn (`data-open='shown'`: a reply already running when its chat opened shows the eye).
+   */
+  @starting-style {
+    .art[data-state='watching']:not([data-open='shown']) .upper,
+    .art[data-state='watching']:not([data-open='shown']) .lower {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+
+    .art[data-state='watching']:not([data-open='shown']) .upper.a,
+    .art[data-state='watching']:not([data-open='shown']) .upper.b {
+      transform: translate(-50%) rotate(0deg) translate(50%);
+    }
+
+    .art[data-state='watching']:not([data-open='shown']) .lower.a,
+    .art[data-state='watching']:not([data-open='shown']) .lower.b {
+      transform: translate(50%) rotate(0deg) translate(-50%);
+    }
+
+    .art[data-state='watching']:not([data-open='shown']) .iris {
+      --_reach: 0;
+    }
+  }
+
+  /* Still (a preview) and reduced motion: the states swap without the morph, the pupil centred. */
+  .art[data-motion='still'] :is(.upper, .lower, .iris) {
+    transition: none;
+  }
+
+  .art[data-motion='still'] .iris,
+  :root[data-reduced-motion='true'] .iris {
+    animation: none;
+  }
+
+  @media (forced-colors: active) {
+    .iris {
+      fill: currentcolor;
+    }
+  }
+
+  @keyframes gaze {
+    0%,
+    14%,
+    86%,
+    100% {
+      --_gaze: 0;
+    }
+
+    24%,
+    38% {
+      --_gaze: -0.5;
+    }
+
+    52%,
+    74% {
+      --_gaze: 0.5;
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    60%,
+    66%,
+    100% {
+      --_shut: 0;
+    }
+
+    63% {
+      --_shut: 0.9;
+    }
+  }
+}

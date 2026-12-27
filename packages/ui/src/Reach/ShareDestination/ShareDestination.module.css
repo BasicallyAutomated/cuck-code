@@ -1,0 +1,46 @@
+/* ShareDestination: a full-width row (the `item` look paints its states), icon tile, two lines of text, a spinner. */
+@layer components {
+  .frame {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .share-destination {
+    display: flex;
+    gap: var(--cc-space-3);
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: var(--cc-layout-min-row);
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border-radius: var(--cc-radius-control);
+    text-align: start;
+  }
+
+  .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .title {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .end {
+    display: inline-flex;
+    flex: none;
+  }
+}

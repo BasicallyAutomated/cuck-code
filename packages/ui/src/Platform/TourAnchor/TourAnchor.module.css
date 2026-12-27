@@ -1,0 +1,6 @@
+/* TourAnchor: no box of its own; its child lays out as if the wrapper were not there. */
+@layer components {
+  .tour-anchor {
+    display: contents;
+  }
+}

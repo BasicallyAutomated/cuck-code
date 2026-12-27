@@ -1,0 +1,42 @@
+/* IconTile: the sunken square DocumentCard's icon sits on, in the muted ink or a status ink. */
+@layer components {
+  .icon-tile {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-control);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .md {
+    inline-size: var(--cc-space-10);
+    block-size: var(--cc-space-10);
+  }
+
+  .sm {
+    inline-size: var(--cc-space-8);
+    block-size: var(--cc-space-8);
+  }
+
+  .neutral {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .accent {
+    color: var(--cc-color-accent);
+  }
+
+  .success {
+    color: var(--cc-color-success);
+  }
+
+  .warning {
+    color: var(--cc-color-warning);
+  }
+
+  .danger {
+    color: var(--cc-color-danger);
+  }
+}

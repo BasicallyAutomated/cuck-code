@@ -1,0 +1,4 @@
+{
+  "$comment": "The flaky-test quarantine (docs/ci-shards.md § Flaky tests; rules in scripts/lib/flaky.ts). A test that fails only under load, and passes at the same code on a quieter run, is listed here so its failure is reported under QUARANTINED FAIL without failing its shard. The shard still runs it. Each entry needs evidence (where it failed AND where it passed), a cause, an owner, and an expiry at most 14 days after it was added or renewed. An expired entry fails the shard that runs its test until it is renewed with new evidence or the test is fixed and the entry removed. Never list a deterministic failure (one that fails every time, or at random whatever the load): fix it. Checked by scripts/flaky-quarantine.test.ts.",
+  "entries": []
+}

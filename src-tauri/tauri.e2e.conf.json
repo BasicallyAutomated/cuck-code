@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "beforeBuildCommand": "pnpm build:e2e --outDir dist/tauri-e2e && node tests/native/fixtures/stage.ts dist/tauri-e2e",
+    "frontendDist": "../dist/tauri-e2e"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "security": {
+      "capabilities": [
+        "main",
+        "local-mode",
+        "remote",
+        "file-drop",
+        {
+          "identifier": "e2e",
+          "description": "E2E builds only (cargo feature e2e): the WebdriverIO execute/log bridge. Merged over tauri.conf.json with --config; release builds never see it.",
+          "windows": ["main"],
+          "permissions": ["wdio:default"]
+        }
+      ]
+    }
+  }
+}

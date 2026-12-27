@@ -1,0 +1,80 @@
+/*
+ * The chat canvas. Closed (and on medium and compact, where it is a Sheet), the host, the SplitPane and the slot take
+ * no part in layout (display: contents), so the conversation lays out exactly as without the canvas. Open on
+ * expanded layouts, the host gives the split a bounded height and the slot gives the conversation its pane's height.
+ * The canvas is a quiet surface whose editor takes the height left under the title and the controls. On short
+ * viewports (200% text) the editor keeps a usable minimum.
+ */
+@layer features {
+  .host,
+  .slot {
+    display: contents;
+  }
+
+  .host-open {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 0;
+  }
+
+  .slot-open {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+  }
+
+  .pane {
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: var(--space-3);
+    block-size: 100%;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    background-color: var(--color-surface);
+  }
+
+  .pane-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  /* The StateView region becomes a stretched grid item, so the editor gets a bounded height. */
+  .pane-body,
+  .sheet-body {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: min(70dvh, 28rem);
+  }
+
+  .sheet-body {
+    block-size: 100%;
+  }
+
+  .workspace {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-block-size: 0;
+  }
+
+  /* The version steps at the start, the document actions at the end; they stack when there is no room. */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .editor {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-block-size: min(50dvh, 20rem);
+  }
+}

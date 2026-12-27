@@ -1,0 +1,32 @@
+{
+  "kind": "bug",
+  "split": "held-out",
+  "title": "Never open a browser for a process nobody is watching",
+  "request": "The CLI's device sign-in calls `openInBrowser` (packages/cli/src/auth.ts), which opens the system browser unconditionally, so a test run, CI or a remote job pops browser tabs on someone's desktop. Export `browserAllowed(env: NodeJS.ProcessEnv = process.env, interactive = <stdin and stdout are both TTYs>): boolean` from that file. It is false when `CUCK_NO_BROWSER` is set to anything but `0`, when `BROWSER` is `none` (any case), or when `CI` is set to anything but `false` or `0`; otherwise it is `interactive`. `openInBrowser` opens nothing when it is false (the link is printed anyway). Add tests.",
+  "parentCommit": "86b572fb524a7ad107facb938e3e98d1bf3db359",
+  "referenceCommit": "3851835682c8f02ff032b8abd9813c278c5a3527",
+  "judge": {
+    "command": "./node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={junit} packages/cli/test/browser.test.ts",
+    "timeoutMs": 600000,
+    "paths": ["packages/cli/test/browser.test.ts"]
+  },
+  "setup": {
+    "command": "NPM_CONFIG_USERCONFIG=/mnt/data/cc-verdaccio/lead.npmrc pnpm install --frozen-lockfile --prefer-offline --ignore-scripts >/dev/null 2>&1",
+    "timeoutMs": 900000
+  },
+  "typecheck": null,
+  "differential": null,
+  "sessions": [],
+  "note": null,
+  "allowedTestEdits": [],
+  "reference": {
+    "files": ["packages/cli/src/auth.ts", "packages/cli/test/browser.test.ts"],
+    "changedLines": 11
+  },
+  "mutants": [],
+  "admitted": {
+    "at": "2026-11-24T01:46:59.811Z",
+    "reference": "passed: 5 of 5 cases passed",
+    "parent": "failed: 0 of 5 cases passed"
+  }
+}

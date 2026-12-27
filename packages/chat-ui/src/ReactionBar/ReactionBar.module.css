@@ -1,0 +1,60 @@
+/*
+ * ReactionBar: small pills (the Pressable `secondary` palette paints hover, press, focus and the pressed state) that
+ * wrap onto more lines when there are many. Your own reaction is also outlined in the accent ink, a small cue on top
+ * of the pressed fill (and of `aria-pressed`, which says it in words).
+ */
+@layer components {
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    align-items: center;
+  }
+
+  .pill {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    align-items: center;
+    min-block-size: var(--cc-space-8);
+    padding-block: 0;
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-pill);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .pill.mine {
+    border-color: var(--cc-color-accent);
+  }
+
+  .emoji {
+    font-size: var(--cc-font-size-md);
+  }
+
+  .count {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .positioner {
+    z-index: var(--cc-z-popover);
+  }
+
+  .popup {
+    box-sizing: border-box;
+    max-inline-size: var(--available-width);
+    max-block-size: var(--available-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--cc-space-3);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+}

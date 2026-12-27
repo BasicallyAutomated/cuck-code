@@ -1,0 +1,15 @@
+/* A list reset; rows stack, grid fills columns of at least the medium column width. */
+@layer components {
+  .token-scale {
+    display: grid;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--cc-layout-sidebar-width)), 1fr));
+  }
+}

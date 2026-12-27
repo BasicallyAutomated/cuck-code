@@ -1,0 +1,8 @@
+/* AddMembersDialog: the way-in switch above the active form. */
+@layer components {
+  .add-members-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+  }
+}

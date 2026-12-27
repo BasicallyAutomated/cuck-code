@@ -1,0 +1,9 @@
+/*
+ * ContextMenu's area adds no box: its children lay out as if it were not there. The popup and items are Menu's
+ * (Menu.module.css).
+ */
+@layer components {
+  .area {
+    display: contents;
+  }
+}

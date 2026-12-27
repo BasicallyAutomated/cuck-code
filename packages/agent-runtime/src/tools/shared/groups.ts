@@ -1,0 +1,30 @@
+/** The tool groups of the CLI's rule grammar (`@cuckcode/cli` host.ts `TOOL_GROUPS`), over the tool host's names. */
+export const TOOL_GROUPS = {
+  files: [
+    'fs.read',
+    'fs.write',
+    'fs.edit',
+    'fs.list',
+    'fs.glob',
+    'fs.grep',
+    'fs.stat',
+    'fs.move',
+    'fs.delete',
+    'fs.readImage',
+  ],
+  commands: [
+    'cmd.run',
+    'pty.open',
+    'pty.input',
+    'pty.resize',
+    'pty.close',
+    'proc.spawn',
+    'proc.read',
+    'proc.kill',
+    'proc.list',
+    'proc.wait',
+  ],
+  git: ['git.status', 'git.diff', 'git.commit', 'git.branch.list', 'git.branch.create', 'git.branch.switch', 'git.log'],
+  tests: ['test.run'],
+  checkpoints: ['checkpoint.create', 'checkpoint.restore', 'checkpoint.list'],
+} as const satisfies Readonly<Record<string, readonly string[]>>;

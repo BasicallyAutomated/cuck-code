@@ -1,0 +1,48 @@
+/*
+ * DaySeparator and UnreadDivider: words on a hairline that runs to both edges. The day sits centred in the quiet
+ * ink; the unread line starts with its words in the accent ink (a small cue, never a fill). In forced colors the
+ * hairlines take the system's text colour through `currentcolor`.
+ */
+@layer components {
+  .divider {
+    display: flex;
+    gap: var(--cc-space-3);
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--cc-layout-content-max-width);
+    margin-inline: auto;
+    padding-block: var(--cc-space-2);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .divider::before,
+  .divider::after {
+    flex: 1 1 0;
+    border-block-start: thin solid var(--cc-color-border);
+    content: '';
+  }
+
+  .label {
+    flex: none;
+    max-inline-size: 70%;
+    text-align: center;
+  }
+
+  .unread {
+    color: var(--cc-color-accent);
+  }
+
+  .unread::before {
+    flex: none;
+    inline-size: var(--cc-space-4);
+  }
+
+  .unread::before,
+  .unread::after {
+    border-color: currentcolor;
+  }
+}

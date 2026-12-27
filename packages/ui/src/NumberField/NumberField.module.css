@@ -1,0 +1,40 @@
+/*
+ * NumberField: − [ input ] + in one row. The input takes FieldBase's control look; the steppers are square
+ * secondary buttons as tall as the input (their states come from the Pressable `secondary` palette).
+ */
+@layer components {
+  .root {
+    display: flex;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .group {
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .group .input {
+    flex: 1 1 auto;
+    min-inline-size: 4ch;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  /*
+   * Square where the row has room. Where it does not (a narrow column at the largest text size: a Pixel's settings
+   * dialog), the steps give up width first, down to the touch target (Pressable's minimum on coarse pointers),
+   * instead of the field spilling out of its box; the input keeps its 4ch.
+   */
+  .step {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    aspect-ratio: 1;
+    border-radius: var(--cc-radius-field);
+  }
+}

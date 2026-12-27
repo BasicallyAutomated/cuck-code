@@ -1,0 +1,31 @@
+/* PrintLayout: the view's frame; in print, only the page content is left. */
+@layer components {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100%;
+    background-color: var(--cc-color-bg);
+  }
+
+  .main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-inline: var(--cc-space-4);
+  }
+
+  :global([data-layout='compact']) .main {
+    padding-inline: var(--cc-space-0);
+  }
+
+  @media print {
+    .layout {
+      background: none;
+    }
+
+    .main,
+    :global([data-layout='compact']) .main {
+      padding: var(--cc-space-0);
+    }
+  }
+}

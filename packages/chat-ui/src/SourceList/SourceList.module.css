@@ -1,0 +1,113 @@
+/*
+ * SourceList: a quiet one-line strip (overlapping favicons, the count, a chevron) that opens to compact rows
+ * (number, icon, title over domain).
+ */
+@layer components {
+  .source-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--cc-space-1_5);
+    min-inline-size: 0;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1_5);
+    max-inline-size: 100%;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-1);
+    border-radius: var(--cc-radius-inline);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  @media (hover: hover) {
+    .toggle:hover {
+      color: var(--cc-color-fg);
+    }
+  }
+
+  /* The favicons overlap a little, each ringed in the page's surface so the overlap reads. */
+  .icons {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .icons > * + * {
+    margin-inline-start: calc(var(--cc-space-1) * -1);
+  }
+
+  .icons > * {
+    border-radius: var(--cc-radius-full);
+    box-shadow: 0 0 0 var(--cc-space-0_5) var(--cc-color-surface);
+  }
+
+  .chevron {
+    display: inline-flex;
+    flex: none;
+    transition-property: rotate;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .toggle[data-panel-open] .chevron {
+    rotate: 90deg;
+  }
+
+  .toggle[data-panel-open] .chevron:dir(rtl) {
+    rotate: -90deg;
+  }
+
+  .panel {
+    align-self: stretch;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .number {
+    flex: none;
+    min-inline-size: var(--cc-space-4);
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .title {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .domain {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    overflow-wrap: anywhere;
+  }
+}

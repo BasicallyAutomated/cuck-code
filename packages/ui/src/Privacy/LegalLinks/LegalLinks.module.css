@@ -1,0 +1,42 @@
+/* LegalLinks: tokens only (Stylelint refuses raw values), logical properties, the library's layer. */
+@layer components {
+  .legal-links {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .center .list {
+    justify-content: center;
+  }
+
+  .item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+  }
+
+  /* A decorative middle dot between items (not read: list semantics already separate them). */
+  .item + .item::before {
+    color: var(--cc-color-fg-subtle);
+    content: '·' / '';
+  }
+
+  /* An action drawn as a link: the button's own box gives way to the text's. */
+  .action {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+  }
+}

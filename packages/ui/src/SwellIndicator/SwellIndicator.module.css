@@ -1,0 +1,19 @@
+/* The working eye at text size (its art and motion: ../TagEye/art.module.css); `compact` for dense rows. */
+@layer components {
+  .labelled {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .watcher {
+    inline-size: 1.5rem;
+  }
+
+  .compact {
+    inline-size: 1rem;
+  }
+}

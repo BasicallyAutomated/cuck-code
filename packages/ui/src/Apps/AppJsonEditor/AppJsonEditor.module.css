@@ -1,0 +1,8 @@
+/* AppJsonEditor: the text area takes the column's width; a long document scrolls inside the field. */
+@layer components {
+  .app-json-editor {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "local-mode",
+  "description": "Desktop local mode (src/local_mode.rs, CAPABILITIES.code.localMode): the coding agent's tools on a folder the user granted, through the Rust tool host. The webview never names a path: the grant comes from the native folder picker, which Rust opens (no dialog:* permission here, so the webview cannot open dialogs itself). With the switch off every command answers not-enabled. `desktop_notify` shows one OS notification (src/notifications.rs, L.21). Desktop only. Every change here must update tests/acl.snapshot (cargo test --test acl).",
+  "windows": ["main"],
+  "platforms": ["linux", "macOS", "windows"],
+  "permissions": [
+    "allow-local-folders",
+    "allow-local-grant-folder",
+    "allow-local-revoke-folder",
+    "allow-local-configure",
+    "allow-local-open",
+    "allow-local-call",
+    "allow-local-cancel",
+    "allow-local-permission-reply",
+    "allow-local-set-mode",
+    "allow-local-audit",
+    "allow-local-close",
+    "allow-local-engine",
+    "allow-desktop-notify"
+  ]
+}

@@ -1,0 +1,64 @@
+/*
+ * CrewBar: one quiet line under the session's header, a touch target tall; the "waiting on you" phrase takes the
+ * warning ink so it is found at a glance (its words say it too). Phrases wrap as a group on a narrow screen. The bar
+ * keeps the height its wrapped phrases need (`flex: none`, `block-size: fit-content`): in a flex column or a grid row a
+ * host squeezes, it would otherwise shrink under its text and draw over the transcript below it (code.crew at 200% text).
+ */
+@layer components {
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    flex: none;
+    inline-size: 100%;
+    block-size: fit-content;
+    min-block-size: var(--cc-layout-touch-target);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+    border-block-end: thin solid var(--cc-color-border);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    text-align: start;
+  }
+
+  .phrases {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 0 var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .phrase {
+    white-space: nowrap;
+  }
+
+  /* The savings line is a sentence: on a phone it wraps inside its own phrase instead of running off the bar. */
+  .phrase[data-wrap] {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .phrase[data-tone='warning'] {
+    color: var(--cc-color-warning);
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .separator {
+    margin-inline-end: var(--cc-space-1);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .chevron {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+    rotate: 90deg;
+  }
+
+  .chevron[data-open] {
+    rotate: -90deg;
+  }
+}

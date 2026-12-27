@@ -1,0 +1,176 @@
+/** Spanish: the `mcpServers` module of the English catalog, translated (same keys; standard naming style). */
+import type { Catalog } from '../en/index.ts';
+import type { Translation } from '../types.ts';
+
+export const mcpServers = {
+  label: 'MCP',
+  title: 'Servidores MCP',
+  dataName: '{name}',
+  settings: {
+    intro:
+      'Servidores MCP externos que pueden usar tus sesiones. Un servidor se ejecuta en el sandbox del proyecto (o se llega a él desde allí, por su red), nunca en esta app. Un proyecto solo usa los servidores que la app permite, y cada llamada a una herramienta pregunta antes, salvo que la herramienta figure aquí como de solo lectura.',
+    regionLabel: 'El registro de servidores MCP',
+    errorTitle: 'No se pudieron cargar los servidores MCP',
+    empty: {
+      title: 'Aún no hay servidores MCP',
+      description: 'Agrega un servidor para que sus herramientas estén disponibles en los proyectos que lo activen.',
+    },
+    add: 'Agregar un servidor',
+    delete: 'Eliminar',
+    deleteConfirm: {
+      title: '¿Eliminar {name}?',
+      description: 'Los proyectos que lo activaron dejan de usarlo de inmediato.',
+      confirm: 'Eliminar',
+    },
+    allowed: 'Permitido en los proyectos de esta app',
+    allowedDescription: 'Cualquier proyecto puede activarlo.',
+    allowlistTitle: 'La lista de permitidos de la app',
+    allowlistIntro: 'Solo los servidores de esta lista pueden activarse en los proyectos.',
+    allowlistReadOnly: 'Solo quien es dueño de la app cambia esta lista.',
+    saveFailed: 'No se pudo guardar el cambio',
+  },
+  level: {
+    hub: 'Incluido',
+    org: 'Toda la app',
+    personal: 'Personal',
+  },
+  transport: {
+    stdio: 'Se ejecuta en el sandbox',
+    http: 'Remoto (HTTP)',
+  },
+  meta: {
+    hosts: {
+      none: 'Sin red',
+      one: '{count} host',
+      other: '{count} hosts',
+    },
+    readOnly: {
+      none: 'Todas las herramientas preguntan antes',
+      one: '{count} herramienta de solo lectura',
+      other: '{count} herramientas de solo lectura',
+    },
+  },
+  dialog: {
+    title: 'Agregar un servidor MCP',
+    submit: 'Agregar',
+    level: 'Quién puede usarlo',
+    name: 'Nombre',
+    nameHelp: 'Minúsculas, dígitos y guiones: así lo llama el agente.',
+    nameInvalid: 'Usa minúsculas, dígitos y guiones.',
+    titleField: 'Título',
+    titleRequired: 'Dale un título.',
+    description: 'Descripción',
+    transport: 'Cómo se ejecuta',
+    command: 'Programa',
+    commandHelp: 'Se ejecuta en la raíz del proyecto dentro de su sandbox, sin shell.',
+    commandRequired: 'Indica el programa que se ejecuta.',
+    args: 'Argumentos',
+    argsHelp: 'Uno por línea.',
+    url: 'Dirección',
+    urlHelp: 'La dirección https del servidor. Se llega a ella desde el sandbox, por su red.',
+    urlRequired: 'Indica su dirección.',
+    hosts: 'Hosts a los que puede llegar',
+    hostsHelp: 'Uno por línea (api.example.com, *.example.com). La red del sandbox rechaza todo lo demás.',
+    readOnlyTools: 'Herramientas de solo lectura',
+    readOnlyToolsHelp: 'Una por línea: se ejecutan sin preguntar. Todas las demás preguntan antes.',
+  },
+  project: {
+    intro:
+      'Los servidores del registro que este proyecto puede activar. Las sesiones de aquí solo usan los activados y permitidos; cada llamada pasa por el modo de la sesión.',
+    regionLabel: 'Los servidores MCP de este proyecto',
+    errorTitle: 'No se pudieron cargar los servidores MCP de este proyecto',
+    empty: {
+      title: 'No hay servidores MCP para activar',
+      description: 'Agrega uno primero en Ajustes › Servidores MCP.',
+    },
+    enabled: 'Activado en este proyecto',
+    readOnly: 'Solo quien administra este proyecto activa servidores.',
+    networkOff:
+      'La red de este proyecto está desactivada: no se llega a los servidores remotos y ningún servidor llega a sus hosts.',
+    blocked: {
+      'not-allowlisted': 'No está en la lista de permitidos de la app.',
+      'not-this-level': 'No se puede usar en este proyecto.',
+      'network-off': 'Necesita la red del proyecto.',
+    },
+    saveFailed: 'No se pudo cambiar el servidor',
+    suggestionsTitle: 'Sugeridos por el proyecto',
+    suggestionsIntro:
+      'El .mcp.json del proyecto nombra estos servidores. Nunca se conectan por sí solos: agrega uno al registro para usarlo.',
+    suggestion: 'De {source}',
+    registered: 'En el registro',
+    notRegistered: 'Sin registrar',
+  },
+  credentials: {
+    open: 'Secretos e inicio de sesión',
+    title: 'Secretos e inicio de sesión: {name}',
+    description:
+      'Los valores se guardan cifrados. Nunca se vuelven a mostrar, ni se envían a un modelo ni se escriben en un registro, y un valor que el servidor devuelva se oculta a la sesión.',
+    secretsTitle: 'Secretos',
+    secretsEmpty: 'No hay secretos guardados.',
+    set: 'Definido',
+    notSet: 'Sin definir',
+    deleteSecret: 'Eliminar',
+    deleteSecretConfirm: {
+      title: '¿Eliminar el secreto {name}?',
+      description: 'El servidor deja de recibirlo de inmediato.',
+      confirm: 'Eliminar',
+    },
+    newName: 'Agregar o reemplazar un secreto: nombre',
+    newNameHelp: 'Mayúsculas, dígitos y _ (API_TOKEN). Un nombre ya guardado recibe el valor nuevo.',
+    newNameInvalid: 'Usa mayúsculas, dígitos y _, empezando por una letra.',
+    newValue: 'Valor',
+    newValueHelp: 'Solo escritura: nunca se vuelve a mostrar.',
+    newValueRequired: 'Escribe también el valor.',
+    env: 'Variables de entorno',
+    envHelp:
+      'Una por línea: VARIABLE=NOMBRE_DEL_SECRETO. El programa del servidor recibe el valor del secreto como esa variable al iniciarse, dentro del sandbox.',
+    envInvalid: 'Escribe cada línea como VARIABLE=NOMBRE_DEL_SECRETO.',
+    headers: 'Encabezados',
+    headersHelp:
+      'Uno por línea: Nombre-Del-Encabezado: valor. Escribe {placeholder} donde va el valor de un secreto (por ejemplo {example}). Un servidor con su propio encabezado Authorization no usa el inicio de sesión.',
+    headersInvalid: 'Escribe cada línea como Nombre-Del-Encabezado: valor.',
+    clientId: 'ID de cliente para el inicio de sesión',
+    clientIdHelp:
+      'Solo si el inicio de sesión del servidor no puede registrar esta app por sí solo: el cliente que registraste allí. Déjalo vacío para registrarlo automáticamente.',
+    clientSecret: 'Secreto del cliente para el inicio de sesión',
+    clientSecretState: {
+      set: 'Hay un secreto de cliente guardado. Escribe uno nuevo para reemplazarlo.',
+      notSet: 'No hay secreto de cliente guardado (un cliente público).',
+    },
+    scopes: 'Ámbitos',
+    scopesHelp: 'Separados por espacios. Vacío: lo que pida el servidor.',
+    missing: 'Aún sin definir: {names}. El servidor no se puede usar hasta que lo estén.',
+    readOnly: 'Solo quien puede cambiar este servidor cambia sus secretos.',
+    submit: 'Guardar',
+    saveFailed: 'No se pudieron guardar las credenciales',
+    loadFailed: 'No se pudieron cargar las credenciales',
+  },
+  connection: {
+    regionLabel: 'Inicio de sesión',
+    status: {
+      connected: 'Conectado',
+      expired: 'Sesión vencida',
+      needs_sign_in: 'Necesita iniciar sesión',
+      error: 'Falló el inicio de sesión',
+    },
+    owner: {
+      person: 'Tu propio inicio de sesión',
+      org: 'El inicio de sesión de la app, que usan sus proyectos',
+    },
+    error: 'Qué salió mal: {message}',
+    connect: 'Conectar',
+    reconnect: 'Volver a conectar',
+    disconnect: 'Desconectar',
+    disconnectConfirm: {
+      title: '¿Desconectar {name}?',
+      description:
+        'Se elimina su inicio de sesión. Las sesiones no pueden usarlo hasta que alguien vuelva a conectarlo.',
+      confirm: 'Desconectar',
+    },
+    waiting: 'Termina de iniciar sesión en la página que se abrió. Esto se actualiza solo.',
+    usedBy: 'Lo usan: {names}',
+    usedByNone: 'Ningún proyecto lo usa todavía.',
+    failed: 'No se pudo cambiar el inicio de sesión',
+    loadFailed: 'No se pudo cargar el estado del inicio de sesión',
+  },
+} as const satisfies Translation<Catalog['mcpServers']>;

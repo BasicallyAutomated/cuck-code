@@ -1,0 +1,10 @@
+/*
+ * TranscriptFeed: the feed is where focus parks when a focused row is virtualized away, so its ring sits inside it.
+ * The scroller (ScrollAreaViewport) never smooth-scrolls and has no overscroll bounce: pinning and the prepend hold
+ * write scrollTop directly. Rows (the host's articles) carry no margins: Virtuoso measures them.
+ */
+@layer components {
+  .feed {
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+}

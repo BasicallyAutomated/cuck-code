@@ -1,0 +1,23 @@
+/* MemberPicker: the people take the room, the role and the button sit beside them and wrap under when narrow. */
+@layer components {
+  .member-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3) var(--cc-space-4);
+    align-items: flex-end;
+  }
+
+  .people {
+    flex: 3 1 calc(var(--cc-layout-sidebar-width) * 1.2);
+    min-inline-size: 0;
+  }
+
+  .role {
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) * 0.6);
+    min-inline-size: 0;
+  }
+
+  .submit {
+    flex: none;
+  }
+}

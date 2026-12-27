@@ -1,0 +1,78 @@
+/*
+ * CallGrid: tiles keep 16:9 and centre in the space; columns from data-columns, one column below the compact
+ * layout (the shell's data-layout).
+ */
+@layer components {
+  .frame {
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .grid,
+  .staged {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .grid {
+    --_columns: 1;
+
+    display: grid;
+    grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+    gap: var(--cc-space-3);
+    align-content: center;
+    overflow-y: auto;
+  }
+
+  .grid[data-columns='2'] {
+    --_columns: 2;
+  }
+
+  .grid[data-columns='3'] {
+    --_columns: 3;
+  }
+
+  .grid[data-columns='1'] {
+    max-inline-size: calc(var(--cc-layout-content-max-width) * 1.25);
+    margin-inline: auto;
+  }
+
+  :global([data-layout='compact']) .grid[data-columns] {
+    --_columns: 1;
+  }
+
+  .staged {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(var(--cc-space-16) * 3);
+    gap: var(--cc-space-3);
+  }
+
+  .stage {
+    min-block-size: 0;
+  }
+
+  .strip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-block-size: 0;
+    overflow-y: auto;
+  }
+
+  :global([data-layout='compact']) .staged {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  :global([data-layout='compact']) .strip {
+    flex-direction: row;
+    overflow: auto hidden;
+  }
+
+  :global([data-layout='compact']) .strip > * {
+    flex: 0 0 calc(var(--cc-space-16) * 2.5);
+  }
+}

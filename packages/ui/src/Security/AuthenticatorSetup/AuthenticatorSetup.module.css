@@ -1,0 +1,31 @@
+/* AuthenticatorSetup: the steps beside the QR code where there is room (the code wraps under them on phones). */
+@layer components {
+  .authenticator-setup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    min-inline-size: 0;
+  }
+
+  .scan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-4) var(--cc-space-6);
+    align-items: center;
+  }
+
+  .steps {
+    display: flex;
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) * 0.8);
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    margin: 0;
+    padding-inline-start: var(--cc-space-5);
+    color: var(--cc-color-fg);
+  }
+
+  .steps li::marker {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+  }
+}

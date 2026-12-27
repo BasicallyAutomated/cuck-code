@@ -1,0 +1,51 @@
+/*
+ * The state is in the shape (PresenceDot.tsx); the ink only echoes it. Status inks are checked as indicators on
+ * the plain and tinted surfaces; offline takes the muted ink, so its ring still reads at 3:1. Every shape is a fill
+ * in currentcolor, so forced colours keep them all (CanvasText) and only the colour is lost.
+ */
+@layer components {
+  .dot {
+    display: inline-flex;
+    flex: none;
+    vertical-align: middle;
+  }
+
+  .sm {
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+  }
+
+  .md {
+    inline-size: var(--cc-space-3);
+    block-size: var(--cc-space-3);
+  }
+
+  .glyph {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    fill: currentcolor;
+  }
+
+  .online {
+    color: var(--cc-color-success);
+  }
+
+  .away {
+    color: var(--cc-color-warning);
+  }
+
+  .busy {
+    color: var(--cc-color-danger);
+  }
+
+  .offline {
+    color: var(--cc-color-fg-muted);
+  }
+
+  @media (forced-colors: active) {
+    .glyph {
+      color: var(--cc-color-fg);
+    }
+  }
+}

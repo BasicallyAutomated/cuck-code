@@ -1,0 +1,104 @@
+/*
+ * DiffView: the code surface (like CodeEditor's frame) with a header row over the merge view. In split layout the
+ * header is two equal columns, so "Original" and "Changed" sit over their editors; the layout switch ends the row.
+ * The engine's own look (washes, gutters, the folded stretches) is the code theme (../CodeEditor/theme.ts).
+ */
+@layer components {
+  /* `height="auto"` sets --_code-max-lines (CSSOM) for the engine's scroll limit and the fallback's preview. */
+  .diff-view {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-code-bg);
+    color: var(--cc-color-code-fg);
+
+    /* The code metrics, so the `auto` height's `1lh` is one code line. */
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .fill {
+    block-size: 100%;
+  }
+
+  .header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--cc-space-2);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3) var(--cc-space-1);
+    border-block-end: thin solid var(--cc-color-border);
+    background-color: var(--cc-color-surface);
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-sans);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .header:not(.split) > .end {
+    justify-content: flex-end;
+  }
+
+  .side {
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .host {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .host > * {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  /* A hunk's slot (inside the engine's block widget): its lines, then its decision controls. */
+  .slot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3) var(--cc-space-1);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .range {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+  }
+}

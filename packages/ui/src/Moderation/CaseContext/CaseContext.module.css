@@ -1,0 +1,41 @@
+/* CaseContext: a quiet transcript; the reported message on the danger edge and tint; tokens only. */
+@layer components {
+  .context {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .message {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: flex-start;
+    min-inline-size: 0;
+    padding: var(--cc-space-2);
+    border-inline-start: var(--cc-space-0_5) solid transparent;
+    border-radius: var(--cc-radius-control);
+  }
+
+  .reported {
+    border-inline-start-color: var(--cc-color-danger);
+    background-color: var(--cc-color-danger-subtle);
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: baseline;
+  }
+}

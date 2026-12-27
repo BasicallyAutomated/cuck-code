@@ -1,0 +1,38 @@
+/* FileLabel: icon, name, folder (muted, the first to truncate), git letter; one line. */
+@layer components {
+  .file-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--cc-space-1_5);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    white-space: nowrap;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    align-self: center;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .name {
+    flex: none;
+    max-inline-size: 100%;
+    overflow: hidden;
+    color: var(--cc-color-fg);
+    text-overflow: ellipsis;
+  }
+
+  .directory {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-overflow: ellipsis;
+  }
+}

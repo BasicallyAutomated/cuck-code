@@ -1,0 +1,43 @@
+/* UsageMeter: the Meter's head (label start, figures end, wrapping), the bar, a muted caption. */
+@layer components {
+  .usage-meter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1_5);
+    min-inline-size: 0;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-3);
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .label {
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .value {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: baseline;
+  }
+
+  .figures {
+    color: var(--cc-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .caption {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+}

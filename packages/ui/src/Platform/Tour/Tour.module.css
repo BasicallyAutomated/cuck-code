@@ -1,0 +1,19 @@
+/* Tour: the Popover's raised surface (overlay radius, md shadow) on the popover layer; the accent hairline marks a tip. */
+@layer components {
+  .popup {
+    box-sizing: border-box;
+    max-inline-size: min(var(--cc-layout-sidebar-width), var(--available-width));
+    max-block-size: var(--available-height);
+    overflow-y: auto;
+    padding: var(--cc-space-4);
+    border: thin solid var(--cc-color-accent);
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+}

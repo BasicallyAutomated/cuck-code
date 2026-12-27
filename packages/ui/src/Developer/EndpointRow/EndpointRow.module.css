@@ -1,0 +1,37 @@
+/* EndpointRow: badge, then path over summary; full width, text aligned to the start. */
+@layer components {
+  .endpoint-row {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: flex-start;
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding-block: var(--cc-space-1_5);
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+    text-align: start;
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .path {
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .summary {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    overflow-wrap: anywhere;
+  }
+}

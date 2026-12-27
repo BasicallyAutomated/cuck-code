@@ -1,0 +1,124 @@
+/*
+ * Gallery layout only (feature modules never restyle library components). The page is capped at the content
+ * width token, so section screenshots have the same width whatever shell surrounds the route.
+ */
+@layer features {
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--layout-content-max-width);
+    margin-inline: auto;
+    padding-block: var(--space-6) var(--space-16);
+    padding-inline: var(--space-4);
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-inline-size: 0;
+    padding-block-start: var(--space-4);
+    border-block-start: thin solid var(--color-border);
+  }
+
+  .list-frame,
+  .scroll-frame {
+    block-size: calc(var(--layout-min-row) * 6);
+    min-inline-size: 0;
+    overflow: hidden;
+    border: thin solid var(--color-border);
+    border-radius: var(--radius-container);
+  }
+
+  /* A ScrollArea scrolls only inside a height-bounded grid/flex parent (the same contract as ShellPage). */
+  .scroll-frame {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  /* The document editor fills its container: a bounded box, as on a page. */
+  .editor-frame {
+    display: flex;
+    flex-direction: column;
+    block-size: calc(var(--layout-min-row) * 14);
+    min-inline-size: 0;
+  }
+
+  .frame-compact,
+  .frame-medium,
+  .frame-expanded {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: var(--space-3);
+    border: thin dashed var(--color-border-strong);
+    border-radius: var(--radius-container);
+  }
+
+  .frame-compact {
+    inline-size: calc(var(--layout-sidebar-width) * 1.1);
+  }
+
+  .frame-medium {
+    inline-size: calc(var(--layout-sidebar-width) * 1.7);
+  }
+
+  .frame-expanded {
+    inline-size: 100%;
+  }
+
+  .icon-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    min-inline-size: 0;
+    padding: var(--space-2);
+    border: thin solid var(--color-border);
+    border-radius: var(--radius-container);
+  }
+
+  /* Rail and tab bar specimens sit on the sunken sky, as they do in the shell. */
+  .nav-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    inline-size: var(--layout-nav-rail-width);
+    padding-block: var(--space-2);
+    border-radius: var(--radius-container);
+    background: var(--color-surface-sunken);
+  }
+
+  .nav-tabs {
+    display: flex;
+    block-size: var(--layout-bottom-tabs-height);
+    border-radius: var(--radius-container);
+    background: var(--color-surface-sunken);
+  }
+
+  .nav-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    inline-size: var(--layout-sidebar-width);
+    max-inline-size: 100%;
+  }
+
+  /* The intro demo: a bounded box the splash covers, and a three-region mock shell (rail, sidebar, main). */
+  .intro-frame {
+    block-size: calc(var(--layout-min-row) * 7);
+    overflow: hidden;
+  }
+
+  .intro-shell {
+    display: grid;
+    grid-template-columns: auto minmax(0, 12rem) minmax(0, 1fr);
+    gap: var(--space-3);
+    box-sizing: border-box;
+    block-size: 100%;
+    padding: var(--space-3);
+  }
+}

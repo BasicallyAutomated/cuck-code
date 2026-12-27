@@ -1,0 +1,93 @@
+/*
+ * The font role, the step's size and line height, and (lines) the first line box tinted, so the line height is
+ * visible (`1lh` is the element's own used line height).
+ */
+@layer components {
+  .type-specimen {
+    margin: 0;
+    color: var(--cc-color-fg);
+    overflow-wrap: anywhere;
+  }
+
+  .family-sans {
+    font-family: var(--cc-font-sans);
+  }
+
+  .family-display {
+    font-family: var(--cc-font-display);
+  }
+
+  .family-mono {
+    font-family: var(--cc-font-mono);
+  }
+
+  .size-xs {
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .size-sm {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .size-md {
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .size-lg {
+    font-size: var(--cc-font-size-lg);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .size-xl {
+    font-size: var(--cc-font-size-xl);
+    line-height: var(--cc-line-height-xl);
+  }
+
+  .size-2xl {
+    font-size: var(--cc-font-size-2xl);
+    line-height: var(--cc-line-height-2xl);
+  }
+
+  .size-3xl {
+    font-size: var(--cc-font-size-3xl);
+    line-height: var(--cc-line-height-3xl);
+  }
+
+  .weight-regular {
+    font-weight: var(--cc-font-weight-regular);
+  }
+
+  .weight-medium {
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .weight-semibold {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .weight-bold {
+    font-weight: var(--cc-font-weight-bold);
+  }
+
+  /* The first line box, tinted behind the text: its height is the step's line height (`1lh`, the used value). */
+  .lines {
+    position: relative;
+  }
+
+  .lines::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 1lh;
+    background-color: var(--cc-color-accent-subtle);
+    content: '';
+  }
+
+  /* Positioned after the tint, so it paints above it. */
+  .text {
+    position: relative;
+  }
+}

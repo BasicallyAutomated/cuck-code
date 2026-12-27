@@ -1,0 +1,78 @@
+/*
+ * MaskCanvas: the picture and the mask stacked in one grid cell at the picture's shape (--_aspect); the mask is
+ * see-through so the picture shows under the strokes. The crop frame darkens everything outside it with a wide
+ * overlay shadow and outlines itself; the keyboard cursor is a ring the brush's size (--_brush).
+ */
+@layer components {
+  .surface {
+    --_aspect: 1;
+    --_brush: 0.08;
+
+    display: grid;
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: calc(var(--cc-layout-sidebar-width) * 2);
+    aspect-ratio: var(--_aspect);
+    overflow: hidden;
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+    touch-action: none;
+    user-select: none;
+  }
+
+  .image,
+  .paint {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .paint {
+    display: grid;
+    cursor: crosshair;
+  }
+
+  .image {
+    object-fit: contain;
+  }
+
+  /*
+   * The tint the painted mask shows in (`color`), and an opaque ink for the offscreen mask (`border-color`; no
+   * border is drawn): MaskCanvas reads both, resolved, when it paints.
+   */
+  .mask {
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0 none var(--cc-color-fg);
+    color: var(--cc-color-selection);
+  }
+
+  .veil {
+    position: absolute;
+    inset: 0;
+    background-color: var(--cc-color-overlay);
+    pointer-events: none;
+  }
+
+  .frame {
+    position: absolute;
+    box-sizing: border-box;
+    border: var(--cc-space-0_5) dashed var(--cc-color-accent-fg);
+    pointer-events: none;
+  }
+
+  .cursor {
+    position: absolute;
+    inline-size: calc(var(--_brush) * 100%);
+    aspect-ratio: 1;
+    border: var(--cc-space-0_5) solid var(--cc-color-focus-ring);
+    border-radius: var(--cc-radius-full);
+    translate: -50% -50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .visible {
+    opacity: 1;
+  }
+}

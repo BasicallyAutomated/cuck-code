@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.server.tsbuildinfo",
+    // DOM: the shared contract and its zod schemas (src/api) are written for the app and type their errors with it.
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"]
+  },
+  "include": ["**/*.ts", "../src/vite-env-worker.d.ts"],
+  "exclude": ["node_modules"]
+}

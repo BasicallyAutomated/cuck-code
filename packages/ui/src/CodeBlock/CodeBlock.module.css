@@ -1,0 +1,107 @@
+/*
+ * Code surface. Long lines scroll horizontally inside the named region (never wrap: indentation is meaning);
+ * collapsed blocks clip at a whole number of lines. The clip height counts in `lh` (the scroller's own used
+ * line height) rather than multiplying the line-height token: the brand schema allows unitless line heights,
+ * and `n * 1.5` is not a length, so token math would silently drop the clip (max-block-size: none).
+ */
+@layer components {
+  /*
+   * The block is set apart by its own fill; only on the dark scheme, where the code ground sits close to the
+   * night page, does it take the decorative hairline. The light scheme's edge is transparent, which still
+   * outlines the block in forced colors.
+   */
+  .code-block {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-code-bg);
+    color: var(--cc-color-code-fg);
+  }
+
+  :global(:root[data-theme='dark']) .code-block {
+    border-color: var(--cc-color-border);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .code-block {
+      border-color: var(--cc-color-border);
+    }
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cc-space-2);
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-3) var(--cc-space-1);
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .language {
+    overflow: hidden;
+    color: var(--cc-color-fg-muted);
+    font-family: var(--cc-font-sans);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .scroller {
+    --_visible-lines: 1;
+
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+
+    /* Same metrics as .pre, so `1lh` here is exactly one code line. */
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /*
+   * Top padding plus exactly n lines: the clip edge falls between line n and n + 1. (Both paddings would
+   * show the top of line n + 1 in the bottom padding — hidden only while <code> used the UA monospace,
+   * whose taller line boxes pushed it out.)
+   */
+  .collapsed {
+    max-block-size: calc(var(--_visible-lines) * 1lh + var(--cc-space-3));
+  }
+
+  .pre {
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: 100%;
+    margin: 0;
+    padding: var(--cc-space-3);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    font-variant-ligatures: none;
+    line-height: var(--cc-line-height-sm);
+    tab-size: 2;
+    white-space: pre;
+  }
+
+  /* The <code> inside takes the block's metrics (the UA would otherwise give it its own monospace face). */
+  .pre > code {
+    font: inherit;
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    padding: var(--cc-space-1);
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  .hidden-count {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+}

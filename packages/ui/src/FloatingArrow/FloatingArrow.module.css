@@ -1,0 +1,55 @@
+/*
+ * Arrow placement per Base UI `data-side` (the side of the anchor the popup sits on): the arrow sits just
+ * outside the popup edge facing the anchor and is rotated to point at it. Popups only use block sides and
+ * the logical inline sides, so no physical left/right appears here.
+ */
+@layer components {
+  .arrow {
+    display: flex;
+    position: absolute;
+    inline-size: var(--cc-space-4);
+    block-size: var(--cc-space-2);
+  }
+
+  .raised {
+    color: var(--cc-color-surface-raised);
+  }
+
+  .inverse {
+    color: var(--cc-color-fg);
+  }
+
+  .shape {
+    inline-size: 100%;
+    block-size: 100%;
+    fill: currentcolor;
+  }
+
+  .arrow[data-side='bottom'] {
+    inset-block-end: 100%;
+  }
+
+  .arrow[data-side='top'] {
+    inset-block-start: 100%;
+    rotate: 180deg;
+  }
+
+  /* Inline sides: the box is laid out unrotated, so re-center it on the edge it is turned onto. */
+  .arrow[data-side='inline-end'] {
+    inset-inline-end: calc(100% - var(--cc-space-1));
+    rotate: -90deg;
+  }
+
+  .arrow[data-side='inline-start'] {
+    inset-inline-start: calc(100% - var(--cc-space-1));
+    rotate: 90deg;
+  }
+
+  .arrow[data-side='inline-end']:dir(rtl) {
+    rotate: 90deg;
+  }
+
+  .arrow[data-side='inline-start']:dir(rtl) {
+    rotate: -90deg;
+  }
+}

@@ -1,0 +1,16 @@
+/* IncomingCall: the caller centred; the answers in one wrapping row, Accept last (the reading end). */
+@layer components {
+  .caller {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--cc-space-2);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    justify-content: flex-end;
+    inline-size: 100%;
+  }
+}

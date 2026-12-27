@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+  A code app's document (./document.ts fills it): the strict CSP first, then the bridge runtime, then the app.
+  connect-src 'none': no network from the app (fetch, XHR, WebSocket, EventSource, beacons); its only way out is
+  the bridge. No remote scripts, styles, images, fonts, frames or workers; no form posts; no <base>.
+
+  The code-app runtime: the only script the host puts in a code app's document, ahead of the app's own HTML. It runs
+  INSIDE the sandboxed frame (an opaque origin, no network: the document's CSP has `connect-src 'none'`), so it is
+  plain browser JavaScript, inlined as text (./document.ts) and never part of the app's bundle.
+  It gives the app `window.app`, a tiny API over the bridge (./protocol.ts): own storage, a question to the assistant,
+  a fetch through the backend's proxy. Every call is a message to the parent window; answers are accepted only from
+  the parent window and only on the bridge channel. It also tells the host when it is up (`ready`) and how tall the
+  content is (`resize`), so the frame fits it.
+  Runtime-page mode (APPS_ORIGIN): the same script runs in the user-content origin's runtime page, where the host
+  then sends the app's HTML (`load`, once); it is inserted here and its scripts run (the page's own CSP allows inline
+  scripts and nothing else).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const CHANNEL = 'app-bridge/1';
+        const pending = new Map();
+        let nextId = 1;
+        let loaded = false;
+
+        const call = (method, params) =>
+          new Promise((resolve, reject) => {
+            const id = nextId;
+            nextId += 1;
+            pending.set(id, { resolve, reject });
+            window.parent.postMessage({ channel: CHANNEL, id, method, params }, '*');
+          });
+
+        /** Inserts the app's HTML into this (runtime) page once; its scripts are re-created so that they run, in order. */
+        const load = (html) => {
+          if (loaded || typeof html !== 'string') return;
+          loaded = true;
+          const parsed = new DOMParser().parseFromString(html, 'text/html');
+          const adopt = (from, into) => {
+            for (const node of [...from.childNodes]) {
+              if (node.nodeName === 'SCRIPT') {
+                const script = document.createElement('script');
+                script.textContent = node.textContent;
+                into.append(script);
+              } else {
+                into.append(document.importNode(node, true));
+              }
+            }
+          };
+          adopt(parsed.head, document.head);
+          adopt(parsed.body, document.body);
+        };
+
+        window.addEventListener('message', (event) => {
+          if (event.source !== window.parent) return;
+          const data = event.data;
+          if (typeof data !== 'object' || data === null || data.channel !== CHANNEL) return;
+          if (data.type === 'load') {
+            load(data.html);
+            return;
+          }
+          const entry = pending.get(data.id);
+          if (entry === undefined) return;
+          pending.delete(data.id);
+          if (data.ok === true) entry.resolve(data.result);
+          else entry.reject(new Error(data.error && typeof data.error.code === 'string' ? data.error.code : 'failed'));
+        });
+
+        const app = Object.freeze({
+          storage: Object.freeze({
+            get: (key) => call('storage.get', { key: String(key) }),
+            set: (key, value) => call('storage.set', { key: String(key), value: String(value) }),
+            remove: (key) => call('storage.remove', { key: String(key) }),
+            keys: () => call('storage.keys', {}),
+          }),
+          ai: Object.freeze({ ask: (prompt) => call('ai.ask', { prompt: String(prompt) }) }),
+          fetchUrl: (url) => call('net.fetch', { url: String(url) }),
+          // The raw bridge, for runtimes layered on this one (the plugin runtime, packages/ui/src/Plugins/PluginFrame). It
+          // grants nothing: the host checks every method and its permission, whoever calls.
+          call: (method, params) => call(String(method), params),
+        });
+        Object.defineProperty(window, 'app', { value: app, enumerable: true });
+
+        const report = () => {
+          window.parent.postMessage(
+            { channel: CHANNEL, method: 'resize', height: document.documentElement.scrollHeight },
+            '*',
+          );
+        };
+        window.addEventListener('load', () => {
+          report();
+          new ResizeObserver(report).observe(document.documentElement);
+        });
+        // Leaving this document (the app navigating its frame elsewhere) ends the bridge: the host stops answering.
+        window.addEventListener('pagehide', () => {
+          window.parent.postMessage({ channel: CHANNEL, method: 'leaving' }, '*');
+        });
+        window.parent.postMessage({ channel: CHANNEL, method: 'ready' }, '*');
+      })();
+    </script>
+  </head>
+  <body>
+    %APP%
+  </body>
+</html>

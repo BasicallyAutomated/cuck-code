@@ -1,0 +1,67 @@
+/*
+ * FolderGrid: auto-filling columns (from the brand's layout sizes, so a rebrand scales them), every cell as tall as its
+ * row so cards side by side line up. While a card is held it gets a dashed accent edge, the target under the pointer
+ * the solid accent ring, and a raised chip with the card's name follows the pointer. Touch keeps native scrolling:
+ * dragging is for mouse and pen only.
+ */
+@layer components {
+  .folder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--cc-layout-sidebar-width) * 0.95), 100%), 1fr));
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .cell {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border-radius: var(--cc-radius-container);
+    outline: var(--cc-focus-ring-width) solid transparent;
+    outline-offset: var(--cc-focus-ring-offset);
+    transition: outline-color var(--cc-duration-fast) var(--cc-easing-standard);
+
+    > * {
+      flex: 1 1 auto;
+    }
+  }
+
+  .movable {
+    user-select: none;
+  }
+
+  .held {
+    outline-style: dashed;
+    outline-color: var(--cc-color-accent);
+  }
+
+  .over {
+    outline-color: var(--cc-color-accent);
+  }
+
+  .chip {
+    position: fixed;
+    z-index: var(--cc-z-popover);
+    max-inline-size: calc(var(--cc-layout-sidebar-width) * 0.9);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2);
+    overflow: hidden;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-md);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+}

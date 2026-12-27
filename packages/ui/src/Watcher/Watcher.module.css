@@ -1,0 +1,23 @@
+/* The Watcher's boxes (its art and motion: ../TagEye/art.module.css). */
+@layer components {
+  .status {
+    display: inline-flex;
+  }
+
+  .inline {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+
+  .sm {
+    inline-size: var(--cc-space-16);
+  }
+
+  .md {
+    inline-size: calc(var(--cc-space-16) * 1.5);
+  }
+
+  .lg {
+    inline-size: calc(var(--cc-space-16) * 2);
+  }
+}

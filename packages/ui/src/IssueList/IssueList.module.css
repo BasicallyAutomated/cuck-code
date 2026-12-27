@@ -1,0 +1,20 @@
+/* IssueList: the issues as a plain list inside the callout, one per line. */
+@layer components {
+  .issue-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+
+  /* A selectable issue: a full-width row whose words wrap like the plain ones. */
+  .issue {
+    inline-size: 100%;
+    padding-block: var(--cc-space-1);
+    text-align: start;
+    white-space: normal;
+  }
+}

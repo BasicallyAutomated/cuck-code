@@ -1,0 +1,36 @@
+/*
+ * QrCode: dark modules on a light plate in every theme. `color-scheme: light` makes the brand's light-dark() tokens
+ * resolve to their light values here (scanners read dark-on-light best); forced colours keep the plate as drawn, so
+ * a contrast theme never inverts or blanks the code. The quiet zone is part of the drawing (QUIET_ZONE).
+ */
+@layer components {
+  .qr-code {
+    display: inline-flex;
+    flex: none;
+    padding: var(--cc-space-1);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background: var(--cc-color-surface);
+    color-scheme: light;
+    forced-color-adjust: none;
+  }
+
+  .svg {
+    display: block;
+    inline-size: calc(var(--cc-space-16) * 2.75);
+    block-size: auto;
+    aspect-ratio: 1;
+  }
+
+  .qr-code[data-size='sm'] .svg {
+    inline-size: calc(var(--cc-space-16) * 2);
+  }
+
+  .qr-code[data-size='lg'] .svg {
+    inline-size: calc(var(--cc-space-16) * 3.5);
+  }
+
+  .modules {
+    fill: var(--cc-color-fg);
+  }
+}

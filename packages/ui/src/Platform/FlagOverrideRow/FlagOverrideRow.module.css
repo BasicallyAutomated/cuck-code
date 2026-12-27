@@ -1,0 +1,42 @@
+/* FlagOverrideRow: the flag's words and badges beside (or, narrow, above) its override control. */
+@layer components {
+  .flag-override-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3);
+    align-items: center;
+    justify-content: space-between;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-3);
+  }
+
+  .about {
+    display: flex;
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) * 0.8);
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .name {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+  }
+}

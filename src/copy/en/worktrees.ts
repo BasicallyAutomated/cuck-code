@@ -1,0 +1,136 @@
+/**
+ * Copy owned by working trees on devices (devices D7, D8): the Code tab's Working trees panel
+ * (src/features/code/views/worktrees), the fleet machine view's trees section (src/features/fleet/machines) and the
+ * wipe flow they share (src/app/worktrees). Loads with both tabs.
+ */
+export const worktrees = {
+  tab: 'Working trees',
+  title: 'Working trees',
+  intro:
+    'The main branch stays in the canonical repository. Every other copy is a working tree, on this server or on one of your devices: see where each one is, and wipe the ones you no longer need.',
+  regionLabel: 'Working trees of this project',
+  errorTitle: 'Couldn’t load the working trees',
+  empty: {
+    title: 'No working trees',
+    description: 'Lanes, task branches and trees you make on your devices show here.',
+  },
+  canonical: {
+    title: 'Canonical repository',
+    badge: 'Canonical',
+    note: 'Holds the main branch. It is never a working tree and can’t be wiped here.',
+    head: '{branch} at {head}',
+    noCommit: '{branch}, no commit yet',
+  },
+  device: {
+    hub: 'This server',
+    online: 'Online',
+    offline: 'Offline',
+  },
+  counts: {
+    aheadBehind: 'Ahead {ahead} · behind {behind}',
+    unknown: 'Commits not reported yet',
+    dirty: 'Uncommitted files: {count}',
+    dirtyUnknown: 'Uncommitted files not reported yet',
+    clean: 'No uncommitted files',
+  },
+  lastSeen: 'Last seen {when}',
+  neverSeen: 'Not reported yet',
+  legacy: 'Older folder inside the project',
+  purpose: {
+    lane: 'Lane',
+    task: 'Task branch',
+    best_of_n: 'Best-of-N',
+    crew: 'Crew',
+    snapshot: 'Snapshot',
+    manual: 'Made by hand',
+    transfer: 'Transfer',
+  },
+  status: {
+    active: 'Active',
+    missing: 'Missing',
+    wipe_queued: 'Wipe queued',
+    wiping: 'Wiping',
+    wiped: 'Wiped',
+    failed: 'Wipe failed',
+  },
+  statusHint: {
+    missing: 'Its device no longer has it. Wiping it only closes the record.',
+    wipe_queued: 'Its device is offline: it is wiped when the device next connects.',
+    wiping: 'The device is deleting it now.',
+  },
+  wipeError: 'Last wipe failed: {error}',
+  inputs: {
+    linked: 'Local inputs linked: {paths}',
+    missing: 'Local inputs missing: {paths}',
+  },
+  wipe: {
+    button: 'Wipe',
+    label: 'Wipe {branch} on {device}',
+    title: 'Wipe this working tree?',
+    description:
+      'Its folder on {device} is deleted. It has no uncommitted files and no commits the canonical repository lacks.',
+    confirm: 'Wipe',
+    failed: 'Couldn’t wipe the working tree',
+  },
+  choice: {
+    title: 'This tree holds work',
+    titleMany: 'Trees that hold work',
+    description: 'It has {dirty} uncommitted files and {ahead} commits the canonical repository doesn’t have.',
+    descriptionUnknown: 'Its device hasn’t said what it holds yet, so it is treated as holding work.',
+    descriptionMany: 'Trees to wipe that hold work: {count}. Choose what happens to their work.',
+    label: 'What happens to the work',
+    save: 'Save it to the canonical repository first',
+    saveHint: 'Commits it on a wip branch named after the device, brings it into the canonical repository, then wipes.',
+    discard: 'Discard it',
+    discardHint: 'The work is lost. This can’t be undone.',
+    submit: 'Wipe',
+  },
+  done: {
+    wiped: 'Wiped',
+    queued: 'Queued: it is wiped when its device connects',
+    saved: 'Saved to {branch}, then wiped',
+    refused: 'Not wiped: {reason}',
+    summary: 'Wiped: {wiped} · queued: {queued} · not wiped: {refused}',
+  },
+  refusal: {
+    canonical: 'it is the canonical repository',
+    already_wiped: 'it was already wiped',
+    wiping: 'it is being wiped',
+    not_cuck_tree: 'its device says the folder isn’t one this app made',
+    changed: 'it changed since it was last seen; look again',
+    forbidden: 'you may not wipe it',
+    failed: 'the device answered an error',
+  },
+  wipeAll: {
+    button: 'Wipe all other trees',
+    title: 'Wipe every working tree of this project?',
+    description: 'Every working tree on every device is wiped. The canonical repository stays.',
+    confirm: 'Wipe all',
+  },
+  inputsSetting: {
+    title: 'Local inputs',
+    intro:
+      'Ignored folders a new tree needs, such as large data the repository doesn’t hold. Each device links them from a folder it keeps itself; the server never reads it.',
+    how: 'On each device, set that folder with the command line: tree inputs set {projectId} <folder>',
+    label: 'Paths, one per line',
+    description: 'Relative to the repository’s root. Globs like games/**/disc are allowed.',
+    none: 'None declared.',
+    save: 'Save',
+    saved: 'Local inputs saved',
+    failed: 'Couldn’t save the local inputs',
+    invalid: 'Not a path inside the repository: {path}',
+    errorTitle: 'Couldn’t load the local inputs',
+  },
+  devicePanel: {
+    title: 'Working trees on this device',
+    errorTitle: 'Couldn’t load this device’s working trees',
+    empty: 'No working trees on this device.',
+    hidden: 'Trees of projects you can’t open: {count}',
+    queued: 'Waiting for it to connect: {count}',
+    project: 'Project {project}',
+    wipeAll: 'Wipe all on this device',
+    wipeAllTitle: 'Wipe every working tree on {device}?',
+    wipeAllDescription:
+      'Every working tree on it that you may change is wiped. Canonical repositories are never touched.',
+  },
+} as const;

@@ -1,0 +1,60 @@
+/*
+ * Rows take the shared `item` palette (pressable.module.css) with an inset ring. The list fills its container
+ * through its scroller (ScrollAreaViewport; Virtuoso sizes it to 100%).
+ *
+ * Each row is a control-cornered box inset from the list's edges, the brand's selection shape (the current/selected
+ * tick, when drawn, sits at its inline start). Rows are spaced apart by a transparent block border the fill
+ * stops at (background-clip), never by margins: Virtuoso measures rows by their border box, so the spacing stays
+ * inside what it measures and scroll positions stay exact. The inset focus ring lands on that border, hugging the
+ * fill. In a grouped list the measured box is the row's wrapper, and the group label above an option is padding
+ * inside it, never a margin, for the same reason.
+ */
+@layer components {
+  .list {
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    margin-inline: var(--cc-space-2);
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-4);
+    border-block-width: var(--cc-space-0_5);
+    border-radius: var(--cc-radius-control);
+    background-clip: padding-box;
+  }
+
+  /* A grouped list's row: the measured box around the (optional) group label and the option. */
+  .entry {
+    display: flow-root;
+    min-inline-size: 0;
+  }
+
+  /*
+   * The group label: a small, quiet caption over the group's first row, its text aligned with the rows' text
+   * (the option's margin plus its padding), with air above it to set the group apart.
+   */
+  .section {
+    overflow: hidden;
+    padding-block: var(--cc-space-4) var(--cc-space-1);
+    padding-inline: calc(var(--cc-space-2) + var(--cc-space-4));
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+    letter-spacing: var(--cc-letter-spacing-wide);
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /*
+   * The first group needs no air above it: the list's own edge is there. By index, never :first-child (the first
+   * rendered row changes as the list scrolls, and its height must not).
+   */
+  .first > .section {
+    padding-block-start: var(--cc-space-1);
+  }
+}

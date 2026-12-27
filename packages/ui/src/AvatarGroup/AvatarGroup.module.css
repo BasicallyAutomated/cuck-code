@@ -1,0 +1,69 @@
+/*
+ * Each avatar sits in a page-coloured ring that cuts it out of the one before it; later avatars overlap earlier
+ * ones (document order paints them on top, no stacking numbers needed). The "+N" disc is an Avatar-sized neutral
+ * circle. Sizes follow Avatar.module.css; the overlap is about a quarter of the avatar, so initials stay readable.
+ */
+@layer components {
+  .group {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    vertical-align: middle;
+  }
+
+  .item {
+    display: inline-flex;
+    padding: var(--cc-space-0_5);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-bg);
+  }
+
+  .sm .item + .item {
+    margin-inline-start: calc(var(--cc-space-1_5) * -1);
+  }
+
+  .md .item + .item {
+    margin-inline-start: calc(var(--cc-space-2) * -1);
+  }
+
+  .lg .item + .item {
+    margin-inline-start: calc(var(--cc-space-3) * -1);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .sm .more {
+    min-inline-size: var(--cc-space-6);
+    block-size: var(--cc-space-6);
+    padding-inline: var(--cc-space-1);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .md .more {
+    min-inline-size: var(--cc-space-8);
+    block-size: var(--cc-space-8);
+    padding-inline: var(--cc-space-1);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .lg .more {
+    min-inline-size: var(--cc-space-12);
+    block-size: var(--cc-space-12);
+    padding-inline: var(--cc-space-1_5);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+}

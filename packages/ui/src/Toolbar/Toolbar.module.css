@@ -1,0 +1,49 @@
+/* Toolbar: a quiet strip of ghost icon buttons; groups sit apart, divided by a hairline rule. Wraps when narrow. */
+@layer components {
+  .toolbar {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .toolbar[data-orientation='vertical'] {
+    flex-flow: column nowrap;
+    align-items: stretch;
+  }
+
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-0_5);
+  }
+
+  .toolbar[data-orientation='vertical'] .group {
+    flex-direction: column;
+  }
+
+  .separator {
+    align-self: stretch;
+    margin-inline: var(--cc-space-1);
+    border-inline-start: thin solid var(--cc-color-border);
+  }
+
+  .toolbar[data-orientation='vertical'] .separator {
+    margin-block: var(--cc-space-1);
+    margin-inline: 0;
+    border-block-start: thin solid var(--cc-color-border);
+    border-inline-start: 0;
+  }
+
+  /* `overflow="scroll"`: one line that scrolls sideways (the buttons stay reachable by the arrow keys). */
+  .toolbar[data-overflow='scroll'] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .toolbar[data-overflow='scroll'] .group {
+    flex-wrap: nowrap;
+  }
+}

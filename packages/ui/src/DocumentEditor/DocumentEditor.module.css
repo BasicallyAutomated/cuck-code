@@ -1,0 +1,100 @@
+/*
+ * DocumentEditor: a column that fills its container (tabs, the view, the status line). The view takes the height
+ * left; the source field and the preview fill it and scroll themselves. Without a bounded container (a gallery
+ * specimen) the field keeps a usable minimum height and the column grows with it.
+ */
+@layer components {
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .tabs {
+    display: flex;
+    flex: none;
+    gap: var(--cc-space-1);
+    overflow-x: auto;
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .tab {
+    flex: none;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    white-space: nowrap;
+  }
+
+  .panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    padding-block-start: var(--cc-space-3);
+  }
+
+  .panel:focus-visible {
+    border-radius: var(--cc-radius-inline);
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  .source {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  /* The markdown source: a calm, full-height writing surface that scrolls itself. */
+  .field {
+    flex: 1 1 auto;
+    min-block-size: 12rem;
+    padding: var(--cc-space-3) var(--cc-space-4);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-md);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Split view: a little air on each side of the seam. */
+  .split-source {
+    block-size: 100%;
+    padding-inline-end: var(--cc-space-3);
+  }
+
+  .preview-pane {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-rows: minmax(0, 1fr);
+    block-size: 100%;
+    min-block-size: 12rem;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-field);
+    background-color: var(--cc-color-surface);
+  }
+
+  .split-preview {
+    margin-inline-start: var(--cc-space-3);
+  }
+
+  .preview {
+    padding: var(--cc-space-3) var(--cc-space-5);
+  }
+}

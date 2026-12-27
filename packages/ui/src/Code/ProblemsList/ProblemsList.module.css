@@ -1,0 +1,46 @@
+/* ProblemsList: rows inside VirtualTree's rows; the message takes the room and truncates, the facts stay whole. */
+@layer components {
+  .problems-list {
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .file {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .problem {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .message {
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--cc-color-fg);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .source,
+  .location {
+    flex: none;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    white-space: nowrap;
+  }
+
+  .location {
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,0 +1,27 @@
+/* HoverCard: Popover's floating surface (raised, soft cloud, overlay radius), sized for a card of content. */
+@layer components {
+  .positioner {
+    z-index: var(--cc-z-popover);
+  }
+
+  .popup {
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: min(calc(var(--cc-layout-sidebar-width) * 1.2), var(--available-width));
+    max-block-size: var(--available-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--cc-space-4);
+
+    /* Elevation, not an edge: the transparent hairline only shows in forced colors. */
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+}

@@ -1,0 +1,164 @@
+#!/bin/sh
+# build [--site <file>] <version> [<jobId> [<commit>]]   a runner pre-gate: build the image a deploy of <version>
+#                                                   moves to (<commit>: the request's full commit, `{commit}`)
+# build [--site <file>] --manual <branch|commit>    the same build by hand (the first self-update-capable image, or a
+#                                                   build without the runner)
+#
+# <version> is the build id `cc-<12 hex>` of a commit of CCSU_BRANCH in the canonical repository (CCSU_REPO). Root never
+# runs git there (an agent can write its config): the branch is first copied into root's own mirror (CCSU_MIRROR,
+# lib/common.sh ccsu_mirror_sync), and every git below reads the mirror only. The build reads only that commit (`git
+# archive` of the mirror onto local disk, never the share as a build context), builds the serve
+# image with the build id baked in (docker/serve/Dockerfile, ARG CUCK_BUILD_ID) and the commit as a label, loads it as
+# CCSU_IMAGE:<version>, checks both, and prunes old builds. It changes nothing the running app uses: the runner moves
+# `:latest` later, only if every pre-gate passed.
+#
+# Where it runs: on this host, in the BuildKit builder CCSU_BUILDER (a docker-container builder made by
+# install-runner.sh with a memory and CPU cap and the build slice as its cgroup parent: the default builder would run
+# every RUN inside dockerd's own cgroup, uncapped), with the host-side parts (archive, tar, rm) in CCSU_SLICE at nice
+# 19 and idle IO. With CCSU_BUILD_HOST set, it builds on that machine over ssh instead and loads the image here.
+#
+# Idempotent: an image already tagged <version> whose commit label is right is a pass with no build, so a runner
+# restarted mid-build re-runs it safely. One build at a time (CCSU_BUILD_LOCK).
+set -eu
+CCSU_SCRIPT=build
+here="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+# shellcheck source=../lib/common.sh
+. "$here/../lib/common.sh"
+ccsu_parse_site "$@"
+shift "$CCSU_SHIFT"
+ccsu_need CCSU_REPO CCSU_IMAGE CCSU_STATE_DIR CCSU_BUILD_LOCK CCSU_MIRROR
+
+# One build at a time: re-run this script under the build lock (CCSU_BUILD_LOCKED marks the second run).
+if [ "${CCSU_BUILD_LOCKED:-}" != 1 ]; then
+  mkdir -p "$(dirname -- "$CCSU_BUILD_LOCK")"
+  CCSU_BUILD_LOCKED=1 CCSU_SITE="$ccsu_site_file" exec flock -E 75 -w "${CCSU_BUILD_LOCK_WAIT:-3600}" \
+    "$CCSU_BUILD_LOCK" "$0" "$@"
+fi
+
+manual=0
+if [ "${1:-}" = "--manual" ]; then
+  manual=1
+  shift
+fi
+want="${1:?usage: build [--site <file>] <version> [<jobId>] | build [--site <file>] --manual <commit>}"
+job="${2:-manual}"
+full="${3:-}"
+
+case "$CCSU_DOCKERFILE" in *[!A-Za-z0-9._/-]* | /* | *..*) CCSU_DIE_CODE=2 ccsu_die "CCSU_DOCKERFILE must be a plain relative path" ;; esac
+
+# The commit, from root's mirror of the branch (only a commit on it is ever built).
+ccsu_mirror_sync "$CCSU_BRANCH"
+if [ "$manual" = 1 ]; then
+  # The branch's name (its tip) or a commit id; nothing else reaches git (no option, no other ref).
+  if [ "$want" = "$CCSU_BRANCH" ]; then
+    ref="refs/heads/$CCSU_BRANCH"
+  else
+    case "$want" in *[!0-9a-f]* | '' | ?????? | ????? | ???? | ??? | ?? | ?) CCSU_DIE_CODE=2 ccsu_die "not $CCSU_BRANCH or a commit id (7 to 64 hex): $want" ;; esac
+    ref="$want"
+  fi
+  sha="$(ccsu_mirror_git rev-parse --verify --quiet "$ref^{commit}")" || ccsu_die "no commit $want on $CCSU_BRANCH of $CCSU_REPO"
+else
+  case "$want" in
+    cc-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]) ;;
+    *) CCSU_DIE_CODE=2 ccsu_die "not a build id (cc-<12 hex>): $want" ;;
+  esac
+  if [ -n "$full" ]; then
+    # The full commit the request carries: taken as the object (a 40-hex name is never read as a ref).
+    case "$full" in
+      *[!0-9a-f]*) CCSU_DIE_CODE=2 ccsu_die "not a full commit (40 hex): $full" ;;
+    esac
+    [ "${#full}" -eq 40 ] || CCSU_DIE_CODE=2 ccsu_die "not a full commit (40 hex): $full"
+    sha="$(ccsu_mirror_git rev-parse --verify --quiet "$full^{commit}")" ||
+      ccsu_die "commit $full is not on $CCSU_BRANCH of $CCSU_REPO"
+  else
+    sha="$(ccsu_mirror_git rev-parse --verify --quiet "${want#cc-}^{commit}")" ||
+      ccsu_die "build id $want names no single commit on $CCSU_BRANCH of $CCSU_REPO"
+  fi
+fi
+version="$(ccsu_version_of "$sha")"
+[ "$manual" = 1 ] || [ "$version" = "$want" ] || ccsu_die "build id $want resolves to $version"
+ccsu_mirror_git merge-base --is-ancestor "$sha" "refs/heads/$CCSU_BRANCH" ||
+  ccsu_die "$version ($sha) is not on $CCSU_BRANCH: only a commit on $CCSU_BRANCH is built"
+image="$CCSU_IMAGE:$version"
+ccsu_say "job $job: $image from $sha"
+
+label_of() { docker image inspect -f '{{index .Config.Labels "org.cuckcode.commit"}}' "$1" 2>/dev/null || true; }
+
+check_image() {
+  [ "$(label_of "$image")" = "$sha" ] || ccsu_die "$image does not carry the commit label $sha"
+  baked="$(docker run --rm --network none --entrypoint node "$image" \
+    -e 'process.stdout.write(process.env.CUCK_BUILD_ID ?? "")' 2>/dev/null || true)"
+  [ "$baked" = "$version" ] || ccsu_die "$image reports build id '${baked}', not $version"
+}
+
+prune() {
+  short() { printf '%s' "$1" | sed 's/^sha256://' | cut -c1-12; }
+  latest="$(short "$(docker image inspect -f '{{.Id}}' "$CCSU_IMAGE:latest" 2>/dev/null || true)")"
+  rollback="$(short "$(docker image inspect -f '{{.Id}}' "$CCSU_IMAGE:rollback" 2>/dev/null || true)")"
+  kept=0
+  # Newest first. Only build ids are ever removed; :latest, :rollback and any other tag are left alone, and so is the
+  # image of any build id that :latest or :rollback points at.
+  docker image ls "$CCSU_IMAGE" --format '{{.Tag}} {{.ID}}' | while read -r tag id; do
+    case "$tag" in cc-[0-9a-f]*) ;; *) continue ;; esac
+    [ "${#tag}" -eq 15 ] || continue
+    id="$(short "$id")"
+    if [ "$tag" = "$version" ] || [ "$id" = "$latest" ] || [ "$id" = "$rollback" ]; then continue; fi
+    kept=$((kept + 1))
+    [ "$kept" -le "$CCSU_KEEP" ] && continue
+    ccsu_say "pruning $CCSU_IMAGE:$tag"
+    docker image rm "$CCSU_IMAGE:$tag" >/dev/null || ccsu_say "could not prune $CCSU_IMAGE:$tag (kept)"
+  done
+  if [ -z "${CCSU_BUILD_HOST:-}" ]; then
+    docker buildx prune --builder "$CCSU_BUILDER" --force --keep-storage "$CCSU_BUILDKIT_KEEP" >/dev/null 2>&1 ||
+      docker buildx prune --builder "$CCSU_BUILDER" --force --max-used-space "$CCSU_BUILDKIT_KEEP" >/dev/null 2>&1 ||
+      ccsu_say "the build cache was not pruned (kept)"
+  fi
+}
+
+if [ "$(label_of "$image")" = "$sha" ]; then
+  ccsu_say "$image is already built from $sha: nothing to build"
+  check_image
+  ccsu_mirror_git update-ref "refs/ccsu/built/$sha" "$sha"
+  prune
+  echo "built $image ($sha)"
+  exit 0
+fi
+
+ctx="$CCSU_STATE_DIR/build/$sha"
+cleanup() {
+  if [ -z "${CCSU_BUILD_HOST:-}" ]; then ccsu_capped rm -rf -- "$ctx" "$ctx.tar" >/dev/null 2>&1 || true; fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+
+if [ -z "${CCSU_BUILD_HOST:-}" ]; then
+  ccsu_capped rm -rf -- "$ctx" "$ctx.tar"
+  mkdir -p "$ctx"
+  chmod 0700 "$ctx"
+  # The commit's files only, from the mirror onto local disk: the build context never reads the share, and no config
+  # of the share's repository applies (lib/git-clean).
+  # shellcheck disable=SC2016 # the inner shell expands its own positional arguments
+  ccsu_capped sh -c 'set -e; "$1" --git-dir="$2" archive --format=tar "$3" >"$4.tar"; tar -x -C "$4" -f "$4.tar"; rm -f -- "$4.tar"' \
+    sh "$ccsu_lib/git-clean" "$CCSU_MIRROR" "$sha" "$ctx"
+  docker buildx build --builder "$CCSU_BUILDER" --platform "$CCSU_PLATFORM" -f "$ctx/$CCSU_DOCKERFILE" \
+    --build-arg "CUCK_BUILD_ID=$version" --label "org.cuckcode.commit=$sha" --label "org.cuckcode.build=$version" \
+    -t "$image" --load "$ctx"
+else
+  # The fallback machine (a named build host, never chosen by an agent): the same build there, the image loaded here.
+  host="$CCSU_BUILD_HOST"
+  rctx="/tmp/ccsu-build-$sha"
+  ccsu_say "building on $host"
+  ccsu_mirror_git archive --format=tar "$sha" |
+    ssh -o BatchMode=yes "$host" "rm -rf '$rctx' && mkdir -p '$rctx' && tar -x -C '$rctx'"
+  ssh -o BatchMode=yes "$host" "docker build --platform '$CCSU_PLATFORM' -f '$rctx/$CCSU_DOCKERFILE' \
+    --build-arg 'CUCK_BUILD_ID=$version' --label 'org.cuckcode.commit=$sha' --label 'org.cuckcode.build=$version' \
+    -t '$image' '$rctx'"
+  ssh -C -o BatchMode=yes "$host" "docker save '$image'" | docker load
+  ssh -o BatchMode=yes "$host" "rm -rf '$rctx'; docker image rm '$image' >/dev/null" || ccsu_say "could not clean $host"
+fi
+
+check_image
+# Keep every commit that was built, whatever later happens to the branch (a plan-check reads the running one).
+ccsu_mirror_git update-ref "refs/ccsu/built/$sha" "$sha"
+prune
+echo "built $image ($sha)"

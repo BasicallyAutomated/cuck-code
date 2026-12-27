@@ -1,0 +1,51 @@
+/*
+ * WorkspaceLayout: the splits fill the box above the status bar; each slot's pane is a flex column that hands its
+ * content the pane's full size (a CodePane with height="fill" fills it), with a little air on the seams so the
+ * panes' own frames do not touch.
+ */
+@layer components {
+  .workspace-layout {
+    /*
+     * The side bar's least width (SplitPane reads it), in root ems so it grows with the text: a tablet's 14% start left
+     * it ~130 px at 200% text and cut every name to "B…". 8rem is that start at 100% (no change there), twice it at 200%.
+     */
+    --_sidebar-min: 8rem;
+
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--cc-space-2);
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .body {
+    display: flex;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .pane {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding: var(--cc-space-1);
+  }
+
+  .pane > * {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  /* The side bar's pane holds that least width too (SplitPane already sizes its split to it, or to more). */
+  .sidebar {
+    min-inline-size: var(--_sidebar-min);
+  }
+
+  .foot {
+    min-inline-size: 0;
+  }
+}

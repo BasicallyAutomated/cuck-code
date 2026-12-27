@@ -1,0 +1,17 @@
+{
+  "bundle": {
+    "targets": ["deb", "rpm"],
+    "linux": {
+      "deb": {
+        "files": {
+          "/usr/share/metainfo/app.cuckcode.desktop.metainfo.xml": "../packaging/linux/app.cuckcode.desktop.metainfo.xml"
+        }
+      },
+      "rpm": {
+        "files": {
+          "/usr/share/metainfo/app.cuckcode.desktop.metainfo.xml": "../packaging/linux/app.cuckcode.desktop.metainfo.xml"
+        }
+      }
+    }
+  }
+}

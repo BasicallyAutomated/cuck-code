@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "file-drop",
+  "description": "Files dropped on the window from a file manager (src/file_drop.rs): WebKitGTK gives a page no files from a drop, so on Linux the window takes the drop and the page reads the dropped files' bytes with read_dropped_file, which answers only for a file of a drop the person just made (by drop id and index, never by path). Granted on every desktop (each family of platforms grants the same, tests/acl.rs), but only Linux turns the window's drop handler on (src/lib.rs): elsewhere the webview's own drops carry files and nothing is ever kept to read. Every change here must update tests/acl.snapshot (cargo test --test acl).",
+  "windows": ["main"],
+  "platforms": ["linux", "macOS", "windows"],
+  "permissions": ["allow-read-dropped-file"]
+}

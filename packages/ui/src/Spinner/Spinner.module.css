@@ -1,0 +1,35 @@
+@layer components {
+  .status {
+    display: inline-flex;
+  }
+
+  .ring {
+    display: inline-block;
+    flex: none;
+    border: var(--cc-focus-ring-width) solid var(--cc-color-border);
+    border-radius: var(--cc-radius-full);
+    border-block-start-color: var(--cc-color-accent);
+    animation: spin calc(var(--cc-duration-slow) * 3) linear infinite;
+  }
+
+  .sm {
+    inline-size: var(--cc-icon-size-sm);
+    block-size: var(--cc-icon-size-sm);
+  }
+
+  .md {
+    inline-size: var(--cc-icon-size-md);
+    block-size: var(--cc-icon-size-md);
+  }
+
+  .lg {
+    inline-size: var(--cc-icon-size-lg);
+    block-size: var(--cc-icon-size-lg);
+  }
+
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+}

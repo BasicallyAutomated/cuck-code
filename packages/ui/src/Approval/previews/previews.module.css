@@ -1,0 +1,65 @@
+/* The approval previews: quiet, data-first blocks inside the card (tokens only). */
+@layer components {
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .pre {
+    margin: 0;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    overflow-x: auto;
+    border-radius: var(--cc-radius-control);
+    background: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .letter {
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border-inline-start: var(--cc-space-1) solid var(--cc-color-border);
+    overflow-wrap: anywhere;
+  }
+
+  .total {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+  }
+
+  .paths {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .path {
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .steps,
+  .questions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding-inline-start: var(--cc-space-5);
+    font-size: var(--cc-font-size-sm);
+  }
+
+  .value {
+    overflow-wrap: anywhere;
+  }
+}

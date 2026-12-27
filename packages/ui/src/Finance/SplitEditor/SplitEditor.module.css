@@ -1,0 +1,89 @@
+/*
+ * SplitEditor: each part a wrapping row (category grows, amount fixed-ish, note grows, Remove at the end); the
+ * remainder in words with an icon (warning ink while something is left or over).
+ */
+@layer components {
+  .split-editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .legend {
+    margin-block-end: var(--cc-space-2);
+    padding: 0;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .parts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .part {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: flex-end;
+  }
+
+  .category {
+    flex: 2 1 calc(var(--cc-layout-sidebar-width) * 0.6);
+    min-inline-size: 0;
+  }
+
+  .amount {
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) * 0.45);
+    min-inline-size: 0;
+  }
+
+  .note {
+    flex: 2 1 calc(var(--cc-layout-sidebar-width) * 0.6);
+    min-inline-size: 0;
+  }
+
+  .remove {
+    display: flex;
+    flex: none;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2) var(--cc-space-4);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .remainder {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    align-items: center;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .open {
+    color: var(--cc-color-warning);
+  }
+
+  .error {
+    margin: 0;
+    color: var(--cc-color-danger);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

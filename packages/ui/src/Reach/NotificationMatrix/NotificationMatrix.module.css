@@ -1,0 +1,54 @@
+/*
+ * NotificationMatrix (and its rows, NotificationMatrixRow): a compact table in a bordered container, the kinds in the
+ * first (sticky) column with an icon and a muted description, the channels across; group rows are a quiet band.
+ */
+@layer components {
+  .notification-matrix {
+    max-inline-size: 100%;
+
+    /* A narrow window or doubled text: the channels scroll sideways under the pinned kind column. */
+    overflow-x: auto;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+  }
+
+  .table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .corner,
+  .channel {
+    padding: var(--cc-space-2) var(--cc-space-3);
+    border-block-end: thin solid var(--cc-color-border);
+    color: var(--cc-color-fg-muted);
+    font-weight: var(--cc-font-weight-medium);
+    white-space: nowrap;
+  }
+
+  .corner {
+    position: sticky;
+    inset-inline-start: 0;
+    background-color: var(--cc-color-surface);
+    text-align: start;
+  }
+
+  .channel {
+    text-align: center;
+  }
+
+  /* Compact layouts (a phone, doubled text): the kind column scrolls with the rest rather than covering channels. */
+  :global([data-layout='compact']) .corner {
+    position: static;
+  }
+
+  .group {
+    padding: var(--cc-space-2) var(--cc-space-3);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-semibold);
+    text-align: start;
+  }
+}

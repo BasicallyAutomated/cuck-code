@@ -1,0 +1,6 @@
+/* Control visuals live in primitives/field-base.module.css; this only removes the search field's native chrome. */
+@layer components {
+  .input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}

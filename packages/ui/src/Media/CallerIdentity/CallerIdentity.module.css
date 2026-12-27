@@ -1,0 +1,44 @@
+/* CallerIdentity: avatar then two lines; `lg` stacks them centred (a ringing card). */
+@layer components {
+  .identity {
+    display: flex;
+    gap: var(--cc-space-3);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .lg {
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    text-align: center;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .title {
+    overflow: hidden;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lg .title {
+    font-size: var(--cc-font-size-xl);
+    line-height: var(--cc-line-height-xl);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

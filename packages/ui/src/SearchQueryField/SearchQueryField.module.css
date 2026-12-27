@@ -1,0 +1,82 @@
+/*
+ * SearchQueryField: a field-shaped box (FieldBase's edge, fill and radius) with the search icon, a borderless input
+ * and the trailing slot; the focus ring is the box's while the input has keyboard focus. The operator chips wrap
+ * under it. A suggestion shows the operator in mono with its words beside it.
+ */
+@layer components {
+  .search {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .box {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-3) var(--cc-space-1);
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-field);
+    background-color: var(--cc-color-surface-raised);
+  }
+
+  .box:has(.input:focus-visible) {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  /* Two classes: outranks FieldBase's `.control` box (border, padding, fill) and its focus ring. */
+  .box .input {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-1_5);
+    padding-inline: 0;
+    border: 0;
+    background-color: transparent;
+  }
+
+  .box .input:focus-visible {
+    outline: 0;
+  }
+
+  .trailing {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1_5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .option {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--cc-space-2);
+  }
+
+  .operator {
+    font-family: var(--cc-font-mono);
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+  }
+}

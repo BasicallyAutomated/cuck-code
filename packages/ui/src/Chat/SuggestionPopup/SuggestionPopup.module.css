@@ -1,0 +1,59 @@
+/*
+ * SuggestionPopup: a raised popup of rows (the `item` palette from Pressable paints the highlight), like
+ * MentionSuggest's. The list scrolls past about six rows; the option's own layout is its content's.
+ */
+@layer components {
+  .positioner {
+    z-index: var(--cc-z-popover);
+  }
+
+  .popup {
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: min(calc(var(--cc-layout-sidebar-width) * 0.8), var(--available-width));
+    max-inline-size: min(calc(var(--cc-layout-sidebar-width) * 1.25), var(--available-width));
+    padding: var(--cc-space-1);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+
+    /* Its own height, not the room left: a list that does not fit flips to the other side of the field. */
+    max-block-size: calc(var(--cc-layout-min-row) * 6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .option {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-block-size: var(--cc-layout-min-row);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    text-align: start;
+  }
+
+  .status {
+    margin: 0;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

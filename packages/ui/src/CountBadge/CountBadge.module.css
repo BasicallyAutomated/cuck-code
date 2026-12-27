@@ -1,0 +1,65 @@
+/*
+ * The NavItem badge's pill (NavItem.module.css), standing alone: accent fill, accent-fg digits, at least as wide as
+ * it is tall. IconButton places it on its icon (IconButton.module.css). The transparent edge outlines it in forced
+ * colors.
+ */
+@layer components {
+  .count-badge {
+    display: inline-block;
+    flex: none;
+    min-inline-size: var(--cc-icon-size-sm);
+    padding-inline: var(--cc-space-1);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-pill);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+    text-align: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .accent {
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .neutral {
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  /*
+   * Forced colors: accent-fg (HighlightText) digits on the UA's Canvas backplate would vanish. A bordered Canvas
+   * chip instead, opted out of the repaint; the digits' rule outranks the "everything inside a pressed control
+   * inherits its ink" rule in pressable.module.css, so it reads the same on a pressed or current control.
+   */
+  @media (forced-colors: active) {
+    .count-badge {
+      border-color: var(--cc-color-fg);
+      background-color: var(--cc-color-bg);
+      forced-color-adjust: none;
+    }
+
+    .count-badge:is(.accent, .neutral),
+    .count-badge:is(.accent, .neutral) .digits {
+      color: var(--cc-color-fg);
+    }
+
+    /*
+     * Inside a selected or current control (its opt-out, and its ink, are inherited: pressable.module.css): no
+     * fill of its own, an outline in the control's ink, so the count reads on the control's fill.
+     */
+    :is([aria-selected='true'], [aria-current='page'], [aria-current='true'], [aria-pressed='true']) .count-badge {
+      border-color: currentcolor;
+      background-color: transparent;
+    }
+
+    :is([aria-selected='true'], [aria-current='page'], [aria-current='true'], [aria-pressed='true']) .count-badge,
+    :is([aria-selected='true'], [aria-current='page'], [aria-current='true'], [aria-pressed='true'])
+      .count-badge
+      .digits {
+      color: inherit;
+    }
+  }
+}

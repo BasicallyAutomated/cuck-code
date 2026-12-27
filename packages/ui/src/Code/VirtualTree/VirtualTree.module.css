@@ -1,0 +1,79 @@
+/*
+ * VirtualTree. Rows take the shared `item` palette (pressable.module.css: hover, the selected tint and its tick,
+ * forced colours) with an inset ring, like VirtualList's options, but square-ish and dense like a tree. Rows indent
+ * by `--_depth` (set through CSSOM per row). Rows are spaced by a transparent block border the fill stops at, never
+ * by margins: Virtuoso measures rows by their border box.
+ */
+@layer components {
+  /* Fills its container: Virtuoso sizes its scroller to 100% of this box. */
+  .virtual-tree {
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .tree {
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  .item {
+    display: flex;
+    min-inline-size: 0;
+    margin-inline: var(--cc-space-1);
+    border-block-width: thin;
+    border-radius: var(--cc-radius-control);
+    background-clip: padding-box;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .row {
+    --_depth: 0;
+
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: calc(var(--cc-space-2) + var(--_depth) * var(--cc-space-4)) var(--cc-space-2);
+  }
+
+  .toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-icon-size-sm);
+    color: var(--cc-color-fg-muted);
+    transition-property: rotate;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .open {
+    rotate: 90deg;
+  }
+
+  .open:dir(rtl) {
+    rotate: -90deg;
+  }
+
+  .content {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .loading {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1_5);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .item[aria-disabled='true'] {
+    cursor: default;
+  }
+}

@@ -1,0 +1,25 @@
+/* AuditLogView: filters, the table, the footer down a column; a target's kind in a quieter second line. */
+@layer components {
+  .audit-log-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    min-inline-size: 0;
+  }
+
+  .target {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kind {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+  }
+
+  .export {
+    display: inline-flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+  }
+}

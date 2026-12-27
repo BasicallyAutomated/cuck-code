@@ -1,0 +1,133 @@
+/*
+ * NavItem geometry per placement. Hover, current (aria-current) indicator, focus ring and touch target come
+ * from the nav/item palettes in primitives/pressable.module.css; the indicator's fill and thread too, only its size
+ * is set here.
+ */
+@layer components {
+  .nav-item {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    text-decoration-line: none;
+  }
+
+  .glyph {
+    display: inline-flex;
+    position: relative;
+    flex: none;
+  }
+
+  /*
+   * Overlaps the icon's top end corner: starts one space-2 before the icon's inline end, raised by a translate. The
+   * overlap is decoration painted over the glyph's edge (a transform), not layout, so the item and the rail or bar
+   * around it keep their boxes.
+   */
+  .badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(var(--cc-icon-size-md) - var(--cc-space-2));
+    translate: 0 calc(var(--cc-space-1) * -1);
+    min-inline-size: var(--cc-icon-size-sm);
+    padding-inline: var(--cc-space-1);
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+    text-align: center;
+  }
+
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Rail: the icon's box over a short label, centered in the rail column (which insets it from its edges). */
+  .rail {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--cc-space-1);
+    inline-size: 100%;
+    padding-block: var(--cc-space-1);
+    padding-inline: 0;
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  /*
+   * A rail label never ends in an ellipsis: it wraps at word boundaries onto two balanced lines ("Shared with me"),
+   * and the rail's column is as wide as its longest word (the shell sizes it to its min-content), so no word is cut.
+   */
+  .rail .label {
+    max-inline-size: 100%;
+    overflow: visible;
+    text-align: center;
+    text-overflow: clip;
+    text-wrap: balance;
+    white-space: normal;
+  }
+
+  .rail .indicator {
+    padding-block: var(--cc-space-1_5);
+    padding-inline: var(--cc-space-4);
+  }
+
+  /* Bottom tabs: each tab takes an equal share of the bar. */
+  .tabs {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--cc-space-1);
+    padding-block: var(--cc-space-1_5);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  /*
+   * The pill is as wide as the icon plus space-4 each side, but never wider than its tab: five tabs share the
+   * bar, and at 200% text on a phone four full pills are wider than the screen. Sized by inline-size (a
+   * percentage) rather than padding, so its minimum is the icon alone and only a label can widen a tab.
+   */
+  .tabs .label {
+    max-inline-size: 100%;
+  }
+
+  .tabs .indicator {
+    inline-size: 100%;
+    max-inline-size: calc(var(--cc-icon-size-md) + var(--cc-space-4) * 2);
+    padding-block: var(--cc-space-1);
+    padding-inline: 0;
+  }
+
+  /* Drawer: a full-width row. */
+  .drawer {
+    gap: var(--cc-space-3);
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-4);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .nav-item:is([aria-current='page'], [aria-current='true']) {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  /*
+   * Forced colors: an accent chip would put HighlightText ink on the UA's Canvas text backplate (invisible).
+   * The badge becomes a bordered Canvas chip that opts out of the repaint, so it reads the same on a plain
+   * row and on the current row (whose Highlight fill and inherited ink come from pressable.module.css: the
+   * extra compound outranks that `.item[aria-current='page'] *` ink rule whatever the stylesheet order).
+   */
+  @media (forced-colors: active) {
+    .nav-item .glyph .badge {
+      border: thin solid var(--cc-color-fg);
+      background-color: var(--cc-color-bg);
+      color: var(--cc-color-fg);
+      forced-color-adjust: none;
+    }
+  }
+}

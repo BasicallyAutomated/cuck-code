@@ -1,0 +1,22 @@
+/* BlockedNotice: one quiet line, the toggle under it; tokens only. */
+@layer components {
+  .blocked {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .line {
+    display: inline-flex;
+    gap: var(--cc-space-1_5);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-subtle);
+  }
+}

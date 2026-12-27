@@ -1,0 +1,50 @@
+/* DeletionChecklist: tokens only (Stylelint refuses raw values), logical properties, the library's layer. */
+@layer components {
+  .deletion-checklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cc-layout-sidebar-width)), 1fr));
+    gap: var(--cc-space-5);
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--cc-space-2);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+  }
+}

@@ -1,0 +1,35 @@
+/* A small rounded tile: the domain's initial under the favicon, which fades in once it has loaded. */
+@layer components {
+  .source-icon {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-icon-size-md);
+    block-size: var(--cc-icon-size-md);
+    overflow: hidden;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-inline);
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+    user-select: none;
+  }
+
+  .picture {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--cc-duration-base) var(--cc-easing-standard);
+  }
+
+  .shown {
+    opacity: 1;
+  }
+}

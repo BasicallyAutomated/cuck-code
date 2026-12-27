@@ -1,0 +1,26 @@
+/* Caption, value and copy button on one line; a long value wraps anywhere rather than pushing the button out. */
+@layer components {
+  .token-value {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .label {
+    flex: none;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .value {
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+}

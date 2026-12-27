@@ -1,0 +1,45 @@
+/*
+ * SelectionCheck: a control-sized box (the Checkbox's look: strong edge, accent fill when checked) centred in a
+ * pointer target, as big as a touch target on coarse pointers.
+ */
+@layer components {
+  .target {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--cc-icon-size-lg);
+    min-block-size: var(--cc-icon-size-lg);
+    cursor: pointer;
+  }
+
+  .box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-icon-size-md);
+    block-size: var(--cc-icon-size-md);
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-inline);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .checked {
+    border-color: var(--cc-color-accent);
+    background-color: var(--cc-color-accent);
+  }
+
+  @media (pointer: coarse) {
+    .target {
+      min-inline-size: var(--cc-layout-touch-target);
+      min-block-size: var(--cc-layout-touch-target);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .checked {
+      border-color: var(--cc-color-fg);
+    }
+  }
+}

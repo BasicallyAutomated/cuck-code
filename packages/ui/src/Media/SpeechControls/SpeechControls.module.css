@@ -1,0 +1,14 @@
+/* SpeechControls: one wrapping row, the button aligned with the fields' controls. */
+@layer components {
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3);
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .field {
+    min-inline-size: calc(var(--cc-space-16) * 1.5);
+  }
+}

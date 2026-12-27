@@ -1,0 +1,24 @@
+@layer components {
+  .box {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-icon-size-md);
+    block-size: var(--cc-icon-size-md);
+    border-radius: var(--cc-radius-inline);
+  }
+
+  .indicator {
+    display: inline-flex;
+  }
+
+  .indicator[data-unchecked] {
+    visibility: hidden;
+  }
+
+  /* Mixed ("select all" over a partial selection): the dash shows although the box is not checked. */
+  .indicator[data-indeterminate] {
+    visibility: visible;
+  }
+}

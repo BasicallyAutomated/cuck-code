@@ -1,0 +1,18 @@
+/* CaptchaSlot: the vendor's widget as it draws itself (an invisible one takes no room), its note and error under it. */
+@layer components {
+  .captcha-slot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .widget {
+    max-inline-size: 100%;
+    overflow: hidden;
+  }
+
+  .widget:empty {
+    display: none;
+  }
+}

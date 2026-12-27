@@ -1,0 +1,10 @@
+/* App-level error surface: replaces the whole shell. */
+@layer features {
+  .app {
+    box-sizing: border-box;
+    min-block-size: 100dvh;
+    padding: var(--space-8) var(--space-6);
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+}

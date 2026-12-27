@@ -1,0 +1,25 @@
+/*
+ * ThemePicker: the cards in a grid that fills the width (one column on a phone). Each radio is a bare button around
+ * its card (a one-cell grid, so the card fills it); it rounds like the card so the focus ring follows the card's corners.
+ */
+@layer components {
+  .theme-picker {
+    min-inline-size: 0;
+  }
+
+  /* The field's control slot is a flex row: the grid takes all of it. */
+  .grid {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cc-space-16) * 3)), 1fr));
+    gap: var(--cc-space-3);
+  }
+
+  .option {
+    display: grid;
+    min-inline-size: 0;
+    padding: 0;
+    border-radius: var(--cc-radius-container);
+    text-align: start;
+  }
+}

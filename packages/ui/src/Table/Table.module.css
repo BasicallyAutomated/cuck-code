@@ -1,0 +1,103 @@
+@layer components {
+  /* The box the scroller and its edge hints sit in (the hints are positioned against it, outside the scroll). */
+  .frame {
+    position: relative;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .scroller {
+    max-inline-size: 100%;
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+  }
+
+  /*
+   * The side with more to show (A2.40, UI-SPEC § 7): a small raised chevron centred on that edge. It points, it does
+   * not scroll (the region scrolls by wheel, touch and keyboard), so it lets every press through.
+   */
+  .more {
+    display: inline-flex;
+    position: absolute;
+    inset-block-start: 50%;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-icon-size-lg);
+    block-size: var(--cc-icon-size-lg);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg-muted);
+    box-shadow: var(--cc-shadow-md);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  .more-start {
+    inset-inline-start: var(--cc-space-1);
+  }
+
+  .more-end {
+    inset-inline-end: var(--cc-space-1);
+  }
+
+  /* In right-to-left text the chevrons point the other way (toward the more). */
+  .more:dir(rtl) {
+    scale: -1 1;
+  }
+
+  /*
+   * Words never break inside a cell (whatever an ancestor's overflow-wrap, e.g. a message's `anywhere`): a
+   * narrow table scrolls sideways in its region instead of splitting a word or a code span across lines.
+   */
+  .table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    overflow-wrap: normal;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A chip in a cell keeps its words whole (it would otherwise break per letter in a narrow column). */
+  .table :where([data-ui='badge']) {
+    overflow-wrap: normal;
+  }
+
+  .head {
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .row + .row {
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  .head .row {
+    border-block-end: thin solid var(--cc-color-border-strong);
+  }
+
+  .cell {
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    vertical-align: top;
+  }
+
+  .header {
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-semibold);
+    white-space: nowrap;
+  }
+
+  .align-start {
+    text-align: start;
+  }
+
+  .align-center {
+    text-align: center;
+  }
+
+  .align-end {
+    text-align: end;
+  }
+}

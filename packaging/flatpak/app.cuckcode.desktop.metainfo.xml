@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GENERATED from brand/brand.config.ts — do not edit. Change the brand file, then run `pnpm brand:sync`. -->
+<component type="desktop-application">
+  <id>app.cuckcode.desktop</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>Cuck Code</name>
+  <summary>An open-source coding harness: watch AI write your code</summary>
+  <description>
+    <p>An open-source coding harness. Agents write, run and test your code in your own folder or a sandbox while you watch, on the desktop, in the browser and in the terminal.</p>
+  </description>
+  <developer id="app.cuckcode">
+    <name>The Cuck Code authors</name>
+  </developer>
+  <launchable type="desktop-id">app.cuckcode.desktop.desktop</launchable>
+  <url type="homepage">https://cuckcode.dev</url>
+  <provides>
+    <binary>cuck-code</binary>
+  </provides>
+  <branding>
+    <color type="primary" scheme_preference="light">#111827</color>
+    <color type="primary" scheme_preference="dark">#f5f5f5</color>
+  </branding>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="0.2.0" date="2026-12-07" />
+    <release version="0.1.0" date="2026-10-13" />
+  </releases>
+</component>

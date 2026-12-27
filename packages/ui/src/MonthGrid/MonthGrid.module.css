@@ -1,0 +1,148 @@
+/* MonthGrid: seven columns of day cells; each cell stacks its day number, its first event chips and "+N more". */
+@layer components {
+  .month-grid {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface);
+    overflow: hidden;
+  }
+
+  .weekdays,
+  .week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .weekday {
+    padding-block: var(--cc-space-2);
+    border-block-end: thin solid var(--cc-color-border);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+    text-align: center;
+  }
+
+  .week + .week {
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+    min-block-size: 6.5rem;
+    padding: var(--cc-space-1);
+
+    :global([data-layout='compact']) & {
+      min-block-size: 4.5rem;
+    }
+  }
+
+  .cell + .cell {
+    border-inline-start: thin solid var(--cc-color-border);
+  }
+
+  .cell[data-outside] {
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .day {
+    display: grid;
+    place-items: center;
+    align-self: start;
+    min-inline-size: 2em;
+    block-size: 2em;
+    border-radius: var(--cc-radius-full);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .cell[data-outside] .day {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .cell[data-today] .day {
+    background-color: var(--cc-color-accent-subtle);
+    font-weight: var(--cc-font-weight-bold);
+  }
+
+  .events {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .event {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .time {
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .title {
+    overflow: hidden;
+    font-weight: var(--cc-font-weight-medium);
+    text-overflow: ellipsis;
+  }
+
+  .more {
+    padding-inline: var(--cc-space-1_5);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  /* Phones: a cell is too narrow for words, so the chips give way to a row of tone dots (the day's name counts). */
+  .dots {
+    display: none;
+    flex-wrap: wrap;
+    gap: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-1);
+  }
+
+  .dot {
+    inline-size: var(--cc-space-1_5);
+    block-size: var(--cc-space-1_5);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-border-strong);
+  }
+
+  .dot[data-tone='accent'] {
+    background-color: var(--cc-color-accent);
+  }
+
+  .dot[data-tone='success'] {
+    background-color: var(--cc-color-success);
+  }
+
+  .dot[data-tone='warning'] {
+    background-color: var(--cc-color-warning);
+  }
+
+  .dot[data-tone='danger'] {
+    background-color: var(--cc-color-danger);
+  }
+
+  :global([data-layout='compact']) .events,
+  :global([data-layout='compact']) .more {
+    display: none;
+  }
+
+  :global([data-layout='compact']) .dots {
+    display: flex;
+  }
+}

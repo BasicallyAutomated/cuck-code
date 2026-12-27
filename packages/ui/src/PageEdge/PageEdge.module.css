@@ -1,0 +1,32 @@
+@layer components {
+  .edge {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    justify-content: center;
+    padding-block: var(--cc-space-2);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /*
+   * Constant height in every state: the loader never shifts the content it sits next to. The one exception is an
+   * error whose reason does not fit one line (320 px, 200% text): it wraps and the edge grows, rather than clip it.
+   */
+  .reserved {
+    box-sizing: border-box;
+    min-block-size: var(--cc-layout-history-loader-height);
+    padding-block: 0;
+  }
+
+  .loading {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+  }
+
+  .end {
+    color: var(--cc-color-fg-muted);
+  }
+}

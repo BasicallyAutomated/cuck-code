@@ -1,0 +1,82 @@
+/*
+ * FileViewer: one column that fills its pane — a bar (pictures: zoom and size), then the stage that holds the file.
+ * Pictures sit on the sunken surface (transparency shows against it); Fit keeps the whole picture in sight, Actual size scrolls.
+ */
+@layer components {
+  .viewer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding: var(--cc-space-3);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .figures {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .stage {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: auto;
+    border-radius: var(--cc-radius-container);
+  }
+
+  .stage[data-sunken] {
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .stage[data-zoom='actual'] {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .image {
+    display: block;
+    flex: none;
+    image-rendering: auto;
+  }
+
+  .stage[data-zoom='fit'] .image {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: contain;
+  }
+
+  .video {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    background-color: var(--cc-color-code-bg);
+    border-radius: var(--cc-radius-container);
+  }
+
+  .audio {
+    inline-size: min(100%, calc(var(--cc-layout-sidebar-width) * 1.6));
+  }
+
+  .notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: 100%;
+    padding: var(--cc-space-3);
+  }
+}

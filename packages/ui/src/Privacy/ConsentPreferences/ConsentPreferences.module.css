@@ -1,0 +1,34 @@
+/* ConsentPreferences: tokens only (Stylelint refuses raw values), logical properties, the library's layer. */
+@layer components {
+  /* Rows (each category, then the actions) divided by hairlines, like a settings section's rows. */
+  .consent-preferences {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .consent-preferences > * + *,
+  .categories > * + * {
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  /* On its own (a dialog): one soft card; the transparent hairline outlines it in forced colors. */
+  .framed {
+    overflow: hidden;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  .categories {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+  }
+}

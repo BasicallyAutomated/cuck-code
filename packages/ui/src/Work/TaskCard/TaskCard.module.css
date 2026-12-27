@@ -1,0 +1,76 @@
+/*
+ * TaskCard: stacked on a board (key and title, badges, progress, then facts with the assignee at the end), or one
+ * wrapping line in a list (`row`).
+ */
+@layer components {
+  .task-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .row {
+    flex-flow: row wrap;
+    gap: var(--cc-space-2) var(--cc-space-4);
+    align-items: center;
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .row .heading {
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) * 0.9);
+    flex-direction: row;
+    gap: var(--cc-space-2);
+    align-items: baseline;
+  }
+
+  .key {
+    color: var(--cc-color-fg-muted);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    white-space: nowrap;
+  }
+
+  .title {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+  }
+
+  .progress {
+    min-inline-size: 0;
+  }
+
+  .row .progress {
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) * 0.5);
+  }
+
+  .footer {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+    justify-content: space-between;
+    min-inline-size: 0;
+  }
+
+  .assignee {
+    display: inline-flex;
+    flex: none;
+    margin-inline-start: auto;
+  }
+}

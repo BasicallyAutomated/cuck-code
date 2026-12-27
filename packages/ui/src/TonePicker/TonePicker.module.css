@@ -1,0 +1,68 @@
+/*
+ * TonePicker: round swatches in a wrapping row, each a touch-sized button around a disc of its tone; the chosen one
+ * is ringed in the regular ink and ticked (the tick and ring are the non-colour cue; forced colors keep both).
+ */
+@layer components {
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+  }
+
+  .swatch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--cc-icon-size-lg);
+    min-block-size: var(--cc-icon-size-lg);
+    padding: var(--cc-space-1);
+    border-radius: var(--cc-radius-full);
+  }
+
+  .fill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-icon-size-md);
+    block-size: var(--cc-icon-size-md);
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-full);
+  }
+
+  .swatch[aria-checked='true'] .fill {
+    outline: var(--cc-focus-ring-width) solid var(--cc-color-fg);
+    outline-offset: var(--cc-space-0_5);
+  }
+
+  .neutral {
+    background-color: var(--cc-color-fg-muted);
+    color: var(--cc-color-bg);
+  }
+
+  .accent {
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .success {
+    background-color: var(--cc-color-success);
+    color: var(--cc-color-bg);
+  }
+
+  .warning {
+    background-color: var(--cc-color-warning);
+    color: var(--cc-color-fg);
+  }
+
+  .danger {
+    background-color: var(--cc-color-danger);
+    color: var(--cc-color-danger-fg);
+  }
+
+  @media (pointer: coarse) {
+    .swatch {
+      min-inline-size: var(--cc-layout-touch-target);
+      min-block-size: var(--cc-layout-touch-target);
+    }
+  }
+}

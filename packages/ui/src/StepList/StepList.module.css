@@ -1,0 +1,68 @@
+/* StepList: a mark per step and the title over its state; the mark takes the status ink, the words carry it. */
+@layer components {
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: flex-start;
+    min-inline-size: 0;
+  }
+
+  .mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-space-5);
+    block-size: var(--cc-space-5);
+    color: var(--cc-color-fg-subtle);
+  }
+
+  .done .mark {
+    color: var(--cc-color-success);
+  }
+
+  .failed .mark {
+    color: var(--cc-color-danger);
+  }
+
+  .running .mark {
+    color: var(--cc-color-accent);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .title {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .running .title {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .skipped .title,
+  .pending .title {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .state {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+}

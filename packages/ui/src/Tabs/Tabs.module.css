@@ -1,0 +1,54 @@
+/* Tabs: the list (scrolls sideways when narrow, the first tab kept in view as counts load), then the panel. */
+@layer components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  /* Counts that grow after load must not shift the scroll position: `overflow-anchor: none`. */
+  .list {
+    display: flex;
+    gap: var(--cc-space-1);
+    overflow-x: auto;
+    overflow-anchor: none;
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .tab {
+    display: inline-flex;
+    flex: none;
+    gap: var(--cc-space-1_5);
+    align-items: center;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    white-space: nowrap;
+  }
+
+  .panel {
+    padding-block: var(--cc-space-4);
+  }
+
+  .panel:focus-visible {
+    border-radius: var(--cc-radius-inline);
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  /* `fill`: the root grows in a flex column and the panel takes the rest, for content that scrolls itself. */
+  .fill {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  .fill > .panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    padding-block: var(--cc-space-2) 0;
+  }
+}

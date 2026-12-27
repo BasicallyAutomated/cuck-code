@@ -1,0 +1,127 @@
+/*
+ * ChatStrip: one thin line, like a tab bar. The chats sit in a sideways scroller (never wrapping: the row keeps its
+ * height on a phone and at 200% text); the last control (`more`) stays put at the end, in a place of its own: set off
+ * by space and a hairline, with the row ending in a little air, so the chat the row is cut at never runs into it
+ * (on a phone "All chats" read as sitting over the last chat). A chat is a `tab` link: its
+ * name ellipsised past a basis, the place in the small muted size, the current one underlined by the tab palette.
+ * The news mark is the hub's link blue (the owner: "a blue dot"), ringed in the surface so it reads on any fill.
+ */
+@layer components {
+  .chat-strip {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .scroller {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+  }
+
+  .list {
+    display: flex;
+    gap: var(--cc-space-0_5);
+    inline-size: max-content;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 0 var(--cc-space-2);
+    list-style: none;
+  }
+
+  .entry {
+    display: flex;
+    flex: none;
+  }
+
+  .item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1_5);
+    max-inline-size: 18rem;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    text-decoration-line: none;
+    white-space: nowrap;
+  }
+
+  .label {
+    overflow: hidden;
+    min-inline-size: 0;
+    text-overflow: ellipsis;
+  }
+
+  .item[data-unseen] .label {
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .context {
+    flex: none;
+    overflow: hidden;
+    max-inline-size: 8rem;
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-overflow: ellipsis;
+  }
+
+  .running {
+    flex: none;
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-success);
+    animation: breathe var(--cc-loop-breath) var(--cc-easing-standard) infinite;
+  }
+
+  :root[data-reduced-motion='true'] .running {
+    animation: none;
+  }
+
+  .waiting {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-warning);
+  }
+
+  .unseen {
+    flex: none;
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    border: var(--cc-space-0_5) solid var(--cc-color-surface);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-syntax-link);
+    box-sizing: content-box;
+  }
+
+  .more {
+    display: inline-flex;
+    flex: none;
+    padding-inline-start: var(--cc-space-2);
+    border-inline-start: thin solid var(--cc-color-border);
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Forced colors: the UA would repaint the fills as Canvas; the tokens already map to system colours there. */
+  @media (forced-colors: active) {
+    .running,
+    .unseen {
+      forced-color-adjust: none;
+    }
+  }
+}

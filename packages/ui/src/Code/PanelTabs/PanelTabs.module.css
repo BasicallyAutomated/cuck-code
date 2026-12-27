@@ -1,0 +1,104 @@
+/*
+ * PanelTabs: a compact tab row (the `tab` palette's underline marks the active view) over the active panel, which
+ * fills the rest of the panel's block size. Hidden panels stay mounted but take no space.
+ */
+@layer components {
+  .panel-tabs {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+    padding-inline-end: var(--cc-space-1);
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .list {
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+    overflow-x: auto;
+  }
+
+  .menu {
+    display: flex;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-1);
+  }
+
+  .tab {
+    display: inline-flex;
+    flex: none;
+    gap: var(--cc-space-1);
+    align-items: center;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+    white-space: nowrap;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .label {
+    min-inline-size: 0;
+  }
+
+  /*
+   * `labels="hidden"` (a side bar at its default width): each tab shows its icon alone and keeps its label as its
+   * name, so the row fits instead of running off the edge (A2.40, UI-SPEC CC-14). Hidden the way the library's
+   * visually hidden text is (primitives/visually-hidden.module.css), inside the positioned tab.
+   */
+  .icons-only .tab {
+    position: relative;
+  }
+
+  .icons-only .tab .label {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    overflow: hidden;
+    inline-size: 1em;
+    block-size: 1em;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .actions {
+    flex: none;
+  }
+
+  .panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .panel:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+}

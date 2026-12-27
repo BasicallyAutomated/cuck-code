@@ -1,0 +1,226 @@
+/*
+ * Rendered markdown: typography and spacing of the elements the adapter renders itself. UI-library
+ * components (CodeBlock, Table, Heading, Divider, Link, buttons) style themselves. Tokens only.
+ */
+@layer features {
+  /* Blocks are direct children: a column gap spaces them whatever component renders each one. */
+  .markdown {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    line-height: var(--line-height-md);
+  }
+
+  .paragraph {
+    margin-block: 0;
+  }
+
+  /*
+   * The writing caret: while a reply streams, a thin accent bar breathes after its text when the text ends in a
+   * paragraph (not after a code block, list or table). Drawn as an inline box's edge, not a fill, so forced
+   * colors still paint it. Decorative: ::after content is empty, so assistive technology hears nothing (the
+   * article's aria-busy says the reply is in progress).
+   */
+  .streaming > .paragraph:last-child::after,
+  .streaming > .rest > .paragraph:last-child::after,
+  .streaming > .plain::after {
+    display: inline-block;
+    block-size: 1em;
+    margin-inline-start: var(--space-0_5);
+    border-inline-start: var(--space-0_5) solid var(--color-accent);
+    vertical-align: text-bottom;
+    content: '';
+
+    /*
+     * It breathes: its opacity eases out and back in, never switching hard like a text cursor (motion as breath).
+     * Under reduced motion `--duration-slow` is 0ms, so the animation has no length: it holds steady, fully drawn.
+     */
+    animation: caret-breathe calc(var(--duration-slow) * 2) var(--easing-standard) infinite alternate;
+  }
+
+  @keyframes caret-breathe {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* One fence chunk (MarkdownBlocks): a block box of whole lines, laid out on its own. */
+  .code-chunk {
+    display: block;
+  }
+
+  /* Per-row bounds (MarkdownBlocks): the disclosure button, then the rest of a long message, spaced alike. */
+  .disclosure {
+    display: flex;
+  }
+
+  /* Applied only while the rest is shown: a collapsed rest is `hidden`, which an author display would undo. */
+  .rest {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .plain {
+    margin-block: 0;
+    white-space: pre-wrap;
+  }
+
+  /*
+   * Footnote calls (the only `sup` the pipeline emits) hold a UI Button, whose box (padding, and the touch
+   * target on coarse pointers) is taller than a text line. An inline-flex box one line tall, aligned to
+   * the top of the line box, keeps every line of the paragraph the same height; the button overflows it,
+   * centred, without moving any text.
+   */
+  .sup {
+    display: inline-flex;
+    align-items: center;
+    block-size: 1lh;
+    vertical-align: top;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .blockquote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-block: 0;
+    margin-inline: 0;
+    padding-inline-start: var(--space-3);
+    border-inline-start: var(--space-0_5) solid var(--color-border-strong);
+    color: var(--color-fg-muted);
+  }
+
+  /*
+   * A mention of a participant ("@mateo"): the name stands out as a soft accent pill in the regular ink (the
+   * contrast is the text's own), not as a link. Screen readers read the text as written; no role, no name.
+   */
+  .mention {
+    padding-inline: var(--space-0_5);
+    border-radius: var(--radius-inline);
+    background-color: var(--color-accent-subtle);
+    color: var(--color-fg);
+    font-weight: var(--font-weight-semibold);
+    box-decoration-break: clone;
+  }
+
+  .inline-code {
+    padding-inline: var(--space-0_5);
+    border-radius: var(--radius-inline);
+    background-color: var(--color-code-bg);
+    color: var(--color-code-fg);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+  }
+
+  .list {
+    margin-block: 0;
+    padding-inline-start: var(--space-6);
+  }
+
+  .list-item + .list-item {
+    margin-block-start: var(--space-1);
+  }
+
+  /* Loose list items hold paragraphs and nested lists (the top level and quotes use a column gap). */
+  .list-item > .paragraph + .paragraph,
+  .list-item > .list + .paragraph,
+  .list-item > .paragraph + .list {
+    margin-block-start: var(--space-2);
+  }
+
+  /* Without markers WebKit drops list semantics, so task lists also carry role="list" (see elements.tsx). */
+  .task-list {
+    padding-inline-start: var(--space-1);
+    list-style: none;
+  }
+
+  .task-item {
+    list-style: none;
+  }
+
+  .task-marker {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin-inline-end: var(--space-1_5);
+    color: var(--color-success);
+  }
+
+  .task-box {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    border: thin solid var(--color-border-strong);
+    border-radius: var(--radius-inline);
+  }
+
+  .footnotes {
+    padding-block-start: var(--space-2);
+    border-block-start: thin solid var(--color-border);
+    color: var(--color-fg-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  /* Remote images: the placeholder and the loaded image share one fixed-aspect box. */
+  .image-placeholder,
+  .image-frame {
+    display: flex;
+    box-sizing: border-box;
+    inline-size: min(100%, 32rem);
+    aspect-ratio: 16 / 9;
+    margin-block: var(--space-2);
+    border-radius: var(--radius-container);
+  }
+
+  .image-placeholder {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border: thin dashed var(--color-border-strong);
+    background-color: var(--color-surface-sunken);
+    color: var(--color-fg-muted);
+    text-align: center;
+  }
+
+  .image-frame {
+    --_image: none;
+
+    background-color: var(--color-surface-sunken);
+    background-image: var(--_image);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  /* Focused when it replaces the "Load image" button that had focus. */
+  .image-frame:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* TeX math (MathML, laid out by the browser): inline formulas sit in the text at its size. */
+  .math {
+    font-size: inherit;
+  }
+
+  /*
+   * A display formula: the browser's own `display: block math` lays it out on its own line, centred. A wide one
+   * scrolls inside the message instead of widening it.
+   */
+  .math-block {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    padding-block: var(--space-1);
+    font-size: inherit;
+  }
+}

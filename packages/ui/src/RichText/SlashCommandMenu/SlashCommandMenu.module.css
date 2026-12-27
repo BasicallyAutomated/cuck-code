@@ -1,0 +1,46 @@
+/* SlashCommandMenu: an option is the block's icon in a tile, then its name over one line of description. */
+@layer components {
+  .command {
+    display: flex;
+    flex: 1;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-space-8);
+    block-size: var(--cc-space-8);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-control);
+    background-color: var(--cc-color-surface);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .label {
+    overflow: hidden;
+    font-weight: var(--cc-font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .description {
+    overflow: hidden;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

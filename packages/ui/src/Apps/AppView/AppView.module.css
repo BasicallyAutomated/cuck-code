@@ -1,0 +1,9 @@
+/* AppView: the app's column. Its blocks bring their own look; the view only lets them use the width it has. */
+@layer components {
+  .app-view {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+  }
+}

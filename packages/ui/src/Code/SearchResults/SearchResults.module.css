@@ -1,0 +1,67 @@
+/*
+ * SearchResults: the tree fills the box above an optional "truncated" line. Match rows: a right-aligned line number
+ * column in the mono face, then the line (mono, one line, clipped), the match marked with the selection colour.
+ */
+@layer components {
+  .search-results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .tree {
+    flex: 1;
+    min-block-size: 0;
+  }
+
+  .file {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .match {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .number {
+    flex: none;
+    min-inline-size: var(--cc-space-6);
+    color: var(--cc-color-fg-subtle);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .line {
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--cc-color-fg);
+    text-overflow: ellipsis;
+    white-space: pre;
+  }
+
+  .mark {
+    border-radius: var(--cc-radius-inline);
+    background-color: var(--cc-color-selection);
+    color: inherit;
+  }
+
+  @media (forced-colors: active) {
+    .mark {
+      outline: thin solid var(--cc-color-fg);
+    }
+  }
+}

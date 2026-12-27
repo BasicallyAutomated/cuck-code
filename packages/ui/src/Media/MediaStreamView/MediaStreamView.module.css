@@ -1,0 +1,21 @@
+/* MediaStreamView: fills its box; `contain` letterboxes on the deepest surface (a shared screen). */
+@layer components {
+  .view {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background-color: var(--cc-color-code-bg);
+  }
+
+  .cover {
+    object-fit: cover;
+  }
+
+  .contain {
+    object-fit: contain;
+  }
+
+  .mirrored {
+    scale: -1 1;
+  }
+}

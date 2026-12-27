@@ -1,0 +1,34 @@
+# The deploy runner (deploy-runner/, docs/deploy-runner.md) of one self-update instance (%i): outside the app's
+# container, so the app being replaced never takes the deploy down with it. install-runner.sh installs it, plus a
+# drop-in (cc-deploy-runner@<instance>.service.d/paths.conf) that opens the site's own folders for writing.
+#
+# It runs as root: moving image tags and bringing a compose project up is root-equivalent on a Docker host, and that
+# is said here rather than hidden behind a group. It is NOT in the build slice: only the builds are capped.
+[Unit]
+Description=Cuck Code deploy runner (%i)
+Documentation=file:///opt/cc-self-update/current/packaging/self-update/README.md
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+Environment=CC_DEPLOY_CONFIG=/etc/cc-self-update/%i/runner.json
+Environment=CCSU_SITE=/etc/cc-self-update/%i/site.env
+# buildx keeps its builders here; the scripts use the same folder (CCSU_DOCKER_CONFIG).
+Environment=DOCKER_CONFIG=/var/lib/cc-self-update/docker
+ExecStart=/opt/cc-self-update/node/bin/node /opt/cc-self-update/current/deploy-runner/main.ts
+Restart=always
+RestartSec=2
+# A build or snapshot command in flight is not killed with the runner: the journal resumes at its step, and every
+# step is safe to repeat (the build is idempotent; the snapshot passes when complete).
+KillMode=process
+TimeoutStopSec=30
+User=root
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ReadWritePaths=/var/lib/cc-self-update /run/docker.sock
+
+[Install]
+WantedBy=multi-user.target

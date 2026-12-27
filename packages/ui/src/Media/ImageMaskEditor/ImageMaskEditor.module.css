@@ -1,0 +1,20 @@
+/* ImageMaskEditor: the tools in one wrapping row over the canvas. */
+@layer components {
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3);
+    align-items: flex-end;
+  }
+
+  .size {
+    flex: 1 1 calc(var(--cc-space-16) * 2);
+    max-inline-size: calc(var(--cc-space-16) * 4);
+  }
+}

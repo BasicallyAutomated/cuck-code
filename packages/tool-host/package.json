@@ -1,0 +1,70 @@
+{
+  "name": "@cuckcode/tool-host",
+  "version": "0.1.0-w4.1",
+  "description": "The tool-host protocol (v1) and its Node and in-memory hosts: files, commands, PTY, git, tests and checkpoints, confined to a project root.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "exports": {
+    "./protocol": "./src/protocol/index.ts",
+    "./policy": "./src/policy/index.ts",
+    "./host": "./src/host/index.ts",
+    "./memory": "./src/memory/index.ts",
+    "./node": "./src/node/index.ts",
+    "./wire": "./src/wire/index.ts",
+    "./ssh": "./src/ssh/index.ts",
+    "./conformance": "./conformance/suite.ts"
+  },
+  "bin": {
+    "tool-host": "./src/node/cli.ts"
+  },
+  "scripts": {
+    "test": "vitest run --root ../.. --project node packages/tool-host",
+    "conformance": "vitest run --root ../.. --project node packages/tool-host/conformance",
+    "build": "node ../../node_modules/typescript/bin/tsc -p tsconfig.build.json && node ../fix-dts-extensions.mjs",
+    "prepack": "pnpm run build"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "http://localhost:4873/",
+    "exports": {
+      "./protocol": {
+        "types": "./dist/protocol/index.d.ts",
+        "default": "./dist/protocol/index.js"
+      },
+      "./policy": {
+        "types": "./dist/policy/index.d.ts",
+        "default": "./dist/policy/index.js"
+      },
+      "./host": {
+        "types": "./dist/host/index.d.ts",
+        "default": "./dist/host/index.js"
+      },
+      "./memory": {
+        "types": "./dist/memory/index.d.ts",
+        "default": "./dist/memory/index.js"
+      },
+      "./node": {
+        "types": "./dist/node/index.d.ts",
+        "default": "./dist/node/index.js"
+      },
+      "./wire": {
+        "types": "./dist/wire/index.d.ts",
+        "default": "./dist/wire/index.js"
+      },
+      "./ssh": {
+        "types": "./dist/ssh/index.d.ts",
+        "default": "./dist/ssh/index.js"
+      },
+      "./package.json": "./package.json"
+    },
+    "bin": {
+      "tool-host": "./dist/node/cli.js"
+    }
+  }
+}

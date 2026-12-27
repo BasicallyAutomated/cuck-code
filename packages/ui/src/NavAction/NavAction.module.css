@@ -1,0 +1,11 @@
+/* A picture in the glyph slot sits in the same pill, with a little less padding: the pill keeps the icons' height. */
+@layer components {
+  .media {
+    display: inline-flex;
+    margin-block: calc(var(--cc-space-0_5) * -1);
+  }
+
+  .media-indicator {
+    padding-block: var(--cc-space-1);
+  }
+}

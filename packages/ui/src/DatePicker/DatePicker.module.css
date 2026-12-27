@@ -1,0 +1,50 @@
+/*
+ * DatePicker (and DateRangePicker's popover): the calendar button sits inside the input's inline end, like
+ * PasswordField's toggle; the popover is the shared floating panel holding the Calendar.
+ */
+@layer components {
+  .input:is(input) {
+    padding-inline-end: calc(var(--cc-icon-size-sm) + var(--cc-space-1) * 2 + var(--cc-space-2));
+  }
+
+  .trigger {
+    display: flex;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--cc-space-1);
+    align-items: center;
+  }
+
+  .positioner {
+    z-index: var(--cc-z-popover);
+  }
+
+  .popup {
+    box-sizing: border-box;
+    max-inline-size: var(--available-width);
+    max-block-size: var(--available-height);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--cc-space-3);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .popup:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  @media (pointer: coarse) {
+    .input:is(input) {
+      padding-inline-end: calc(var(--cc-layout-touch-target) + var(--cc-space-2));
+    }
+  }
+}

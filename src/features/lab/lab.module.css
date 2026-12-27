@@ -1,0 +1,70 @@
+/* The Lab's content column (aligned with the page header like the dashboard) and the few layouts its views need. */
+@layer features {
+  .content {
+    padding: var(--space-2) var(--space-4);
+    padding-block-end: calc(var(--space-8) + env(safe-area-inset-bottom, 0));
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      padding-inline: var(--space-6);
+    }
+  }
+
+  /* The section navigation in the shell's sidebar column. */
+  .nav {
+    padding: var(--space-2);
+  }
+
+  /* Search grows; the status filter keeps its width and drops below the search when there is no room. */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .search {
+    flex: 1 1 calc(var(--layout-sidebar-width) * 0.75);
+    min-inline-size: 0;
+  }
+
+  .suite-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .cases {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-0_5);
+    min-inline-size: 0;
+  }
+
+  .case-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  /* A compared answer: room for the markdown, never wider than its column. */
+  .answer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+}

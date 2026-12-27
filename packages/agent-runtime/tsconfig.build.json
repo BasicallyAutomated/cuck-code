@@ -1,0 +1,22 @@
+{
+  "//": "The published entries: JavaScript and declarations in dist, built by `pnpm run build` (prepack). Build model-routing and tool-host first: their declarations (dist) stand in for their sources so rootDir holds. @cuckcode/memory resolves through MEMORY_DIST (default ../memory/dist, built from its source the same way).",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "lib": ["ES2023", "DOM"],
+    "types": [],
+    "incremental": false,
+    "paths": {
+      "@cuckcode/model-routing": ["../model-routing/dist/index.d.ts"],
+      "@cuckcode/tool-host/*": ["../tool-host/dist/*/index.d.ts"],
+      "@cuckcode/memory": ["../memory/dist/index.d.ts"],
+      "@cuckcode/memory/*": ["../memory/dist/*"]
+    }
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}

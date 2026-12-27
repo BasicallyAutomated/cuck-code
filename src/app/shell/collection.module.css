@@ -1,0 +1,32 @@
+/* Paged collection pages: padded content column (aligned with the page header), centered footer control. */
+@layer features {
+  .content {
+    padding: var(--space-2) var(--space-4);
+    padding-block-end: calc(var(--space-8) + env(safe-area-inset-bottom, 0));
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      padding-inline: var(--space-6);
+    }
+  }
+
+  .footer {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--space-2);
+  }
+
+  .end {
+    padding-block: var(--space-2);
+  }
+
+  /* Title above the one-line compact error: a centered column, like the rest of the footer. */
+  .load-more-error {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+}

@@ -1,0 +1,94 @@
+/*
+ * Primary navigation: a rail (medium/expanded) or a bottom tab bar (compact). NavItem styles itself per placement.
+ * Both sit on the shell's sunken sky with no panel or divider of their own: the rail is the logo over quiet
+ * glyphs, the current one lit by its pill, with the end destinations (settings) pinned to the bottom.
+ * Rail items fill the rail's width less a small inset (the inset keeps their focus ring off the window's edge); a
+ * label wraps at word boundaries and the column is as wide as the longest word (shell.module.css), so no label is
+ * cut. When its destinations outgrow its height, the rail scrolls vertically. It never scrolls sideways: a
+ * horizontally scrollable <nav> would clip focus rings and, in Firefox, become an extra Tab stop.
+ */
+@layer features {
+  .rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    align-items: center;
+    block-size: 100%;
+    padding-block: var(--space-2) var(--space-1);
+    padding-inline-start: env(safe-area-inset-left, 0);
+    overflow: hidden auto;
+  }
+
+  .tabs {
+    min-block-size: var(--layout-bottom-tabs-height);
+    padding-block-end: env(safe-area-inset-bottom, 0);
+    background: var(--color-surface-sunken);
+  }
+
+  .brand {
+    display: flex;
+    flex: none;
+    justify-content: center;
+  }
+
+  .list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    .rail & {
+      flex: 1 0 auto;
+      flex-direction: column;
+      align-self: stretch;
+      gap: var(--space-2);
+      align-items: stretch;
+      padding-inline: var(--space-1);
+    }
+
+    .tabs & {
+      block-size: 100%;
+    }
+  }
+
+  .item {
+    display: flex;
+
+    .rail & {
+      inline-size: 100%;
+    }
+
+    /* Equal shares that may shrink below a label's width: NavItem ellipsizes the label (five tabs at 200% text). */
+    .tabs & {
+      flex: 1 1 0;
+      justify-content: center;
+      min-inline-size: 0;
+    }
+  }
+
+  /* The first end destination takes the rail's free space above it (DOM order is unchanged). */
+  .end {
+    .rail & {
+      margin-block-start: auto;
+    }
+  }
+
+  .end + .end {
+    margin-block-start: 0;
+  }
+
+  /* The "More" sheet (compact overflow): full-width drawer-style rows. */
+  .sheet-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sheet-item {
+    display: flex;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,43 @@
+/*
+ * A pill in the verdict's tint with its ink on the icon: the words carry the verdict, the tone repeats it. Text stays
+ * in `fg` on the tint (checked by the contrast policy), so the badge reads in both schemes and in any SchemeScope.
+ */
+@layer components {
+  .contrast-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    max-inline-size: 100%;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-1_5) var(--cc-space-2);
+    border-radius: var(--cc-radius-pill);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .pass {
+    background-color: var(--cc-color-success-subtle);
+  }
+
+  .pass > :first-child {
+    color: var(--cc-color-success);
+  }
+
+  .fail {
+    background-color: var(--cc-color-danger-subtle);
+  }
+
+  .fail > :first-child {
+    color: var(--cc-color-danger);
+  }
+
+  /* The tint vanishes in forced colours: an outline keeps the pill's shape. */
+  @media (forced-colors: active) {
+    .contrast-badge {
+      outline: thin solid CanvasText;
+    }
+  }
+}

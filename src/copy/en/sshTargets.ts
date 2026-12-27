@@ -1,0 +1,96 @@
+/**
+ * Copy owned by the SSH targets panel (src/features/code/views/ssh-targets): a project's routers, NAS and hypervisors
+ * reached over SSH through a paired worker, with their pinned host keys, levels, leases and the kill switch.
+ */
+export const sshTargets = {
+  label: 'Network',
+  title: 'SSH targets',
+  intro:
+    'Devices that run no agent (routers, NAS, hypervisors), reached over SSH through one of your paired machines. The sign-in key is one of this project’s secrets: the agent never sees it. Reads run without asking; every write asks a person when the agent works in Auto.',
+  regionLabel: 'SSH targets and their leases',
+  errorTitle: 'Couldn’t load the SSH targets',
+  empty: {
+    title: 'No SSH targets',
+    description: 'Add a device to let sessions in this project run commands on it through a paired machine.',
+  },
+  hidden: 'Targets you may not use: {count}',
+  add: {
+    button: 'Add a target',
+    title: 'Add an SSH target',
+    description:
+      'The machine you choose dials the device. Scan its host key and check the fingerprint against the device itself before you pin it.',
+    name: 'Name',
+    host: 'Host name or address',
+    port: 'Port',
+    username: 'User name',
+    credential: 'Sign-in key (a project secret)',
+    credentialHelp: 'An OpenSSH private key stored in this project’s secrets.',
+    noSecrets: 'Add the private key in Secrets first.',
+    machine: 'Reached through',
+    noMachines: 'Pair a machine and hold Direct on it first.',
+    root: 'Folder on that machine',
+    rootHelp: 'One of the folders the machine’s worker was started with.',
+    reads: 'Read commands',
+    readsHelp:
+      'Command starts that only look, separated by commas (show, uptime, zpool status). Everything else is a write.',
+    hostKey: 'Host key',
+    hostKeyHelp: 'Pick a scanned key, or paste the device’s public host key.',
+    scan: 'Scan host key',
+    scanned: '{type} {fingerprint}',
+    option: '{name}',
+    noKeys: 'The machine found no host key there.',
+    required: 'Fill this in.',
+    submit: 'Add target',
+    failed: 'Couldn’t add the target',
+    scanFailed: 'Couldn’t scan the host key',
+  },
+  badge: {
+    yours: 'Yours',
+    online: 'Worker online',
+    offline: 'Worker offline',
+    off: 'Off',
+  },
+  details: {
+    address: '{user} at {host}, port {port}',
+    via: 'Through {machine}, in {root}',
+    credential: 'Signs in with the secret {name}',
+    hostKey: 'Pinned host key: {fingerprint}',
+    reads: 'Reads: {commands}',
+    noReads: 'No read commands: every command is a write.',
+  },
+  level: {
+    label: 'You may: {level}',
+    none: 'nothing',
+    read: 'read',
+    write: 'read and write',
+  },
+  reason: {
+    disabled: 'it is turned off',
+    owner: 'you added it',
+    granted: 'a rule gives you this',
+    no_rule: 'no rule includes you',
+    denied: 'a rule denies more',
+  },
+  onOff: {
+    label: 'On',
+    description: 'Off ends every lease at once, and nobody may use it until it is on again.',
+    failed: 'Couldn’t change the target',
+  },
+  leases: {
+    title: 'In use',
+    none: 'Nobody is using it.',
+    item: '{purpose} · {level} · until {until}',
+    session: 'agent session',
+    yours: 'Yours',
+    endLabel: 'End the lease “{purpose}”',
+    failed: 'Couldn’t end the lease',
+  },
+  kill: {
+    button: 'Stop everything',
+    title: 'Stop everything on {target}?',
+    description: 'Every lease you may end ends now, and the commands they are running stop.',
+    confirm: 'Stop everything',
+    done: 'Leases ended: {count}',
+    failed: 'Couldn’t stop the leases',
+  },
+} as const;

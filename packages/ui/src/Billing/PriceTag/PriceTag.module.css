@@ -1,0 +1,45 @@
+/* PriceTag: the amount in the display face, the interval and note small and muted. */
+@layer components {
+  .price-tag {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    align-items: baseline;
+    margin: 0;
+  }
+
+  .amount {
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-display);
+    font-weight: var(--cc-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lg .amount {
+    font-size: var(--cc-font-size-3xl);
+    line-height: var(--cc-line-height-3xl);
+  }
+
+  .md .amount {
+    font-size: var(--cc-font-size-xl);
+    line-height: var(--cc-line-height-xl);
+  }
+
+  .per,
+  .note {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .note {
+    margin: 0;
+  }
+}

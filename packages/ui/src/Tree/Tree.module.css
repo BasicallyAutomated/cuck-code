@@ -1,0 +1,165 @@
+/*
+ * Tree. The item (`li`, the focus target) contains its own row and its children, so every state is painted on
+ * the item's own `.row` (`> .row`), never on the whole subtree: the focus ring, hover, and the selected tint with
+ * the accent tick (the `item` palette's look, from pressable.module.css). Rows indent by `--_depth` (set inline).
+ * Forced colors: the selected row takes the system selection pair, like a selected list option.
+ */
+@layer components {
+  .tree,
+  .group {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    outline: 0;
+  }
+
+  /* `--_depth` (the nesting level, 0 at the top) is set inline per row. */
+  .row {
+    --_depth: 0;
+
+    display: flex;
+    position: relative;
+    align-items: center;
+    gap: var(--cc-space-1_5);
+    min-inline-size: 0;
+    padding-block: var(--cc-space-1);
+    padding-inline: calc(var(--cc-space-1) + var(--_depth) * var(--cc-space-4)) var(--cc-space-2);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-control);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    cursor: pointer;
+    user-select: none;
+    transition-property: background-color;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .item:focus-visible > .row {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  @media (hover: hover) {
+    .row:hover {
+      background-color: var(--cc-color-surface-hover);
+    }
+  }
+
+  .item[aria-selected='true'] > .row {
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  .item[aria-selected='true'] > .row::before {
+    position: absolute;
+    inset-block: 30%;
+    inset-inline-start: var(--cc-space-0_5);
+    inline-size: var(--cc-focus-ring-width);
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-accent);
+    content: '';
+  }
+
+  .item[aria-disabled='true'] > .row {
+    color: var(--cc-color-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  .toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-icon-size-sm);
+    color: var(--cc-color-fg-muted);
+    transition-property: rotate;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .open {
+    rotate: 90deg;
+  }
+
+  .open:dir(rtl) {
+    rotate: -90deg;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .label {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .emphasis {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  /* A node's colour: a small dot before its label (decoration: the label says what it is). */
+  .dot {
+    flex: none;
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-full);
+  }
+
+  .dot-neutral {
+    background-color: var(--cc-color-fg-muted);
+  }
+
+  .dot-accent {
+    background-color: var(--cc-color-accent);
+  }
+
+  .dot-success {
+    background-color: var(--cc-color-success);
+  }
+
+  .dot-warning {
+    background-color: var(--cc-color-warning);
+  }
+
+  .dot-danger {
+    background-color: var(--cc-color-danger);
+  }
+
+  .count {
+    display: inline-flex;
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  @media (pointer: coarse) {
+    .row {
+      min-block-size: var(--cc-layout-touch-target);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .item[aria-selected='true'] > .row {
+      border-color: var(--cc-color-accent);
+      background-color: var(--cc-color-accent);
+      color: var(--cc-color-accent-fg);
+      forced-color-adjust: none;
+    }
+
+    .item[aria-selected='true'] > .row * {
+      color: inherit;
+    }
+
+    .dot {
+      border-color: var(--cc-color-fg);
+    }
+  }
+}

@@ -1,0 +1,75 @@
+/*
+ * MentionSuggest: a raised popup of rows (the `item` palette from Pressable paints the highlight and its tick):
+ * avatar, name, then the handle in the quiet ink. The list scrolls past about six rows.
+ */
+@layer components {
+  .positioner {
+    z-index: var(--cc-z-popover);
+  }
+
+  .popup {
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: min(calc(var(--cc-layout-sidebar-width) * 0.8), var(--available-width));
+    max-inline-size: min(var(--cc-layout-sidebar-width), var(--available-width));
+    padding: var(--cc-space-1);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    max-block-size: min(calc(var(--cc-layout-min-row) * 6), var(--available-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .option {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-block-size: var(--cc-layout-min-row);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .avatar {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .name {
+    min-inline-size: 0;
+    overflow: hidden;
+    font-weight: var(--cc-font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .handle {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .status {
+    margin: 0;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

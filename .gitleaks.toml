@@ -1,0 +1,65 @@
+# gitleaks (CI: the `secrets` job in docs/ci.md scans the whole history). The default rules, plus
+# allowlist entries for reviewed false positives — each with the reason. The fast local check is
+# `pnpm check:secrets` (scripts/check-secrets.ts, its own allowlist: scripts/secrets-allow.json).
+title = "secret scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "generic-api-key: prose about keyboard layouts in a test name (src/lib/keyboard.test.ts), not a key"
+regexTarget = "match"
+regexes = ['''Dvorak/AZERTY''']
+
+# The seed's reviewed findings (the A0.10 seed audit in docs/w0/, § 2): every one is a test fixture, an RFC test vector,
+# a made-up demo value or a public identifier. Matched by the exact value, so a real secret beside one still fails.
+
+[[allowlists]]
+description = "redaction and conformance fixtures of the tool hosts (packages/tool-host, src-tauri/tool-host): made-up tokens the redactor must hide"
+regexes = ['''^sk-live-123456789$''', '''^abcdefghijkl123$''', '''^abcdefghijklmnop$''', '''^abcdef1234567890$''']
+
+[[allowlists]]
+description = "Web Push test values: RFC 8291's published example auth secret, and the conformance kit's base64url of 'some-auth-secret'"
+regexes = ['''^BTBZMqHH6r4Tts7J_aSIgg$''', '''^c29tZS1hdXRoLXNlY3JldA$''']
+
+[[allowlists]]
+description = "TOTP test secrets: RFC 6238's published secret ('12345678901234567890' in base32) and the base32 of 'TESTSECRETTESTSECRET' used by the mocks, the gallery and a test"
+regexes = ['''^GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ$''', '''^KRSXG5CTMVRXEZLUKRSXG5CTMVRXEZLU$''']
+
+[[allowlists]]
+description = "public passkey provider AAGUIDs the security module names (server/features/security/service.ts: iCloud Keychain, Google Password Manager, Windows Hello, 1Password, Bitwarden), not secrets"
+regexes = [
+  '''fbfc3007-154e-4ecc-8c0b-6e020557d7bd''',
+  '''ea9b8d66-4d01-1d21-3ce4-b6b48cb575d4''',
+  '''08987058-cadc-4b81-b6e1-30de50dcbe96''',
+  '''bada5566-a7aa-401f-bd96-45619a55120d''',
+  '''d548826e-79b4-db40-a3d8-11116f7e8349''',
+]
+
+[[allowlists]]
+description = "the developers gallery's made-up API key (no vendor uses this shape)"
+regexes = ['''^key_live_9fK2mQ7xLp4Rt8Vz1Nc6Hb3Jd5Ws0Ye2$''']
+
+[[allowlists]]
+description = "the seed audit's own table of the reviewed findings above, which quotes them"
+paths = ['''^docs/w0/A0\.10-[a-z-]+\.md$''']
+
+[[allowlists]]
+description = "the Automations mock's made-up webhook signing secret (src/mocks/automations.mock.ts: whsec_ + the base64 of 'mocksecretmocksecret')"
+regexes = ['''whsec_bW9ja3NlY3JldG1vY2tzZWNyZXQ=''']
+
+[[allowlists]]
+description = "the SSH targets mock's made-up host key (src/mocks/ssh-targets.mock.ts): the base64 body of an ssh-ed25519 PUBLIC key, not a secret"
+regexes = ['''^AAAAC3NzaC1lZDI1NTE5AAAAIJm8b0wq3m7iJfLwXx5qUqz9cJ4nq6l0bW4k6h0bq4mK$''']
+
+[[allowlists]]
+description = "cc54's warm-start test fixture: a made-up warm image key (a hash prefix, not a credential) in server/features/sandboxes/installs.test.ts"
+regexes = ['''^abcdef0123456789$''']
+
+[[allowlists]]
+description = "cc93's agent-real browser test (tests/e2e/code.agent-real.spec.ts): the made-up key of the stand-in vendor's AI account; the vendor is a local test server and no vendor issues this shape"
+regexes = ['''sk-stand-in-0123456789abcdef''']
+
+[[allowlists]]
+description = "two made-up CLI test keys in history (packages/cli/test/features/init.test.ts at 0e918ad1, packages/cli/test/local-db-migration.test.ts at f6b3c944): the init redaction fixture and the legacy key check's value, never sent to a vendor"
+regexes = ['''sk-live-init-test-0123456789abcdef''', '''sk-never-sent-0123456789''']

@@ -1,0 +1,16 @@
+/* RichTextLinkEditor: the address field over a row of actions; the popover keeps it within its own width. */
+@layer components {
+  .link-editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+  }
+}

@@ -1,0 +1,84 @@
+/*
+ * CodePane: a quiet frame (the surface, a hairline, the container radius) with a compact title bar. The body holds
+ * a code surface that brings its own fill; the bar wraps on narrow panes (actions drop under the title).
+ */
+@layer components {
+  .code-pane {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface);
+    color: var(--cc-color-fg);
+  }
+
+  .fill {
+    block-size: 100%;
+  }
+
+  .bar {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    min-block-size: var(--cc-layout-touch-target);
+    box-sizing: border-box;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3) var(--cc-space-1);
+    border-block-end: thin solid var(--cc-color-border);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .title {
+    min-inline-size: 0;
+    font-weight: var(--cc-font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .mono {
+    font-family: var(--cc-font-mono);
+  }
+
+  .meta {
+    min-inline-size: 0;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    margin-inline-start: auto;
+  }
+
+  .body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  /* The code surface inside a pane: the pane already draws the frame. */
+  .body > [data-ui='code-editor'],
+  .body > [data-ui='diff-view'] {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .fill .body > * {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+}

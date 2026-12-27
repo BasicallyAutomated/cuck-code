@@ -1,0 +1,47 @@
+/* Square icon-only geometry: icon size plus equal padding. Colors and states: pressable.module.css. */
+@layer components {
+  .icon-button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--cc-radius-control);
+  }
+
+  .sm {
+    padding: var(--cc-space-1);
+  }
+
+  .md {
+    padding: var(--cc-space-1_5);
+  }
+
+  .lg {
+    padding: var(--cc-space-2);
+  }
+
+  .touch {
+    min-block-size: var(--cc-layout-touch-target);
+    min-inline-size: var(--cc-layout-touch-target);
+  }
+
+  /* A count overlaps the icon's top end corner (the pill sits half outside the button's box). */
+  .with-badge {
+    position: relative;
+  }
+
+  /*
+   * Laid out at the corner, then nudged half out by a translate: the overlap is decoration painted over the edge,
+   * never layout, so the button (and the header or bar around it) keeps its own box and never scrolls sideways.
+   */
+  .badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    translate: var(--cc-space-1) calc(var(--cc-space-1) * -1);
+
+    &:dir(rtl) {
+      translate: calc(var(--cc-space-1) * -1) calc(var(--cc-space-1) * -1);
+    }
+  }
+}

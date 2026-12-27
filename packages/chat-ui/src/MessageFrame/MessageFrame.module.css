@@ -1,0 +1,237 @@
+/*
+ * MessageFrame. All spacing is padding and gap, never margins on the edges (a virtualizer measures each row with a
+ * ResizeObserver; margins could collapse out of it). No content-visibility and no text-wrap: pretty (a streaming
+ * row must measure the same way every frame).
+ *
+ * The frame is positioned, so the visually hidden author heading pins to its own corner (never to a distant
+ * containing block, where it would add scrollable overflow).
+ */
+@layer components {
+  /* As wide as its container allows (also in a flex column that does not stretch), up to the reading measure. */
+  .frame {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--cc-layout-content-max-width);
+    margin-inline: auto;
+  }
+
+  .avatar {
+    display: block;
+    inline-size: var(--cc-space-8);
+  }
+
+  .name {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .slot {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  /*
+   * The bar under the message. Streaming and finished share one height, so a reply that finishes streaming does not
+   * change its row's height: the small controls' height with a pointer, the touch target on touch screens (where
+   * every control grows to it).
+   */
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    align-items: center;
+    min-block-size: var(--cc-space-8);
+  }
+
+  @media (pointer: coarse) {
+    .bar {
+      min-block-size: var(--cc-layout-touch-target);
+    }
+  }
+
+  /* Messenger bubbles never stream: their bar is one small line (time, delivery status) that grows for controls. */
+  .messenger > .bar {
+    min-block-size: 0;
+  }
+
+  /* ── assistant: open on the page, like a letter: the mark beside its first line, the text and bar after it ── */
+
+  .assistant {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--cc-space-1) var(--cc-space-3);
+    align-items: start;
+  }
+
+  :global([data-layout='compact']) .assistant {
+    column-gap: var(--cc-space-2);
+  }
+
+  /* The mark spans the reply's rows; its centre meets the first line's (the body's top padding + half a line). */
+  .mark {
+    display: block;
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  /* A reply that follows another assistant message keeps the mark's column and leaves it empty. */
+  .space-sm {
+    inline-size: var(--cc-icon-size-lg);
+  }
+
+  .space-md {
+    inline-size: var(--cc-space-8);
+  }
+
+  /* No fill of its own: the conversation's ground (messageAssistant) is the reply's page. */
+  .assistant > .body {
+    grid-column: 2;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-1);
+    color: var(--cc-color-fg);
+  }
+
+  .assistant > .bar,
+  .assistant > .slot {
+    grid-column: 2;
+  }
+
+  /* ── user and outgoing: the person's own words in a soft bubble at the inline end ── */
+
+  .user,
+  .outgoing {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    align-items: flex-end;
+  }
+
+  /*
+   * The transparent hairline is what outlines the bubble in forced colors (its fill becomes Canvas there), so the
+   * person's words still read as a bubble apart from the open replies once the author heading is visually hidden.
+   */
+  .user > .body,
+  .outgoing > .body,
+  .incoming > .body {
+    box-sizing: border-box;
+    max-inline-size: 78%;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-4);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-message);
+    background-color: var(--cc-color-message-user);
+    color: var(--cc-color-message-user-fg);
+  }
+
+  .user > .bar,
+  .outgoing > .bar {
+    justify-content: flex-end;
+  }
+
+  .outgoing > .slot {
+    display: flex;
+    justify-content: flex-end;
+    max-inline-size: 78%;
+  }
+
+  /* ── incoming: other people's bubbles at the inline start, the avatar and name on a group's first message ── */
+
+  .incoming {
+    display: grid;
+    grid-template-columns: var(--cc-space-8) minmax(0, 1fr);
+    gap: var(--cc-space-1) var(--cc-space-2);
+    place-items: start;
+  }
+
+  .incoming > * {
+    grid-column: 2;
+  }
+
+  .incoming > .avatar {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .incoming > .body {
+    min-inline-size: 0;
+    border-color: var(--cc-color-border);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+  }
+
+  .incoming > .bar {
+    justify-self: stretch;
+  }
+
+  /*
+   * A quiet bar: with a mouse it shows while its message — the frame or the element around it (a timeline's
+   * article) — is hovered or holds focus, and is clear otherwise, keeping its space. Opacity only, so its controls
+   * stay focusable and named. Touch screens (no hover) always show it.
+   */
+  @media (hover: hover) and (pointer: fine) {
+    .quiet {
+      opacity: 0;
+      transition: opacity var(--cc-duration-fast) var(--cc-easing-standard);
+    }
+
+    :hover > .frame > .quiet,
+    :focus-within > .frame > .quiet {
+      opacity: 1;
+    }
+  }
+
+  /* ── density: compact takes less space inside each message ── */
+
+  .compact.assistant {
+    row-gap: 0;
+  }
+
+  .compact.assistant > .body {
+    padding-block: var(--cc-space-0_5);
+  }
+
+  .compact.user,
+  .compact.outgoing {
+    gap: 0;
+  }
+
+  .compact.incoming {
+    grid-template-columns: var(--cc-space-6) minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .compact > .avatar {
+    inline-size: var(--cc-space-6);
+  }
+
+  .compact.user > .body,
+  .compact.outgoing > .body,
+  .compact.incoming > .body {
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+  }
+
+  /*
+   * A message that just arrived glides in: it rises half a line and fades in on the brand's buoyant curve, a reply
+   * a beat after the words it answers. Transform and opacity only (no layout). Clip it in the element around it,
+   * so the rise never adds scrollable overflow under a view pinned to the bottom. Under reduced motion the duration
+   * tokens are 0ms, so it simply appears.
+   */
+  .glide {
+    animation: glide-in var(--cc-duration-slow) var(--cc-easing-glide) backwards;
+  }
+
+  .glide.assistant {
+    animation-delay: var(--cc-duration-fast);
+  }
+
+  @keyframes glide-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+}

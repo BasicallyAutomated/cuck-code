@@ -1,0 +1,21 @@
+/* Column counts follow the shell layout classes (the brand breakpoints), so a rebrand's breakpoints move them too. */
+@layer components {
+  .grid {
+    --_columns: 4;
+
+    display: grid;
+    grid-auto-flow: row dense;
+    grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+    gap: var(--cc-space-4);
+    min-inline-size: 0;
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='compact']) & {
+      --_columns: 2;
+    }
+
+    :global([data-layout='compact']) & {
+      gap: var(--cc-space-3);
+    }
+  }
+}

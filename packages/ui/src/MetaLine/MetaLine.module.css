@@ -1,0 +1,80 @@
+/* MetaLine: quiet, wrapping facts, a middle dot between them (`dot`) or more space (`none`); a fact may take a tone. */
+@layer components {
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-0_5) var(--cc-space-1_5);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    color: var(--cc-color-fg-muted);
+    list-style: none;
+  }
+
+  .none {
+    gap: var(--cc-space-1) var(--cc-space-3);
+  }
+
+  .xs {
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .sm {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .item {
+    display: inline-flex;
+    gap: var(--cc-space-1_5);
+    align-items: center;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .none .item {
+    gap: var(--cc-space-1);
+  }
+
+  .mono {
+    font-family: var(--cc-font-mono);
+  }
+
+  .separator {
+    color: var(--cc-color-fg-subtle);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .default {
+    color: var(--cc-color-fg);
+  }
+
+  .muted {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .subtle {
+    color: var(--cc-color-fg-subtle);
+  }
+
+  .accent {
+    color: var(--cc-color-accent);
+  }
+
+  .danger {
+    color: var(--cc-color-danger);
+  }
+
+  .success {
+    color: var(--cc-color-success);
+  }
+
+  .warning {
+    color: var(--cc-color-warning);
+  }
+}

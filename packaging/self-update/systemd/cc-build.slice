@@ -1,0 +1,15 @@
+# The slice every self-update build runs in (packaging/self-update): the BuildKit builder's container (its cgroup
+# parent) and the host-side build work (git archive, tar, rm, prune). Lowest priority: under contention another
+# service on this host (weight 100) wins CPU and IO about ten to one, and the build can never take more than its cap.
+[Unit]
+Description=Cuck Code self-update builds (capped, lowest priority)
+Documentation=file:///opt/cc-self-update/current/packaging/self-update/README.md
+Before=slices.target
+
+[Slice]
+CPUWeight=10
+IOWeight=10
+MemoryHigh=7G
+MemoryMax=8G
+MemorySwapMax=0
+TasksMax=4096

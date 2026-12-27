@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-local-configure"
+description = "Enables the local_configure command without any pre-configured scope."
+commands.allow = ["local_configure"]
+
+[[permission]]
+identifier = "deny-local-configure"
+description = "Denies the local_configure command without any pre-configured scope."
+commands.deny = ["local_configure"]

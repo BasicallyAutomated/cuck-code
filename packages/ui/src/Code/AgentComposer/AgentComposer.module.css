@@ -1,0 +1,13 @@
+/* AgentComposer: the field over the mode picker, which keeps a readable width at the inline start. */
+@layer components {
+  .agent-composer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .mode {
+    max-inline-size: var(--cc-layout-sidebar-width);
+  }
+}

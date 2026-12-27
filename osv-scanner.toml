@@ -1,0 +1,61 @@
+# OSV-Scanner policy (scripts/ci-supply-chain.sh passes it with --config). Every entry names why the finding does
+# not apply or cannot be fixed yet, and ignoreUntil makes the entry fail the gate again on that date so it gets
+# re-read (a dated one is also in docs/backlog.md). Never add an entry that has a published, 7-day-old fix:
+# upgrade instead (docs/licensing.md#supply-chain-accepted-risks).
+# Past its ignoreUntil an entry filters nothing and the scanner lists it as "unused" while the finding prints again;
+# an entry for each alias of one advisory leaves all but one "unused" too (OSV groups aliases), so list one id.
+
+# --- npm ---
+
+# SheetJS CE is installed from cdn.sheetjs.com (the npm package `xlsx` is abandoned at 0.18.5), so OSV's npm
+# record ("affected from 0, no fix") cannot see that 0.20.3 contains both fixes: prototype pollution is fixed in
+# 0.19.3 and the ReDoS in 0.20.2 (the advisories' own text).
+[[IgnoredVulns]]
+id = "GHSA-4r6h-8v6p-xvw6"
+reason = "SheetJS CE 0.20.3 (CDN tarball) is past the fix, 0.19.3; OSV's npm record has no fixed version"
+
+[[IgnoredVulns]]
+id = "GHSA-5pgg-2g8v-p4x9"
+reason = "SheetJS CE 0.20.3 (CDN tarball) is past the fix, 0.20.2; OSV's npm record has no fixed version"
+
+# glib 0.18.5 (unsound VariantStrIter) and proc-macro-error 1.0.4 (unmaintained, a glib-macros build dependency) are
+# the archived gtk-rs GTK3 stack that tauri/wry/tao use on Linux; the replacement is upstream's (the GTK4 port).
+# The app calls neither API. Same position as `unmaintained = "workspace"` in scripts/deny.toml.
+# One entry per advisory: OSV groups an advisory with its aliases (here GHSA-wrw7-89jp-8q8g) and an entry for each
+# alias would leave all but one reported as "unused".
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0429"
+ignoreUntil = 2027-01-15T00:00:00Z
+reason = "gtk-rs 0.18 (GTK3) under tauri/wry on Linux; VariantStrIter is not called; upstream has to move to GTK4"
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0370"
+ignoreUntil = 2027-01-15T00:00:00Z
+reason = "unmaintained notice only; glib-macros build dependency of the archived gtk-rs stack under tauri"
+
+# zbus 5 (tauri-plugin-opener, tauri-plugin-single-instance) depends on the standalone zvariant, zvariant_derive and
+# zbus_names crates, which zbus 6 merged in: unmaintained notices, no vulnerability; the move is the plugins'.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0370"
+ignoreUntil = 2027-01-15T00:00:00Z
+reason = "zvariant is unmaintained (merged into zbus 6); pulled in by zbus 5 via the Tauri plugins; not a vulnerability"
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0371"
+ignoreUntil = 2027-01-15T00:00:00Z
+reason = "zbus_names is unmaintained (merged into zbus 6); pulled in by zbus 5 via the Tauri plugins; not a vulnerability"
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0372"
+ignoreUntil = 2027-01-15T00:00:00Z
+reason = "zvariant_derive is unmaintained (merged into zbus 6); pulled in by zbus 5 via the Tauri plugins; not a vulnerability"
+
+# chrono 0.4.45 (RUSTSEC-2026-0543): an "unmaintained" notice, no vulnerability and no fixed version. It is in
+# Cargo.lock only as serde_with's optional `chrono` feature (serde_with comes from tauri-utils), which nothing
+# enables: `cargo tree --target all -e all -i chrono` prints nothing, so it is never compiled into the app or the
+# tool host. Same position as `unmaintained = "workspace"` in scripts/deny.toml. Re-read when serde_with or
+# tauri-utils changes; the replacement (jiff or time) is theirs to make.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-01-15T00:00:00Z
+reason = "unmaintained notice only; an optional serde_with dependency no crate enables, never compiled (cargo tree -i chrono is empty)"

@@ -1,0 +1,926 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`json output > reports a completed turn with its parts, and the tests pass on disk 1`] = `
+{
+  "durationMs": 0,
+  "error": null,
+  "exitCode": 0,
+  "isError": false,
+  "model": null,
+  "parts": [
+    {
+      "text": "I'll look at the code under test, fix the bug, then run the tests to confirm.",
+      "type": "text",
+    },
+    {
+      "id": "<id>",
+      "todos": [
+        {
+          "content": "Read the failing test and the code it tests",
+          "id": "<id>",
+          "status": "completed",
+        },
+        {
+          "content": "Fix the bug",
+          "id": "<id>",
+          "status": "completed",
+        },
+        {
+          "content": "Run the tests",
+          "id": "<id>",
+          "status": "completed",
+        },
+      ],
+      "type": "plan",
+    },
+    {
+      "id": "<id>",
+      "input": "{"path":"src/math.test.ts"}",
+      "name": "fs.read",
+      "type": "tool_call",
+    },
+    {
+      "isError": false,
+      "output": "src/math.test.ts · 20 lines",
+      "toolCallId": "<id>",
+      "type": "tool_result",
+    },
+    {
+      "id": "<id>",
+      "input": "{"path":"src/math.ts"}",
+      "name": "fs.read",
+      "type": "tool_call",
+    },
+    {
+      "isError": false,
+      "output": "src/math.ts · 12 lines",
+      "toolCallId": "<id>",
+      "type": "tool_result",
+    },
+    {
+      "text": "
+
+\`add\` returns \`a - b\`, so \`add(2, 3)\` is \`-1\` instead of \`5\`. One character to change.",
+      "type": "text",
+    },
+    {
+      "checkpointId": "<checkpoint>",
+      "createdAt": "<time>",
+      "files": [
+        "src/math.ts",
+      ],
+      "id": "<id>",
+      "label": "Before fixing add",
+      "restoredAt": null,
+      "type": "checkpoint",
+    },
+    {
+      "action": "modify",
+      "baseHash": "sha256:76dc604d252dbe375354f1457fadd21082e57b527504ff01ffc86589739e5e1f",
+      "hunks": [
+        {
+          "decision": "accepted",
+          "index": 0,
+          "lines": [
+            " /** Small arithmetic helpers. */",
+            " export function add(a: number, b: number): number {",
+            "-  return a - b;",
+            "+  return a + b;",
+            " }",
+            " ",
+            " export function subtract(a: number, b: number): number {",
+          ],
+          "newLines": 6,
+          "newStart": 1,
+          "oldLines": 6,
+          "oldStart": 1,
+        },
+      ],
+      "id": "<id>",
+      "path": "src/math.ts",
+      "resultHash": "sha256:10d7e6223547c76e076581da54c4f191a27c5001b144ca7613fb1734a7fb4468",
+      "status": "applied",
+      "summary": "Make add add instead of subtract",
+      "type": "file_edit",
+    },
+    {
+      "command": "pnpm test",
+      "cwd": ".",
+      "durationMs": 0,
+      "exitCode": 0,
+      "id": "<id>",
+      "output": "",
+      "status": "succeeded",
+      "streamId": "<id>",
+      "type": "command",
+    },
+    {
+      "command": "pnpm test",
+      "failures": [],
+      "id": "<id>",
+      "runId": "<id>",
+      "status": "passed",
+      "summary": {
+        "durationMs": 0,
+        "failed": 0,
+        "passed": 4,
+        "skipped": 0,
+        "total": 4,
+      },
+      "type": "test_run",
+    },
+    {
+      "text": "
+
+All tests pass now. \`add\` adds again; nothing else changed.",
+      "type": "text",
+    },
+  ],
+  "permission": null,
+  "result": "I'll look at the code under test, fix the bug, then run the tests to confirm.
+
+\`add\` returns \`a - b\`, so \`add(2, 3)\` is \`-1\` instead of \`5\`. One character to change.
+
+All tests pass now. \`add\` adds again; nothing else changed.",
+  "root": "<root>",
+  "sessionId": "<session>",
+  "steps": 6,
+  "subtype": "success",
+  "type": "result",
+  "usage": null,
+}
+`;
+
+exports[`stream-json output > streams init, text, parts, tool calls and results, then the result 1`] = `
+[
+  {
+    "mock": true,
+    "mode": "acceptEdits",
+    "model": null,
+    "root": "<root>",
+    "sessionId": "<session>",
+    "toolsets": [
+      "files",
+      "commands",
+      "git",
+      "tests",
+    ],
+    "type": "init",
+  },
+  {
+    "index": 0,
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "delta": "I'll ",
+    "type": "text",
+  },
+  {
+    "delta": "look ",
+    "type": "text",
+  },
+  {
+    "delta": "at ",
+    "type": "text",
+  },
+  {
+    "delta": "the ",
+    "type": "text",
+  },
+  {
+    "delta": "code ",
+    "type": "text",
+  },
+  {
+    "delta": "under ",
+    "type": "text",
+  },
+  {
+    "delta": "test, ",
+    "type": "text",
+  },
+  {
+    "delta": "fix ",
+    "type": "text",
+  },
+  {
+    "delta": "the ",
+    "type": "text",
+  },
+  {
+    "delta": "bug, ",
+    "type": "text",
+  },
+  {
+    "delta": "then ",
+    "type": "text",
+  },
+  {
+    "delta": "run ",
+    "type": "text",
+  },
+  {
+    "delta": "the ",
+    "type": "text",
+  },
+  {
+    "delta": "tests ",
+    "type": "text",
+  },
+  {
+    "delta": "to ",
+    "type": "text",
+  },
+  {
+    "delta": "confirm.",
+    "type": "text",
+  },
+  {
+    "index": 0,
+    "part": {
+      "text": "I'll look at the code under test, fix the bug, then run the tests to confirm.",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "index": 1,
+    "part": {
+      "id": "<id>",
+      "todos": [
+        {
+          "content": "Read the failing test and the code it tests",
+          "id": "<id>",
+          "status": "in_progress",
+        },
+        {
+          "content": "Fix the bug",
+          "id": "<id>",
+          "status": "pending",
+        },
+        {
+          "content": "Run the tests",
+          "id": "<id>",
+          "status": "pending",
+        },
+      ],
+      "type": "plan",
+    },
+    "type": "part",
+  },
+  {
+    "index": 2,
+    "part": {
+      "id": "<id>",
+      "input": "{"path":"src/math.test.ts"}",
+      "name": "fs.read",
+      "type": "tool_call",
+    },
+    "type": "part",
+  },
+  {
+    "id": "<id>",
+    "input": {
+      "path": "src/math.test.ts",
+    },
+    "tool": "fs.read",
+    "type": "tool_use",
+  },
+  {
+    "error": null,
+    "id": "<id>",
+    "ok": true,
+    "tool": "fs.read",
+    "type": "tool_result",
+  },
+  {
+    "index": 3,
+    "part": {
+      "isError": false,
+      "output": "src/math.test.ts · 20 lines",
+      "toolCallId": "<id>",
+      "type": "tool_result",
+    },
+    "type": "part",
+  },
+  {
+    "index": 4,
+    "part": {
+      "id": "<id>",
+      "input": "{"path":"src/math.ts"}",
+      "name": "fs.read",
+      "type": "tool_call",
+    },
+    "type": "part",
+  },
+  {
+    "id": "<id>",
+    "input": {
+      "path": "src/math.ts",
+    },
+    "tool": "fs.read",
+    "type": "tool_use",
+  },
+  {
+    "error": null,
+    "id": "<id>",
+    "ok": true,
+    "tool": "fs.read",
+    "type": "tool_result",
+  },
+  {
+    "index": 5,
+    "part": {
+      "isError": false,
+      "output": "src/math.ts · 12 lines",
+      "toolCallId": "<id>",
+      "type": "tool_result",
+    },
+    "type": "part",
+  },
+  {
+    "index": 6,
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "delta": "
+
+\`add\` ",
+    "type": "text",
+  },
+  {
+    "delta": "returns ",
+    "type": "text",
+  },
+  {
+    "delta": "\`a ",
+    "type": "text",
+  },
+  {
+    "delta": "- ",
+    "type": "text",
+  },
+  {
+    "delta": "b\`, ",
+    "type": "text",
+  },
+  {
+    "delta": "so ",
+    "type": "text",
+  },
+  {
+    "delta": "\`add(2, ",
+    "type": "text",
+  },
+  {
+    "delta": "3)\` ",
+    "type": "text",
+  },
+  {
+    "delta": "is ",
+    "type": "text",
+  },
+  {
+    "delta": "\`-1\` ",
+    "type": "text",
+  },
+  {
+    "delta": "instead ",
+    "type": "text",
+  },
+  {
+    "delta": "of ",
+    "type": "text",
+  },
+  {
+    "delta": "\`5\`. ",
+    "type": "text",
+  },
+  {
+    "delta": "One ",
+    "type": "text",
+  },
+  {
+    "delta": "character ",
+    "type": "text",
+  },
+  {
+    "delta": "to ",
+    "type": "text",
+  },
+  {
+    "delta": "change.",
+    "type": "text",
+  },
+  {
+    "index": 1,
+    "part": {
+      "id": "<id>",
+      "todos": [
+        {
+          "content": "Read the failing test and the code it tests",
+          "id": "<id>",
+          "status": "completed",
+        },
+        {
+          "content": "Fix the bug",
+          "id": "<id>",
+          "status": "in_progress",
+        },
+        {
+          "content": "Run the tests",
+          "id": "<id>",
+          "status": "pending",
+        },
+      ],
+      "type": "plan",
+    },
+    "type": "part",
+  },
+  {
+    "id": "<id>",
+    "input": {
+      "label": "Before fixing add",
+      "paths": [
+        "src/math.ts",
+      ],
+    },
+    "tool": "checkpoint.create",
+    "type": "tool_use",
+  },
+  {
+    "error": null,
+    "id": "<id>",
+    "ok": true,
+    "tool": "checkpoint.create",
+    "type": "tool_result",
+  },
+  {
+    "index": 6,
+    "part": {
+      "text": "
+
+\`add\` returns \`a - b\`, so \`add(2, 3)\` is \`-1\` instead of \`5\`. One character to change.",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "index": 7,
+    "part": {
+      "checkpointId": "<checkpoint>",
+      "createdAt": "<time>",
+      "files": [
+        "src/math.ts",
+      ],
+      "id": "<id>",
+      "label": "Before fixing add",
+      "restoredAt": null,
+      "type": "checkpoint",
+    },
+    "type": "part",
+  },
+  {
+    "id": "<id>",
+    "input": {
+      "path": "src/math.ts",
+    },
+    "tool": "fs.read",
+    "type": "tool_use",
+  },
+  {
+    "error": null,
+    "id": "<id>",
+    "ok": true,
+    "tool": "fs.read",
+    "type": "tool_result",
+  },
+  {
+    "index": 8,
+    "part": {
+      "action": "modify",
+      "baseHash": "sha256:76dc604d252dbe375354f1457fadd21082e57b527504ff01ffc86589739e5e1f",
+      "hunks": [
+        {
+          "decision": "pending",
+          "index": 0,
+          "lines": [
+            " /** Small arithmetic helpers. */",
+            " export function add(a: number, b: number): number {",
+            "-  return a - b;",
+            "+  return a + b;",
+            " }",
+            " ",
+            " export function subtract(a: number, b: number): number {",
+          ],
+          "newLines": 6,
+          "newStart": 1,
+          "oldLines": 6,
+          "oldStart": 1,
+        },
+      ],
+      "id": "<id>",
+      "path": "src/math.ts",
+      "resultHash": null,
+      "status": "pending",
+      "summary": "Make add add instead of subtract",
+      "type": "file_edit",
+    },
+    "type": "part",
+  },
+  {
+    "id": "<id>",
+    "input": {
+      "baseEtag": "sha256:76dc604d252dbe375354f1457fadd21082e57b527504ff01ffc86589739e5e1f",
+      "edits": [
+        {
+          "newText": "export function add(a: number, b: number): number {
+  return a + b;",
+          "oldText": "export function add(a: number, b: number): number {
+  return a - b;",
+        },
+      ],
+      "path": "src/math.ts",
+    },
+    "tool": "fs.edit",
+    "type": "tool_use",
+  },
+  {
+    "error": null,
+    "id": "<id>",
+    "ok": true,
+    "tool": "fs.edit",
+    "type": "tool_result",
+  },
+  {
+    "index": 8,
+    "part": {
+      "action": "modify",
+      "baseHash": "sha256:76dc604d252dbe375354f1457fadd21082e57b527504ff01ffc86589739e5e1f",
+      "hunks": [
+        {
+          "decision": "accepted",
+          "index": 0,
+          "lines": [
+            " /** Small arithmetic helpers. */",
+            " export function add(a: number, b: number): number {",
+            "-  return a - b;",
+            "+  return a + b;",
+            " }",
+            " ",
+            " export function subtract(a: number, b: number): number {",
+          ],
+          "newLines": 6,
+          "newStart": 1,
+          "oldLines": 6,
+          "oldStart": 1,
+        },
+      ],
+      "id": "<id>",
+      "path": "src/math.ts",
+      "resultHash": "sha256:10d7e6223547c76e076581da54c4f191a27c5001b144ca7613fb1734a7fb4468",
+      "status": "applied",
+      "summary": "Make add add instead of subtract",
+      "type": "file_edit",
+    },
+    "type": "part",
+  },
+  {
+    "index": 1,
+    "part": {
+      "id": "<id>",
+      "todos": [
+        {
+          "content": "Read the failing test and the code it tests",
+          "id": "<id>",
+          "status": "completed",
+        },
+        {
+          "content": "Fix the bug",
+          "id": "<id>",
+          "status": "completed",
+        },
+        {
+          "content": "Run the tests",
+          "id": "<id>",
+          "status": "in_progress",
+        },
+      ],
+      "type": "plan",
+    },
+    "type": "part",
+  },
+  {
+    "index": 9,
+    "part": {
+      "command": "pnpm test",
+      "cwd": ".",
+      "durationMs": null,
+      "exitCode": null,
+      "id": "<id>",
+      "output": "",
+      "status": "running",
+      "streamId": "<id>",
+      "type": "command",
+    },
+    "type": "part",
+  },
+  {
+    "index": 10,
+    "part": {
+      "command": "pnpm test",
+      "failures": [],
+      "id": "<id>",
+      "runId": "<id>",
+      "status": "running",
+      "summary": {
+        "durationMs": 0,
+        "failed": 0,
+        "passed": 0,
+        "skipped": 0,
+        "total": 0,
+      },
+      "type": "test_run",
+    },
+    "type": "part",
+  },
+  {
+    "id": "<id>",
+    "input": {},
+    "tool": "test.run",
+    "type": "tool_use",
+  },
+  {
+    "error": null,
+    "id": "<id>",
+    "ok": true,
+    "tool": "test.run",
+    "type": "tool_result",
+  },
+  {
+    "index": 9,
+    "part": {
+      "command": "pnpm test",
+      "cwd": ".",
+      "durationMs": 0,
+      "exitCode": 0,
+      "id": "<id>",
+      "output": "",
+      "status": "succeeded",
+      "streamId": "<id>",
+      "type": "command",
+    },
+    "type": "part",
+  },
+  {
+    "index": 10,
+    "part": {
+      "command": "pnpm test",
+      "failures": [],
+      "id": "<id>",
+      "runId": "<id>",
+      "status": "passed",
+      "summary": {
+        "durationMs": 0,
+        "failed": 0,
+        "passed": 4,
+        "skipped": 0,
+        "total": 4,
+      },
+      "type": "test_run",
+    },
+    "type": "part",
+  },
+  {
+    "index": 1,
+    "part": {
+      "id": "<id>",
+      "todos": [
+        {
+          "content": "Read the failing test and the code it tests",
+          "id": "<id>",
+          "status": "completed",
+        },
+        {
+          "content": "Fix the bug",
+          "id": "<id>",
+          "status": "completed",
+        },
+        {
+          "content": "Run the tests",
+          "id": "<id>",
+          "status": "completed",
+        },
+      ],
+      "type": "plan",
+    },
+    "type": "part",
+  },
+  {
+    "index": 11,
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "delta": "
+
+All ",
+    "type": "text",
+  },
+  {
+    "delta": "tests ",
+    "type": "text",
+  },
+  {
+    "delta": "pass ",
+    "type": "text",
+  },
+  {
+    "delta": "now. ",
+    "type": "text",
+  },
+  {
+    "delta": "\`add\` ",
+    "type": "text",
+  },
+  {
+    "delta": "adds ",
+    "type": "text",
+  },
+  {
+    "delta": "again; ",
+    "type": "text",
+  },
+  {
+    "delta": "nothing ",
+    "type": "text",
+  },
+  {
+    "delta": "else ",
+    "type": "text",
+  },
+  {
+    "delta": "changed.",
+    "type": "text",
+  },
+  {
+    "durationMs": 0,
+    "error": null,
+    "exitCode": 0,
+    "isError": false,
+    "model": null,
+    "parts": [
+      {
+        "text": "I'll look at the code under test, fix the bug, then run the tests to confirm.",
+        "type": "text",
+      },
+      {
+        "id": "<id>",
+        "todos": [
+          {
+            "content": "Read the failing test and the code it tests",
+            "id": "<id>",
+            "status": "completed",
+          },
+          {
+            "content": "Fix the bug",
+            "id": "<id>",
+            "status": "completed",
+          },
+          {
+            "content": "Run the tests",
+            "id": "<id>",
+            "status": "completed",
+          },
+        ],
+        "type": "plan",
+      },
+      {
+        "id": "<id>",
+        "input": "{"path":"src/math.test.ts"}",
+        "name": "fs.read",
+        "type": "tool_call",
+      },
+      {
+        "isError": false,
+        "output": "src/math.test.ts · 20 lines",
+        "toolCallId": "<id>",
+        "type": "tool_result",
+      },
+      {
+        "id": "<id>",
+        "input": "{"path":"src/math.ts"}",
+        "name": "fs.read",
+        "type": "tool_call",
+      },
+      {
+        "isError": false,
+        "output": "src/math.ts · 12 lines",
+        "toolCallId": "<id>",
+        "type": "tool_result",
+      },
+      {
+        "text": "
+
+\`add\` returns \`a - b\`, so \`add(2, 3)\` is \`-1\` instead of \`5\`. One character to change.",
+        "type": "text",
+      },
+      {
+        "checkpointId": "<checkpoint>",
+        "createdAt": "<time>",
+        "files": [
+          "src/math.ts",
+        ],
+        "id": "<id>",
+        "label": "Before fixing add",
+        "restoredAt": null,
+        "type": "checkpoint",
+      },
+      {
+        "action": "modify",
+        "baseHash": "sha256:76dc604d252dbe375354f1457fadd21082e57b527504ff01ffc86589739e5e1f",
+        "hunks": [
+          {
+            "decision": "accepted",
+            "index": 0,
+            "lines": [
+              " /** Small arithmetic helpers. */",
+              " export function add(a: number, b: number): number {",
+              "-  return a - b;",
+              "+  return a + b;",
+              " }",
+              " ",
+              " export function subtract(a: number, b: number): number {",
+            ],
+            "newLines": 6,
+            "newStart": 1,
+            "oldLines": 6,
+            "oldStart": 1,
+          },
+        ],
+        "id": "<id>",
+        "path": "src/math.ts",
+        "resultHash": "sha256:10d7e6223547c76e076581da54c4f191a27c5001b144ca7613fb1734a7fb4468",
+        "status": "applied",
+        "summary": "Make add add instead of subtract",
+        "type": "file_edit",
+      },
+      {
+        "command": "pnpm test",
+        "cwd": ".",
+        "durationMs": 0,
+        "exitCode": 0,
+        "id": "<id>",
+        "output": "",
+        "status": "succeeded",
+        "streamId": "<id>",
+        "type": "command",
+      },
+      {
+        "command": "pnpm test",
+        "failures": [],
+        "id": "<id>",
+        "runId": "<id>",
+        "status": "passed",
+        "summary": {
+          "durationMs": 0,
+          "failed": 0,
+          "passed": 4,
+          "skipped": 0,
+          "total": 4,
+        },
+        "type": "test_run",
+      },
+      {
+        "text": "
+
+All tests pass now. \`add\` adds again; nothing else changed.",
+        "type": "text",
+      },
+    ],
+    "permission": null,
+    "result": "I'll look at the code under test, fix the bug, then run the tests to confirm.
+
+\`add\` returns \`a - b\`, so \`add(2, 3)\` is \`-1\` instead of \`5\`. One character to change.
+
+All tests pass now. \`add\` adds again; nothing else changed.",
+    "root": "<root>",
+    "sessionId": "<session>",
+    "steps": 6,
+    "subtype": "success",
+    "type": "result",
+    "usage": null,
+  },
+]
+`;

@@ -1,0 +1,107 @@
+/*
+ * CitationChip: a small numbered pill set slightly above the text's middle, in the accent's soft tint (the number
+ * is fg ink, so it reads at any size). The preview is a raised popover-like card. The focus ring comes from the
+ * shared pressable focus-ring class (LinkBase).
+ */
+@layer components {
+  /* Element-qualified: outranks LinkBase's own inline-link look (same layer, one class) whatever the order. */
+  .citation-chip:is(a, span) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--cc-space-5);
+    margin-inline: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-1);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+    font-variant-numeric: tabular-nums;
+    text-decoration-line: none;
+    vertical-align: 0.15em;
+    transition-property: background-color, color;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  @media (hover: hover) {
+    a.citation-chip:hover {
+      background-color: var(--cc-color-accent);
+      color: var(--cc-color-accent-fg);
+    }
+  }
+
+  a.citation-chip[data-popup-open] {
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+  }
+
+  @media (forced-colors: active) {
+    .citation-chip,
+    a.citation-chip[data-popup-open] {
+      border-color: currentcolor;
+    }
+  }
+
+  .positioner {
+    z-index: var(--cc-z-popover);
+  }
+
+  .popup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: min(calc(var(--cc-layout-sidebar-width) * 1.2), var(--available-width));
+    padding: var(--cc-space-3);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .source {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1_5);
+    min-inline-size: 0;
+  }
+
+  .domain {
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .title {
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .snippet {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+}

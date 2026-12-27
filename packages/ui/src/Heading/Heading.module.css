@@ -1,0 +1,90 @@
+@layer components {
+  .heading {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-semibold);
+    letter-spacing: var(--cc-letter-spacing-normal);
+    overflow-wrap: anywhere;
+  }
+
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Programmatic focus target (tabIndex -1): no ring after a pointer interaction, a ring after keyboard use. */
+  .heading:focus {
+    outline: none;
+  }
+
+  .heading:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  /*
+   * Type roles (A2.40, UI-SPEC § 3): page, dialog and welcome titles (lg and up) keep the brand's display face from
+   * the base sheet; a section or card heading (md and down) is set in the sans, so a page of cards does not read as
+   * a page of headlines.
+   */
+  .size-xs,
+  .size-sm,
+  .size-md {
+    font-family: var(--cc-font-sans);
+  }
+
+  .size-xs {
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .size-sm {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .size-md {
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .size-lg {
+    font-size: var(--cc-font-size-lg);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .size-xl {
+    font-size: var(--cc-font-size-xl);
+    line-height: var(--cc-line-height-xl);
+    letter-spacing: var(--cc-letter-spacing-tight);
+  }
+
+  .size-2xl {
+    font-size: var(--cc-font-size-2xl);
+    line-height: var(--cc-line-height-2xl);
+    letter-spacing: var(--cc-letter-spacing-tight);
+  }
+
+  .size-3xl {
+    font-size: var(--cc-font-size-3xl);
+    line-height: var(--cc-line-height-3xl);
+    letter-spacing: var(--cc-letter-spacing-tight);
+  }
+
+  .weight-regular {
+    font-weight: var(--cc-font-weight-regular);
+  }
+
+  .weight-medium {
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .weight-semibold {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .weight-bold {
+    font-weight: var(--cc-font-weight-bold);
+  }
+}

@@ -1,0 +1,62 @@
+/*
+ * ThemePreview: a page with a raised card (a strong ink line, a muted line, an accent button) and a user bubble,
+ * drawn with the theme's own tokens. Sized in the spacing scale so it keeps its proportions at any text size.
+ */
+@layer components {
+  .theme-preview {
+    min-inline-size: 0;
+  }
+
+  .canvas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1_5);
+    min-block-size: calc(var(--cc-space-16) + var(--cc-space-6));
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    padding: var(--cc-space-1_5);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-control);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  .line-strong,
+  .line {
+    display: block;
+    block-size: var(--cc-space-1);
+    border-radius: var(--cc-radius-full);
+  }
+
+  .line-strong {
+    inline-size: 70%;
+    background-color: var(--cc-color-fg);
+  }
+
+  .line {
+    inline-size: 50%;
+    background-color: var(--cc-color-fg-muted);
+  }
+
+  .button {
+    display: block;
+    inline-size: 35%;
+    block-size: var(--cc-space-2);
+    margin-block-start: var(--cc-space-0_5);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-accent);
+  }
+
+  .bubble {
+    display: block;
+    align-self: flex-end;
+    inline-size: 45%;
+    block-size: var(--cc-space-3);
+    border-radius: var(--cc-radius-message);
+    background-color: var(--cc-color-message-user);
+  }
+}

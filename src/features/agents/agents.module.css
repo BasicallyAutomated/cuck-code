@@ -1,0 +1,26 @@
+/* The agents page's content column, aligned with the page header (tokens only; layer features). */
+@layer features {
+  .content {
+    padding: var(--space-2) var(--space-4);
+    padding-block-end: calc(var(--space-8) + env(safe-area-inset-bottom, 0));
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      padding-inline: var(--space-6);
+    }
+  }
+
+  /* A view's controls above its list: the search grows, the primary action keeps its width and wraps under it. */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .search {
+    flex: 1 1 calc(var(--layout-sidebar-width) * 0.75);
+    min-inline-size: 0;
+  }
+}

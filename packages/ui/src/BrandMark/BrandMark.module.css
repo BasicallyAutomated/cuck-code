@@ -1,0 +1,83 @@
+/*
+ * The logo box is square per size; the art keeps its own aspect ratio inside it (object-fit), whatever shape an
+ * override has. One variant per scheme is shown, keyed on the same signals as the generated tokens: an
+ * explicit html[data-theme], else the OS preference.
+ */
+@layer components {
+  .mark {
+    display: block;
+    flex: none;
+    object-fit: contain;
+  }
+
+  .sm {
+    inline-size: var(--cc-icon-size-lg);
+    block-size: var(--cc-icon-size-lg);
+  }
+
+  .md {
+    inline-size: var(--cc-space-8);
+    block-size: var(--cc-space-8);
+  }
+
+  .lg {
+    inline-size: var(--cc-space-12);
+    block-size: var(--cc-space-12);
+  }
+
+  .fill {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /*
+   * One ink: the accent (or the muted ink) fills the box and the logo art masks it (alpha only; `contain` keeps its
+   * aspect ratio). Forced colors would repaint the fill as Canvas (invisible on Canvas): the mark takes the text color there.
+   */
+  .one-ink {
+    --_logo: none;
+
+    mask-image: var(--_logo);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+
+  .accent {
+    background-color: var(--cc-color-accent);
+  }
+
+  /* The quiet signature: the same shape in the muted ink (one accent moment per view). */
+  .ink {
+    background-color: var(--cc-color-fg-muted);
+  }
+
+  @media (forced-colors: active) {
+    .one-ink {
+      background-color: var(--cc-color-fg);
+      forced-color-adjust: none;
+    }
+  }
+
+  .dark {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .light {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .dark {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .light {
+      display: none;
+    }
+
+    :global(:root:not([data-theme='light'])) .dark {
+      display: block;
+    }
+  }
+}

@@ -1,0 +1,106 @@
+/*
+ * CoverSurface: the whole window, on the overlay layer, padded clear of the safe areas. `calm` sits on the sunken
+ * surface (voice mode: quiet, letting the swell be the one moment); `stage` on the deepest surface, the code
+ * background, which keeps video tiles legible in both schemes. It fades in and out (zeroed under reduced motion).
+ */
+@layer components {
+  .cover {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    z-index: var(--cc-z-overlay);
+    box-sizing: border-box;
+    padding-block: calc(var(--cc-space-4) + env(safe-area-inset-top, 0))
+      calc(var(--cc-space-4) + env(safe-area-inset-bottom, 0));
+    padding-inline: calc(var(--cc-space-4) + env(safe-area-inset-left, 0))
+      calc(var(--cc-space-4) + env(safe-area-inset-right, 0));
+    border: thin solid transparent;
+    color: var(--cc-color-fg);
+    transition-property: opacity;
+    transition-duration: var(--cc-duration-slow);
+    transition-timing-function: var(--cc-easing-glide);
+  }
+
+  .cover:dir(rtl) {
+    padding-inline: calc(var(--cc-space-4) + env(safe-area-inset-right, 0))
+      calc(var(--cc-space-4) + env(safe-area-inset-left, 0));
+  }
+
+  .cover[data-starting-style],
+  .cover[data-ending-style] {
+    opacity: 0;
+  }
+
+  .cover:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  .calm {
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .stage {
+    background-color: var(--cc-color-code-bg);
+    color: var(--cc-color-code-fg);
+  }
+
+  .header {
+    display: flex;
+    flex: none;
+    gap: var(--cc-space-2);
+    align-items: flex-start;
+  }
+
+  .heading {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--cc-font-size-lg);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-lg);
+    overflow-wrap: anywhere;
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .stage .detail {
+    color: inherit;
+  }
+
+  .actions {
+    display: flex;
+    flex: none;
+    gap: var(--cc-space-1);
+  }
+
+  .body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .footer {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3);
+    align-items: center;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,14 @@
+/* BranchSwitcher: the select takes the row, New branch sits by the field's foot. */
+@layer components {
+  .branch-switcher {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .select {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+}

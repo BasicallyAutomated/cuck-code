@@ -1,0 +1,70 @@
+/* ListRow: leading, text and trailing in a row that wraps the trailing slot under the text when space runs out. */
+@layer components {
+  .list-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2) var(--cc-space-3);
+    align-items: center;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-3);
+    color: var(--cc-color-fg);
+  }
+
+  .leading {
+    display: inline-flex;
+    flex: none;
+    align-self: flex-start;
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 calc(var(--cc-space-16) * 3);
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+  }
+
+  .title {
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .mono {
+    font-family: var(--cc-font-mono);
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .description {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .trailing {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    justify-content: flex-end;
+    min-inline-size: 0;
+    margin-inline-start: auto;
+  }
+}

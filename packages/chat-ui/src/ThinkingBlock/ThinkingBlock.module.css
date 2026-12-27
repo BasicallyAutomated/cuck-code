@@ -1,0 +1,92 @@
+/*
+ * ThinkingBlock: a quiet aside above the answer. The summary is a muted toggle; the reasoning sits behind a hairline
+ * rule on its inline start, in the muted ink, so it never competes with the reply itself.
+ */
+@layer components {
+  .thinking-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1_5);
+    max-inline-size: 100%;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-1);
+    border-radius: var(--cc-radius-inline);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  @media (hover: hover) {
+    .toggle:hover {
+      color: var(--cc-color-fg);
+    }
+  }
+
+  .chevron {
+    display: inline-flex;
+    flex: none;
+    transition-property: rotate;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .toggle[data-panel-open] .chevron {
+    rotate: 90deg;
+  }
+
+  .toggle[data-panel-open] .chevron:dir(rtl) {
+    rotate: -90deg;
+  }
+
+  .summary {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* The newest line while streaming: one line under the summary, only while the panel is closed. */
+  .latest {
+    max-inline-size: 100%;
+    margin: 0;
+    padding-inline-start: var(--cc-space-6);
+    overflow: hidden;
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .thinking-block[data-open] > .latest {
+    display: none;
+  }
+
+  /* Fades in (no height animation: streamed reasoning keeps growing, and a measured height would clip it). */
+  .panel {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin-inline-start: var(--cc-space-2);
+    padding-inline-start: var(--cc-space-3);
+    border-inline-start: thin solid var(--cc-color-border-strong);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    transition-property: opacity;
+    transition-duration: var(--cc-duration-base);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .panel[data-starting-style],
+  .panel[data-ending-style] {
+    opacity: 0;
+  }
+}

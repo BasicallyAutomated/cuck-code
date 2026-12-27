@@ -1,0 +1,8 @@
+{
+  "name": "portability-fixture-planted-eval",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

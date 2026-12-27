@@ -1,0 +1,81 @@
+@layer components {
+  .box {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .surface-bg {
+    background-color: var(--cc-color-bg);
+    color: var(--cc-color-fg);
+  }
+
+  .surface-surface {
+    background-color: var(--cc-color-surface);
+    color: var(--cc-color-fg);
+  }
+
+  .surface-raised {
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+  }
+
+  .surface-sunken {
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+  }
+
+  /* Corner roles (brand radiusRoles), never raw steps. */
+  .radius-none {
+    border-radius: var(--cc-radius-none);
+  }
+
+  .radius-inline {
+    border-radius: var(--cc-radius-inline);
+  }
+
+  .radius-control {
+    border-radius: var(--cc-radius-control);
+  }
+
+  .radius-container {
+    border-radius: var(--cc-radius-container);
+  }
+
+  .radius-overlay {
+    border-radius: var(--cc-radius-overlay);
+  }
+
+  .radius-panel {
+    border-radius: var(--cc-radius-panel);
+  }
+
+  .radius-pill {
+    border-radius: var(--cc-radius-pill);
+  }
+
+  /*
+   * Elevation separates by shadow, not an edge; the transparent hairline is what outlines the box in forced
+   * colors (fills become Canvas and shadows are dropped there). `border` below still wins when asked for.
+   */
+  .elevation-sm,
+  .elevation-md,
+  .elevation-lg {
+    border: thin solid transparent;
+  }
+
+  .elevation-sm {
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  .elevation-md {
+    box-shadow: var(--cc-shadow-md);
+  }
+
+  .elevation-lg {
+    box-shadow: var(--cc-shadow-lg);
+  }
+
+  .border {
+    border: thin solid var(--cc-color-border);
+  }
+}

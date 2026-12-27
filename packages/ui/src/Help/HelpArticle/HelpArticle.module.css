@@ -1,0 +1,23 @@
+/*
+ * HelpArticle: head, body, related, foot down one column. The body keeps the content measure (a comfortable line
+ * length at any panel width); a hairline sets the related articles and the foot apart from the article itself.
+ */
+@layer components {
+  .help-article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-6);
+    min-inline-size: 0;
+  }
+
+  .body {
+    max-inline-size: var(--cc-layout-content-max-width);
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+  }
+
+  .footer {
+    padding-block-start: var(--cc-space-4);
+    border-block-start: thin solid var(--cc-color-border);
+  }
+}

@@ -1,0 +1,154 @@
+<!--
+  The plugin runtime: the first content of every plugin's sandbox document (./document.ts puts it before the plugin's
+  bundle; the apps sandbox runtime, packages/ui/src/Apps/AppCodeFrame/frame-document.html, runs before it and gives it
+  `window.app.call`). Plain browser JavaScript, inlined as text, never part of the app's bundle.
+
+  It gives the plugin `window.plugin` (docs/recipes/write-a-plugin.md):
+    plugin.onCommand(id, fn) · plugin.onMessageAction(id, fn) · plugin.onTool(name, fn) · plugin.onEvent(type, fn)
+    plugin.renderPanel(id, fn(root)) · plugin.renderSettings(id, fn(root))
+    plugin.storage.get/set/remove/keys · plugin.ui.notify(text) · plugin.ui.openPanel(id)
+    plugin.composer.insert(text) · plugin.context.conversation()
+  Every call is a bridge request the host checks against the manifest's permissions. The host's messages (an
+  invocation, the view to draw, the theme) are accepted only from the parent window, on the sandbox channel.
+-->
+<style>
+  :root {
+    color-scheme: light dark;
+  }
+  body {
+    margin: 0;
+    padding: var(--cc-space-3, 0.75rem);
+    background: var(--cc-color-surface, Canvas);
+    color: var(--cc-color-fg, CanvasText);
+    font-family: var(--cc-font-sans, system-ui, sans-serif);
+    font-size: var(--cc-font-size-md, 1rem);
+    line-height: 1.5;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2, 0.5rem);
+  }
+  label {
+    font-size: var(--cc-font-size-sm, 0.875rem);
+    font-weight: 600;
+  }
+  textarea,
+  input[type='text'] {
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: var(--cc-space-2, 0.5rem);
+    border: thin solid var(--cc-color-border-strong, GrayText);
+    border-radius: var(--cc-radius-field, 0.375rem);
+    background: var(--cc-color-bg, Field);
+    color: var(--cc-color-fg, FieldText);
+    font: inherit;
+  }
+  textarea:focus-visible,
+  input:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--cc-color-accent, Highlight);
+    outline-offset: 2px;
+  }
+  button {
+    padding: var(--cc-space-2, 0.5rem) var(--cc-space-3, 0.75rem);
+    border: 0;
+    border-radius: var(--cc-radius-control, 0.375rem);
+    background: var(--cc-color-accent, ButtonFace);
+    color: var(--cc-color-accent-fg, ButtonText);
+    font: inherit;
+  }
+  .plugin-hint {
+    margin: 0;
+    color: var(--cc-color-fg-muted, GrayText);
+    font-size: var(--cc-font-size-sm, 0.875rem);
+  }
+  .plugin-row {
+    display: flex;
+    gap: var(--cc-space-2, 0.5rem);
+    align-items: center;
+    font-weight: 400;
+  }
+</style>
+<script>
+  (() => {
+    const CHANNEL = 'app-bridge/1';
+    const call = window.app.call;
+    const KINDS = ['command', 'messageAction', 'tool', 'event', 'panel', 'settings'];
+    const handlers = new Map(KINDS.map((kind) => [kind, new Map()]));
+    const on = (kind) => (id, fn) => {
+      if (typeof fn === 'function') handlers.get(kind).set(String(id), fn);
+    };
+    const send = (message) => window.parent.postMessage(Object.assign({}, message, { channel: CHANNEL }), '*');
+    const plain = (value) => {
+      try {
+        return value === undefined ? null : JSON.parse(JSON.stringify(value));
+      } catch {
+        return null;
+      }
+    };
+
+    const plugin = Object.freeze({
+      onCommand: on('command'),
+      onMessageAction: on('messageAction'),
+      onTool: on('tool'),
+      onEvent: on('event'),
+      renderPanel: on('panel'),
+      renderSettings: on('settings'),
+      storage: Object.freeze({
+        get: (key) => call('storage.get', { key: String(key) }),
+        set: (key, value) => call('storage.set', { key: String(key), value: String(value) }),
+        remove: (key) => call('storage.remove', { key: String(key) }),
+        keys: () => call('storage.keys', {}),
+      }),
+      ui: Object.freeze({
+        notify: (text) => call('ui.notify', { text: String(text) }),
+        openPanel: (id) => call('ui.openPanel', { panelId: String(id) }),
+      }),
+      composer: Object.freeze({ insert: (text) => call('composer.insert', { text: String(text) }) }),
+      context: Object.freeze({ conversation: () => call('context.conversation', {}) }),
+    });
+    Object.defineProperty(window, 'plugin', { value: plugin, enumerable: true });
+
+    window.addEventListener('message', async (event) => {
+      if (event.source !== window.parent) return;
+      const data = event.data;
+      if (typeof data !== 'object' || data === null || data.channel !== CHANNEL) return;
+      if (data.type === 'theme') {
+        const vars = data.vars && typeof data.vars === 'object' ? data.vars : {};
+        for (const [name, value] of Object.entries(vars)) {
+          if (/^--[a-z0-9-]+$/.test(name) && typeof value === 'string') {
+            document.documentElement.style.setProperty(name, value);
+          }
+        }
+        if (data.scheme === 'light' || data.scheme === 'dark') document.documentElement.style.colorScheme = data.scheme;
+        return;
+      }
+      if (data.type === 'mount') {
+        const kind = data.view === 'settings' ? 'settings' : 'panel';
+        const render = handlers.get(kind).get(String(data.id));
+        // One root for the view, emptied before each draw (the runtime's styles and scripts stay).
+        let root = document.getElementById('plugin-root');
+        if (root === null) {
+          root = document.createElement('main');
+          root.id = 'plugin-root';
+          document.body.append(root);
+        }
+        root.replaceChildren();
+        if (render) await render(root);
+        return;
+      }
+      if (data.type === 'invoke') {
+        const table = KINDS.includes(data.point) ? handlers.get(data.point) : undefined;
+        const fn = table && table.get(String(data.id));
+        try {
+          if (!fn) throw new Error('no handler');
+          const value = await fn(data.payload && typeof data.payload === 'object' ? data.payload : {});
+          send({ method: 'invoke.result', invocation: data.invocation, ok: true, value: plain(value) });
+        } catch {
+          send({ method: 'invoke.result', invocation: data.invocation, ok: false });
+        }
+      }
+    });
+  })();
+</script>

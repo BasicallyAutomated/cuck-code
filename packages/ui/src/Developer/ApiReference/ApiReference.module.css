@@ -1,0 +1,38 @@
+/*
+ * ApiReference: one column on compact (index, then detail); on medium and expanded the index is a sidebar-wide column
+ * that scrolls on its own within the viewport, beside the detail.
+ */
+@layer components {
+  .api-reference {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cc-space-6);
+    min-inline-size: 0;
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      grid-template-columns: minmax(0, calc(var(--cc-layout-sidebar-width) * 1.25)) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .index {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      position: sticky;
+      inset-block-start: var(--cc-space-2);
+      max-block-size: calc(100dvh - var(--cc-layout-header-height) - var(--cc-space-8));
+      overflow-y: auto;
+      padding-inline-end: var(--cc-space-2);
+    }
+  }
+
+  .detail {
+    min-inline-size: 0;
+  }
+}

@@ -1,0 +1,27 @@
+/*
+ * Hidden visually, still read by assistive technology (shared by VisuallyHidden, FieldBase, Kbd, Spinner, Link,
+ * Dialog, Announcer). A non-zero box (some screen readers skip zero-size nodes) fully clipped; px is banned, so
+ * 1em stands in for the usual 1px: absolutely positioned and clipped, its size never shows or takes space.
+ *
+ * It must not create scrollable overflow either, so it is pinned to its containing block's start corner
+ * instead of left at its static position. At the static position the box hung past whatever came before it:
+ * the announcer, rendered after the 100dvh app frame, sat 1em below the viewport, and hidden text inside a
+ * scroller that is not positioned (its containing block is then the root) sat at its place in the scrolled
+ * content, thousands of pixels down — either way the whole app frame scrolled under the wheel. At the corner
+ * the 1em box always lies inside its containing block.
+ */
+@layer components {
+  .visually-hidden {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    overflow: hidden;
+    inline-size: 1em;
+    block-size: 1em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}

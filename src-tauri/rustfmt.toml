@@ -1,0 +1,2 @@
+# Same line width as Prettier (.prettierrc.json) so Rust and TypeScript read alike.
+max_width = 120

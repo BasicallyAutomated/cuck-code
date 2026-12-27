@@ -1,0 +1,69 @@
+/* AgendaList: day groups spaced apart, each a heading over its event rows. */
+@layer components {
+  .agenda-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .day {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+  }
+
+  .heading {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--cc-space-2);
+  }
+
+  .today {
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-1_5);
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-accent-subtle);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .events {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1_5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .event {
+    display: flex;
+  }
+
+  .time {
+    color: var(--cc-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .title {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+}

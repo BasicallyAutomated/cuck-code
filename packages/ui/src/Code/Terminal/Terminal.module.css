@@ -1,0 +1,71 @@
+/*
+ * Terminal: the code surface (CodeBlock's ground and ink), the engine's screen filling it. The box is sized here,
+ * never by xterm: `fill` takes the parent's block size, `rows` counts lines in `lh` of the mono metrics the engine
+ * uses (--cc-font-size-sm / --cc-line-height-sm), so the fit addon lands on that many rows.
+ */
+@layer components {
+  .terminal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--cc-space-2);
+    overflow: hidden;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-code-bg);
+    color: var(--cc-color-code-fg);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  :global(:root[data-theme='dark']) .terminal {
+    border-color: var(--cc-color-border);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .terminal {
+      border-color: var(--cc-color-border);
+    }
+  }
+
+  .fill {
+    block-size: 100%;
+    min-block-size: calc(6 * 1lh + 2 * var(--cc-space-2));
+  }
+
+  /* Content-box: the rows alone count, the padding and the hairline come on top (fit lands on exactly `--_rows`). */
+  .rows {
+    --_rows: 12;
+
+    box-sizing: content-box;
+    block-size: calc(var(--_rows) * 1lh);
+  }
+
+  /* xterm measures its parent's content box: no padding or border here. */
+  .screen {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .fallback {
+    position: absolute;
+    inset: var(--cc-space-2);
+  }
+
+  .failed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-2);
+    color: var(--cc-color-fg-muted);
+    font-family: var(--cc-font-sans);
+  }
+
+  .failed > :first-child {
+    color: var(--cc-color-danger);
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Least privilege for the main window: reveal + focus, theme sync, webview zoom and logging. Deliberately no core:default (no menus, tray, paths, events or resources) and no opener permission: external URLs leave the app only through Rust's navigation guard (on_navigation / on_new_window -> is_external_allowed in src/navigation.rs), which the opener's glob scope cannot reproduce (it would pass mailto cc/bcc/attach and http(s) credentials). Every change here must update tests/acl.snapshot (cargo test --test acl).",
+  "windows": ["main"],
+  "platforms": ["linux", "macOS", "windows", "android", "iOS"],
+  "permissions": [
+    "core:window:allow-show",
+    "core:window:allow-set-focus",
+    "core:window:allow-theme",
+    "core:window:allow-set-theme",
+    "core:app:allow-set-app-theme",
+    "core:webview:allow-set-webview-zoom",
+    "log:allow-log"
+  ]
+}

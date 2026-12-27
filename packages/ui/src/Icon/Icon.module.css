@@ -1,0 +1,45 @@
+/* Icon geometry from brand tokens; the glyph's own width/height/stroke-width attributes are overridden here. */
+@layer components {
+  .icon {
+    display: inline-block;
+    flex: none;
+    color: inherit;
+    stroke-width: var(--cc-icon-stroke);
+    vertical-align: middle;
+  }
+
+  .sm {
+    inline-size: var(--cc-icon-size-sm);
+    block-size: var(--cc-icon-size-sm);
+  }
+
+  .md {
+    inline-size: var(--cc-icon-size-md);
+    block-size: var(--cc-icon-size-md);
+  }
+
+  .lg {
+    inline-size: var(--cc-icon-size-lg);
+    block-size: var(--cc-icon-size-lg);
+  }
+
+  /*
+   * A brand glyph's one accent path: the red thread (`--cc-color-motif`), the one detail that says what the glyph
+   * does. On a filled control (a primary or danger button) it takes the button's ink instead: red on a near-black
+   * or red fill would not hold 3:1 (pressable.module.css, `[data-thread]`). Forced colours draw it in the text
+   * colour like the rest of the glyph.
+   */
+  .accent {
+    stroke: var(--cc-color-motif);
+  }
+
+  @media (forced-colors: active) {
+    .accent {
+      stroke: currentcolor;
+    }
+  }
+
+  .directional:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}

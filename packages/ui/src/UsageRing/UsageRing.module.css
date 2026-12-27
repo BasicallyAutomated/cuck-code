@@ -1,0 +1,60 @@
+/* UsageRing: a sunken track and the arc in the tone's ink; sizes from the icon scale. */
+@layer components {
+  .usage-ring {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .sm {
+    inline-size: var(--cc-icon-size-md);
+    block-size: var(--cc-icon-size-md);
+  }
+
+  .md {
+    inline-size: var(--cc-icon-size-lg);
+    block-size: var(--cc-icon-size-lg);
+  }
+
+  .svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .track {
+    stroke: var(--cc-color-surface-sunken);
+  }
+
+  .arc {
+    stroke: currentcolor;
+  }
+
+  .neutral {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .accent {
+    color: var(--cc-color-accent);
+  }
+
+  .success {
+    color: var(--cc-color-success);
+  }
+
+  .warning {
+    color: var(--cc-color-warning);
+  }
+
+  .danger {
+    color: var(--cc-color-danger);
+  }
+
+  @media (forced-colors: active) {
+    .track {
+      stroke: var(--cc-color-border-strong);
+    }
+
+    .arc {
+      stroke: var(--cc-color-fg);
+    }
+  }
+}

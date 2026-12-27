@@ -1,0 +1,42 @@
+/*
+ * AppGridBlock: equal columns, the block's count on expanded layouts, two at most on medium, one on compact. Cells
+ * stretch to the row's height, so tiles side by side line up.
+ */
+@layer components {
+  .app-grid-block {
+    --_columns: 1;
+
+    display: grid;
+    grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+    gap: var(--cc-space-4);
+    min-inline-size: 0;
+
+    &[data-columns='2'],
+    &[data-columns='3'],
+    &[data-columns='4'] {
+      --_columns: 2;
+    }
+
+    :global([data-layout='expanded']) &[data-columns='3'] {
+      --_columns: 3;
+    }
+
+    :global([data-layout='expanded']) &[data-columns='4'] {
+      --_columns: 4;
+    }
+
+    :global([data-layout='compact']) & {
+      --_columns: 1;
+    }
+  }
+
+  .cell {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+
+    & > * {
+      flex: 1;
+    }
+  }
+}

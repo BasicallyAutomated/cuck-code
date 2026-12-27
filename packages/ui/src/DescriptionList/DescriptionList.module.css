@@ -1,0 +1,78 @@
+@layer components {
+  .list {
+    display: grid;
+    gap: var(--cc-space-2) var(--cc-space-6);
+    margin: 0;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .stacked {
+    grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--cc-layout-sidebar-width) / 2), 100%), 1fr));
+  }
+
+  /*
+   * Terms take their natural width up to half the row, then wrap: an unbounded term column (`auto` as the maximum)
+   * grows to its longest term before the details get any space, which starved the details column to nothing at
+   * 200% text in a narrow card (the fleet's "Memory pressure").
+   */
+  .columns {
+    grid-template-columns: fit-content(50%) minmax(0, 1fr);
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .columns .item {
+    display: contents;
+  }
+
+  .term {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .columns .term {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .details {
+    min-inline-size: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--cc-color-fg);
+  }
+
+  /*
+   * A record's properties: rows down a column; the term beside its value while both fit, above it in a narrow panel
+   * (flex wrapping, no breakpoint); every row a touch target tall so inline controls line up.
+   */
+  .properties {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .properties .item {
+    flex-flow: row wrap;
+    gap: var(--cc-space-1) var(--cc-space-3);
+    align-items: center;
+    min-block-size: var(--cc-layout-touch-target);
+  }
+
+  .properties .term {
+    flex: 0 0 calc(var(--cc-layout-sidebar-width) * 0.45);
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .properties .details {
+    flex: 1 1 calc(var(--cc-layout-sidebar-width) * 0.6);
+  }
+}

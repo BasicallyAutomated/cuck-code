@@ -1,0 +1,18 @@
+@layer components {
+  .divider {
+    flex: none;
+    margin: 0;
+    border: 0;
+  }
+
+  .horizontal {
+    inline-size: 100%;
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  .vertical {
+    align-self: stretch;
+    block-size: auto;
+    border-inline-start: thin solid var(--cc-color-border);
+  }
+}

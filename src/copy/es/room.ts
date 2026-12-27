@@ -1,0 +1,71 @@
+/** Spanish: the `room` module of the English catalog, translated (same keys; standard naming style). */
+import type { Catalog } from '../en/index.ts';
+import type { Translation } from '../types.ts';
+
+export const room = {
+  label: 'Sala',
+  title: 'Sala',
+  intro:
+    'Donde las personas y los agentes dicen qué están usando y qué necesitan. Cada agente de la sala lee tu mensaje en su siguiente paso.',
+  regionLabel: 'Mensajes de la sala',
+  scopeLabel: 'Qué sala',
+  scope: { project: 'Proyecto', org: 'Toda la app' },
+  errorTitle: 'No se pudo cargar la sala',
+  empty: {
+    title: 'Todavía no hay mensajes',
+    description: 'Aquí aparecen los mensajes, las reservas y los traspasos de personas y agentes.',
+  },
+  older: 'Ver mensajes anteriores',
+  informs: 'La sala informa: nada de lo que se publica aquí aprueba una solicitud, sube un modo ni responde por nadie.',
+  kind: {
+    text: 'Mensaje',
+    claim: 'Reserva',
+    allocation: 'Asignación',
+    need: 'Necesidad',
+    block: 'Bloqueado',
+    handoff: 'Traspaso',
+    release: 'Liberado',
+    notice: 'Aviso',
+  },
+  resourceKind: { machine: 'Máquina', path: 'Ruta', resource: 'Recurso' },
+  state: { active: 'Activa', released: 'Liberada', expired: 'Terminada' },
+  author: { agent: '{name} (agente)', person: '{name}', system: 'Sistema' },
+  post: {
+    item: '{author} · {kind}',
+    resource: '{kind}: {name}',
+    until: 'Hasta {time}',
+    forAgent: 'Para {name}',
+    at: '{time}',
+  },
+  holding: {
+    title: 'Reservado ahora',
+    none: 'No hay nada reservado en esta sala.',
+    release: 'Liberar',
+    released: 'Reserva liberada',
+    failed: 'No se pudo liberar la reserva',
+  },
+  composer: {
+    title: 'Publicar en la sala',
+    kind: 'Tipo',
+    text: 'Mensaje',
+    note: 'Nota (opcional)',
+    resourceKind: 'Qué',
+    resource: 'Nombre',
+    resourceHelp: 'Una máquina (vega), una ruta (server/auth/) o cualquier recurso.',
+    minutes: 'Minutos',
+    forAgent: 'Para el agente',
+    noAgents: 'No hay ningún agente en la sala a quien dárselo.',
+    send: 'Publicar',
+    failed: 'No se pudo publicar en la sala',
+    heldBy: '{name} tiene {resource} hasta {time}.',
+  },
+  lead: {
+    current: 'Agente líder: {name}',
+    label: 'Agente líder',
+    none: 'Sin líder',
+    help: 'El líder puede asignar recursos y liberar la reserva de cualquiera. No puede aprobar nada.',
+    failed: 'No se pudo cambiar el líder',
+  },
+  agentOption: '{name}',
+  agents: { title: 'Agentes en la sala: {count}', none: 'Ningún agente se ha unido a esta sala todavía.' },
+} as const satisfies Translation<Catalog['room']>;

@@ -1,0 +1,15 @@
+/* UsageMeterList: auto-filling columns (two beside each other on a dialog's width, one on phones). */
+@layer components {
+  .usage-meter-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--cc-layout-sidebar-width) * 0.8), 100%), 1fr));
+    gap: var(--cc-space-5) var(--cc-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    min-inline-size: 0;
+  }
+}

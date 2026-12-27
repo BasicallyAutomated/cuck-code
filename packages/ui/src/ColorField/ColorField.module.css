@@ -1,0 +1,40 @@
+/*
+ * ColorField: the field's control is a swatch (the native colour input, its UA chrome removed) with the hex value
+ * beside it. `.row > .swatch` outranks the shared text-control rules (field-base.module.css) it reshapes.
+ */
+@layer components {
+  .row {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .row > .swatch {
+    flex: none;
+    inline-size: var(--cc-layout-touch-target);
+    block-size: var(--cc-layout-touch-target);
+    padding: var(--cc-space-1);
+  }
+
+  .swatch::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  .swatch::-webkit-color-swatch {
+    border: none;
+    border-radius: var(--cc-radius-inline);
+  }
+
+  .swatch::-moz-color-swatch {
+    border: none;
+    border-radius: var(--cc-radius-inline);
+  }
+
+  .value {
+    color: var(--cc-color-fg-muted);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

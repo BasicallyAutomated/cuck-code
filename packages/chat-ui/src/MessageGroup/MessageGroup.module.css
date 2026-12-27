@@ -1,0 +1,26 @@
+/* MessageGroup: the usual space between groups, a tight one between the messages of a group. */
+@layer components {
+  .groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+  }
+
+  .compact {
+    gap: var(--cc-space-2);
+  }
+
+  .compact > .group {
+    gap: 0;
+  }
+
+  .item {
+    min-inline-size: 0;
+  }
+}

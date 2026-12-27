@@ -1,0 +1,48 @@
+@layer components {
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--cc-space-2);
+    padding-block: var(--cc-space-10);
+    padding-inline: var(--cc-space-4);
+    text-align: center;
+  }
+
+  /* The spot keeps a little air above the title, more than the gap between the text lines. */
+  .spot {
+    display: block;
+    margin-block-end: var(--cc-space-2);
+  }
+
+  /* The icon on a squared sunken tile (the container radius), like every other surface. */
+  .icon {
+    display: inline-flex;
+    padding: var(--cc-space-3);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .title {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-display);
+    font-size: var(--cc-font-size-lg);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .description {
+    /* Readable measure, from the brand's layout: half the content column. */
+    max-inline-size: calc(var(--cc-layout-content-max-width) / 2);
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .action {
+    margin-block-start: var(--cc-space-2);
+  }
+}

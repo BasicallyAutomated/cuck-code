@@ -1,0 +1,57 @@
+/* The fleet page's content column, aligned with the page header (tokens only; layer features). */
+@layer features {
+  .content {
+    padding: var(--space-2) var(--space-4);
+    padding-block-end: calc(var(--space-8) + env(safe-area-inset-bottom, 0));
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      padding-inline: var(--space-6);
+    }
+  }
+
+  /*
+   * The Machines list and the open machine's details: one column on medium (details under the list; a phone shows
+   * one of them), side by side once the page is wide enough, the details a little the wider.
+   */
+  .board {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+
+    :global([data-layout='expanded']) & {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
+  .list,
+  .detail {
+    min-inline-size: 0;
+  }
+
+  /* A machine's connections, and what runs on it (a VM under its host), indented under its line. */
+  .machine {
+    list-style: none;
+  }
+
+  /* A group's first machine (accounts phase 5): its group's headings over it, and air between groups. */
+  .group-start:not(:first-child) {
+    margin-block-start: var(--space-4);
+  }
+
+  .nested {
+    padding-inline-start: var(--space-4);
+    border-inline-start: thin solid var(--color-border-strong);
+  }
+
+  /*
+   * A machine's Edit in the list: a touch-sized target on a compact screen, like the rows' own buttons (the button,
+   * a flex item, stretches to this box's height).
+   */
+  .device-edit {
+    :global([data-layout='compact']) & {
+      display: inline-flex;
+      min-block-size: var(--layout-touch-target);
+    }
+  }
+}

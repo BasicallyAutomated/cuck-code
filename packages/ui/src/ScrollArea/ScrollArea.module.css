@@ -1,0 +1,45 @@
+/*
+ * Scroll behavior only — scrollbar paint is global (styles/scrollbars.css). Overscroll is contained so a
+ * scroller never chains into the page (no pull-to-refresh or rubber-band of the shell), native scroll
+ * anchoring is off (Safari has none; the timeline anchors itself, so all engines behave alike), and the
+ * gutter is reserved so content width does not jump when the scrollbar appears.
+ */
+@layer components {
+  .scroll-area {
+    min-inline-size: 0;
+    min-block-size: 0;
+    overscroll-behavior: contain;
+    overflow-anchor: none;
+  }
+
+  .vertical {
+    overflow: hidden auto;
+    scrollbar-gutter: stable;
+  }
+
+  .horizontal {
+    overflow: auto hidden;
+  }
+
+  .both {
+    overflow: auto;
+  }
+
+  /*
+   * A sticky header (--cc-layout-header-height, rem-based so it grows with text size) sits over the top of the
+   * scrollport: focus scrolled into view (Tab / Shift+Tab, scrollIntoView) lands below it, not under it.
+   */
+  .sticky-start {
+    scroll-padding-block-start: calc(var(--cc-layout-header-height) + var(--cc-space-2));
+  }
+
+  /* Virtualizer scrollers (ScrollAreaViewport) write scrollTop themselves: never animate it. */
+  .viewport {
+    scroll-behavior: auto;
+  }
+
+  /* No bounce or glow either (after .scroll-area, so it wins at equal specificity). */
+  .overscroll-none {
+    overscroll-behavior: none;
+  }
+}

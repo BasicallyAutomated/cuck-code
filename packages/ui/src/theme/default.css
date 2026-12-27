@@ -1,0 +1,188 @@
+/* GENERATED from brand/brand.config.ts — do not edit. Change the brand file, then run `pnpm brand:sync`. */
+/*
+ * The default theme: every --cc-* token with the brand’s own values (see scripts/brand-default-theme.ts).
+ * Only the app loads this file (src/main.tsx), under its generated token sheet; a host maps the same tokens onto
+ * its own theme.
+ */
+@layer tokens.default {
+  :root {
+    color-scheme: light dark;
+    --cc-color-bg: light-dark(#f3f4f6, #0f0f0f);
+    --cc-color-surface: light-dark(#ffffff, #171717);
+    --cc-color-surface-raised: light-dark(#f9fafb, #1e1e1e);
+    --cc-color-surface-sunken: light-dark(#e5e7eb, #0a0a0a);
+    --cc-color-border: light-dark(#e5e7eb, #0a0a0a);
+    --cc-color-border-strong: light-dark(#767c8a, #858b97);
+    --cc-color-fg: light-dark(#111827, #f5f5f5);
+    --cc-color-fg-muted: light-dark(#374151, #d4d4d4);
+    --cc-color-fg-subtle: light-dark(#575e6c, #a3a3a3);
+    --cc-color-accent: light-dark(#111827, #f5f5f5);
+    --cc-color-accent-fg: light-dark(#ffffff, #0f0f0f);
+    --cc-color-accent-subtle: light-dark(#e9ebef, #262626);
+    --cc-color-danger: light-dark(#ba1a20, #f87171);
+    --cc-color-danger-fg: light-dark(#ffffff, #0f0f0f);
+    --cc-color-danger-subtle: light-dark(#fce8e8, #2e1416);
+    --cc-color-success: light-dark(#036c4f, #34d399);
+    --cc-color-success-subtle: light-dark(#e6f4ec, #102a1e);
+    --cc-color-warning: light-dark(#9a4805, #fbbf24);
+    --cc-color-warning-subtle: light-dark(#fdf1e2, #2a2110);
+    --cc-color-focus-ring: light-dark(#2563eb, #60a5fa);
+    --cc-color-selection: light-dark(#dbe6fd, #1e3a5f);
+    --cc-color-overlay: light-dark(#11182766, #000000a3);
+    --cc-color-scrollbar-thumb: light-dark(#c9cdd3, #3a3a3a);
+    --cc-color-scrollbar-thumb-hover: light-dark(#9ca3af, #525252);
+    --cc-color-scrollbar-track: light-dark(transparent, transparent);
+    --cc-color-message-user: light-dark(#e9ebef, #262626);
+    --cc-color-message-user-fg: light-dark(#111827, #f5f5f5);
+    --cc-color-message-assistant: light-dark(#f3f4f6, #0f0f0f);
+    --cc-color-code-bg: light-dark(#f3f4f6, #0a0a0a);
+    --cc-color-code-fg: light-dark(#111827, #e5e5e5);
+    --cc-color-motif: light-dark(#ba1a20, #f87171);
+    --cc-color-syntax-keyword: light-dark(#111827, #f5f5f5);
+    --cc-color-syntax-built-in: light-dark(#5b3fa0, #c4b5fd);
+    --cc-color-syntax-type: light-dark(#5b3fa0, #c4b5fd);
+    --cc-color-syntax-literal: light-dark(#9a3412, #fdba74);
+    --cc-color-syntax-number: light-dark(#9a3412, #fdba74);
+    --cc-color-syntax-string: light-dark(#166534, #86efac);
+    --cc-color-syntax-regexp: light-dark(#166534, #86efac);
+    --cc-color-syntax-symbol: light-dark(#9a3412, #fdba74);
+    --cc-color-syntax-function: light-dark(#1d4ed8, #93c5fd);
+    --cc-color-syntax-title: light-dark(#1d4ed8, #93c5fd);
+    --cc-color-syntax-params: light-dark(#111827, #e5e5e5);
+    --cc-color-syntax-variable: light-dark(#374151, #d4d4d4);
+    --cc-color-syntax-attr: light-dark(#1e40af, #a5b4fc);
+    --cc-color-syntax-property: light-dark(#1e40af, #a5b4fc);
+    --cc-color-syntax-tag: light-dark(#5b3fa0, #c4b5fd);
+    --cc-color-syntax-selector: light-dark(#9a3412, #fdba74);
+    --cc-color-syntax-comment: light-dark(#575e6c, #a3a3a3);
+    --cc-color-syntax-meta: light-dark(#575e6c, #a3a3a3);
+    --cc-color-syntax-punctuation: light-dark(#4b5563, #a3a3a3);
+    --cc-color-syntax-operator: light-dark(#4b5563, #a3a3a3);
+    --cc-color-syntax-addition: light-dark(#036c4f, #34d399);
+    --cc-color-syntax-deletion: light-dark(#ba1a20, #f87171);
+    --cc-color-syntax-section: light-dark(#111827, #f5f5f5);
+    --cc-color-syntax-link: light-dark(#1d4ed8, #93c5fd);
+    --cc-color-chart-1: light-dark(#111827, #f5f5f5);
+    --cc-color-chart-2: light-dark(#1d4ed8, #93c5fd);
+    --cc-color-chart-3: light-dark(#036c4f, #34d399);
+    --cc-color-chart-4: light-dark(#9a4805, #fbbf24);
+    --cc-color-chart-5: light-dark(#6d4fc2, #c4b5fd);
+    --cc-color-chart-6: light-dark(#0e7490, #67e8f9);
+    --cc-color-accent-hover: light-dark(#111827, #f5f5f5);
+    --cc-color-accent-active: light-dark(#111827, #f5f5f5);
+    --cc-color-danger-hover: light-dark(#b51c21, #f97675);
+    --cc-color-danger-active: light-dark(#b11d22, #f97877);
+    --cc-color-surface-hover: light-dark(#f7f7f8, #1c1c1c);
+    --cc-color-surface-active: light-dark(#f1f2f3, #202020);
+    --cc-color-surface-raised-hover: light-dark(#f1f2f4, #232323);
+    --cc-color-surface-raised-active: light-dark(#ecedef, #272727);
+    --cc-color-surface-sunken-hover: light-dark(#dee0e4, #0f0f0f);
+    --cc-color-surface-sunken-active: light-dark(#d9dbe0, #131313);
+    --cc-color-message-user-hover: light-dark(#e2e4e8, #2b2b2b);
+    --cc-color-message-user-active: light-dark(#dddfe4, #2f2f2f);
+    --cc-font-sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', 'Roboto', 'Noto Sans', 'Ubuntu', 'Cantarell', 'Arimo', 'Liberation Sans', 'Helvetica Neue', 'Arial', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+    --cc-font-mono: 'Red Hat Mono Variable', ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', 'Menlo', 'Consolas', 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+    --cc-font-display: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', 'Roboto', 'Noto Sans', 'Ubuntu', 'Cantarell', 'Arimo', 'Liberation Sans', 'Helvetica Neue', 'Arial', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+    --cc-font-size-xs: 0.75rem;
+    --cc-font-size-sm: 0.8125rem;
+    --cc-font-size-md: 0.875rem;
+    --cc-font-size-lg: 1.0625rem;
+    --cc-font-size-xl: 1.25rem;
+    --cc-font-size-2xl: 1.5rem;
+    --cc-font-size-3xl: 1.875rem;
+    --cc-line-height-xs: 1.125rem;
+    --cc-line-height-sm: 1.25rem;
+    --cc-line-height-md: 1.375rem;
+    --cc-line-height-lg: 1.625rem;
+    --cc-line-height-xl: 1.75rem;
+    --cc-line-height-2xl: 2rem;
+    --cc-line-height-3xl: 2.375rem;
+    --cc-font-weight-regular: 400;
+    --cc-font-weight-medium: 500;
+    --cc-font-weight-semibold: 600;
+    --cc-font-weight-bold: 700;
+    --cc-font-weight-heavy: 800;
+    --cc-letter-spacing-tight: -0.01em;
+    --cc-letter-spacing-normal: 0;
+    --cc-letter-spacing-wide: 0.2em;
+    --cc-space-0: 0;
+    --cc-space-0_5: 0.125rem;
+    --cc-space-1: 0.25rem;
+    --cc-space-1_5: 0.375rem;
+    --cc-space-2: 0.5rem;
+    --cc-space-3: 0.75rem;
+    --cc-space-4: 1rem;
+    --cc-space-5: 1.25rem;
+    --cc-space-6: 1.5rem;
+    --cc-space-8: 2rem;
+    --cc-space-10: 2.5rem;
+    --cc-space-12: 3rem;
+    --cc-space-16: 4rem;
+    --cc-radius-none: 0;
+    --cc-radius-sm: 4px;
+    --cc-radius-md: 4px;
+    --cc-radius-lg: 4px;
+    --cc-radius-xl: 4px;
+    --cc-radius-full: 9999px;
+    --cc-radius-inline: var(--cc-radius-sm);
+    --cc-radius-control: var(--cc-radius-sm);
+    --cc-radius-field: var(--cc-radius-sm);
+    --cc-radius-container: var(--cc-radius-sm);
+    --cc-radius-message: var(--cc-radius-sm);
+    --cc-radius-overlay: var(--cc-radius-sm);
+    --cc-radius-panel: var(--cc-radius-sm);
+    --cc-radius-pill: var(--cc-radius-full);
+    --cc-shadow-sm: 0 1px 3px rgb(17 24 39 / 0.08);
+    --cc-shadow-md: 0 1px 3px rgb(17 24 39 / 0.1);
+    --cc-shadow-lg: 0 1px 3px rgb(17 24 39 / 0.1), 0 12px 32px -12px rgb(17 24 39 / 0.18);
+    --cc-duration-fast: 120ms;
+    --cc-duration-base: 180ms;
+    --cc-duration-slow: 280ms;
+    --cc-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --cc-easing-emphasized: cubic-bezier(0.3, 0, 0, 1);
+    --cc-easing-exit: cubic-bezier(0.3, 0, 1, 1);
+    --cc-easing-glide: cubic-bezier(0.2, 0, 0, 1);
+    --cc-loop-drift: 2.8s;
+    --cc-loop-breath: 5.5s;
+    --cc-z-sticky: 10;
+    --cc-z-drawer: 100;
+    --cc-z-overlay: 200;
+    --cc-z-popover: 300;
+    --cc-z-toast: 400;
+    --cc-z-tooltip: 500;
+    --cc-icon-size-sm: 1rem;
+    --cc-icon-size-md: 1.25rem;
+    --cc-icon-size-lg: 1.5rem;
+    --cc-icon-stroke: 2;
+    --cc-focus-ring-width: 2px;
+    --cc-focus-ring-offset: 2px;
+    --cc-focus-ring-color: var(--cc-color-focus-ring);
+    --cc-scrollbar-size: 10px;
+    --cc-layout-nav-rail-width: 4.5rem;
+    --cc-layout-sidebar-width: 18rem;
+    --cc-layout-content-max-width: 48rem;
+    --cc-layout-header-height: 3.5rem;
+    --cc-layout-bottom-tabs-height: 4rem;
+    --cc-layout-composer-max-height: 16rem;
+    --cc-layout-history-loader-height: 3rem;
+    --cc-layout-touch-target: 2.75rem;
+    --cc-layout-panel-gap: 0.75rem;
+    --cc-layout-min-row: 48px;
+  }
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --cc-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5);
+    --cc-shadow-md: 0 1px 3px rgb(0 0 0 / 0.5);
+    --cc-shadow-lg: 0 1px 3px rgb(0 0 0 / 0.5), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --cc-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5);
+      --cc-shadow-md: 0 1px 3px rgb(0 0 0 / 0.5);
+      --cc-shadow-lg: 0 1px 3px rgb(0 0 0 / 0.5), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+    }
+  }
+}

@@ -1,0 +1,20 @@
+/* Page frames inside the shell's main area. */
+@layer features {
+  /* ShellPage: one grid row that fills main, so its scroller gets a bounded height and scrolls itself. */
+  .page {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 0;
+  }
+
+  /* Body of the shell's own simple pages (not found, page error): padded below the page header. */
+  .body {
+    padding: var(--space-8) var(--space-4);
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      padding-inline: var(--space-6);
+    }
+  }
+}

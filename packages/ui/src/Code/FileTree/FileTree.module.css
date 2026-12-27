@@ -1,0 +1,94 @@
+/*
+ * FileTree: the row content inside VirtualTree's row (which owns the indent, chevron, states and focus ring). The
+ * name truncates before the decorations, so the git letter stays in its column at any width.
+ */
+@layer components {
+  .file-tree {
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .entry {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--cc-space-1_5);
+    min-inline-size: 0;
+  }
+
+  .icon,
+  .outside {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .name {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .success {
+    color: var(--cc-color-success);
+  }
+
+  .warning {
+    color: var(--cc-color-warning);
+  }
+
+  .danger {
+    color: var(--cc-color-danger);
+  }
+
+  .accent {
+    color: var(--cc-color-accent);
+  }
+
+  .deleted {
+    text-decoration-line: line-through;
+  }
+
+  .rename {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .rename-input {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 0;
+    padding-block: 0;
+    padding-inline: var(--cc-space-1);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /* The folder files dragged over the tree would go into: its row's content, or (the root) the whole tree. */
+  .drop {
+    border-radius: var(--cc-radius-inline);
+    outline: var(--cc-focus-ring-width) dashed var(--cc-color-accent);
+    outline-offset: calc(-1 * var(--cc-focus-ring-width));
+    background: var(--cc-color-accent-subtle);
+  }
+
+  .drop-root {
+    border-radius: var(--cc-radius-container);
+    outline: var(--cc-focus-ring-width) dashed var(--cc-color-accent);
+    outline-offset: calc(-1 * var(--cc-focus-ring-width));
+    background: var(--cc-color-accent-subtle);
+  }
+
+  .rename-error {
+    color: var(--cc-color-danger);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    white-space: normal;
+  }
+}

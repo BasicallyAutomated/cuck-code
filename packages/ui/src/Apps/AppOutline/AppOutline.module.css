@@ -1,0 +1,9 @@
+/* AppOutline: the tree on a sunken well, so the outline reads as a panel of its own beside the preview. */
+@layer components {
+  .tree {
+    padding: var(--cc-space-2);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+    min-inline-size: 0;
+  }
+}

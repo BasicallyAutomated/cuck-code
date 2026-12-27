@@ -1,0 +1,23 @@
+/* PermissionPrompt: the question beside the session's mode badge (it wraps under on a narrow reply). */
+@layer components {
+  .question {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+    justify-content: space-between;
+    min-inline-size: 0;
+  }
+
+  /* A plan to approve (a Claude Code session's ExitPlanMode): the whole plan, readable, scrolling when long. */
+  .plan {
+    max-block-size: 24rem;
+    overflow: auto;
+    padding: var(--cc-space-3);
+    border-radius: var(--cc-radius-inline);
+    background: var(--cc-color-surface-sunken);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: var(--cc-font-size-sm);
+  }
+}

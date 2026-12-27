@@ -1,0 +1,30 @@
+/*
+ * SectionHeader: the heading, its count beside it and the controls pushed to the end of the row. Short of room (a
+ * phone, 200% text) the controls wrap under the heading, at the end, rather than squeeze it into pieces of words or
+ * be clipped; a heading too long for the row wraps between its words.
+ */
+@layer components {
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: var(--cc-layout-touch-target);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    align-items: center;
+    margin-inline-start: auto;
+  }
+}

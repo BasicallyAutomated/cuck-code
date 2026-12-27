@@ -1,0 +1,31 @@
+/* CallLogEntry: a quiet pill on the sunken surface; a missed incoming call takes the danger ink. */
+@layer components {
+  .entry {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3) var(--cc-space-1);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .entry:not(:has([data-ui='button'])) {
+    padding-inline-end: var(--cc-space-3);
+  }
+
+  .icon {
+    display: inline-flex;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .alert .icon,
+  .alert .words {
+    color: var(--cc-color-danger);
+  }
+}

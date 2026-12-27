@@ -1,0 +1,56 @@
+/*
+ * Auto-grow. Engines with field-sizing size the field to its content; the `.js` class marks the script
+ * fallback (./autosize.ts), which must not fight a native implementation (e.g. when a test forces it).
+ */
+@layer components {
+  .textarea {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  @supports (field-sizing: content) {
+    .textarea:not(.js) {
+      field-sizing: content;
+    }
+  }
+
+  .js {
+    overflow-y: auto;
+  }
+
+  /*
+ * The cap, never more than a third of a short screen (a long draft on a phone kept the conversation above it), and
+ * never more than its share of the chat box it sits in where that box is a size container (--cc-composer-share, 40%
+ * by default; a host sets less) (a project's chat panel,
+ * 2026-12-11: on a short window the draft pushed the composer past the panel). With no container, `cqb` is the
+ * small viewport's height, so 30dvh decides as before.
+ */
+  .composer {
+    max-block-size: min(var(--cc-layout-composer-max-height), 30dvh, var(--cc-composer-share, 40cqb));
+  }
+
+  /*
+   * Bare: the text only, inside a shell that draws the box, fill and focus ring (ComposerField). No border at
+   * all (a transparent one would be painted in forced colors, a box inside the shell's), and the shell's
+   * padding places the text. Two classes, so it wins over the field box whatever the stylesheet order.
+   */
+  .textarea.bare {
+    padding-block: var(--cc-space-1_5);
+    padding-inline: 0;
+    border: none;
+    border-radius: var(--cc-radius-none);
+    background-color: transparent;
+  }
+
+  .textarea.bare:focus-visible {
+    outline: none;
+  }
+
+  /* Code and data (JSON): the monospace face, no wrapping mid-token surprises from proportional widths. */
+  .mono {
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    tab-size: 2;
+  }
+}

@@ -1,0 +1,76 @@
+/*
+ * DataTable on Table.module.css. With a height cap the region scrolls both ways and the header cells stick to its
+ * top on the sticky layer, in the header's own sunken fill (so rows slide under, not through). The cap is counted
+ * in the brand's minimum row height. Selected rows take the accent's soft tint; the checkbox carries the state.
+ */
+@layer components {
+  .scroller {
+    overflow: auto;
+  }
+
+  .max-sm {
+    max-block-size: calc(var(--cc-layout-min-row) * 5);
+  }
+
+  .max-md {
+    max-block-size: calc(var(--cc-layout-min-row) * 8);
+  }
+
+  .max-lg {
+    max-block-size: calc(var(--cc-layout-min-row) * 12);
+  }
+
+  .sticky {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--cc-z-sticky);
+    background-color: var(--cc-color-surface-sunken);
+    vertical-align: middle;
+
+    /* Collapsed borders stay with the table, not the sticky cell: the header's rule travels as its own line. */
+    &::after {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline: 0;
+      border-block-end: thin solid var(--cc-color-border-strong);
+      content: '';
+    }
+  }
+
+  /* The checkbox column: as narrow as its box. */
+  .select {
+    inline-size: 0;
+    vertical-align: middle;
+  }
+
+  .row[data-selected] {
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  /* The header's words are the button: the full cell is the target, the glyph trails them. */
+  .sort {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    align-items: center;
+    margin-block: calc(var(--cc-space-1) * -1);
+    margin-inline: calc(var(--cc-space-1) * -1);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-1);
+    border-radius: var(--cc-radius-inline);
+    font-weight: inherit;
+    white-space: nowrap;
+  }
+
+  .sort-icon {
+    display: inline-flex;
+    color: var(--cc-color-fg-subtle);
+  }
+
+  .sorted .sort-icon {
+    color: var(--cc-color-fg);
+  }
+
+  .empty {
+    padding: 0;
+  }
+}

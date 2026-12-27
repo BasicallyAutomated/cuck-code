@@ -1,0 +1,52 @@
+/* ActivityFeedItem: the avatar with a small kind badge on its bottom end, then the sentence, detail and time. */
+@layer components {
+  .activity-feed-item {
+    display: flex;
+    gap: var(--cc-space-3);
+    align-items: flex-start;
+    min-inline-size: 0;
+  }
+
+  .avatar {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+  }
+
+  .kind {
+    position: absolute;
+    inset-block-end: calc(var(--cc-space-1) * -1);
+    inset-inline-end: calc(var(--cc-space-1) * -1);
+    display: inline-flex;
+    padding: var(--cc-space-0_5);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg-muted);
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .summary {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .time {
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+  }
+}

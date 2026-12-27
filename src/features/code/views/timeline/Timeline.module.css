@@ -1,0 +1,113 @@
+/* The subagent timeline (A2b.11): one swimlane per subagent on a shared clock (each lane an SVG track). */
+@layer features {
+  .timeline {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-2);
+  }
+
+  .rows,
+  .legend {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rows {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(10rem, 16rem) 1fr;
+    gap: var(--space-2);
+    align-items: center;
+    min-block-size: var(--layout-touch-target);
+
+    :global([data-layout='compact']) & {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+
+  .label {
+    display: grid;
+    min-inline-size: 0;
+  }
+
+  .depth1 {
+    padding-inline-start: var(--space-4);
+  }
+
+  .depth2 {
+    padding-inline-start: var(--space-8);
+  }
+
+  .depth3 {
+    padding-inline-start: var(--space-12);
+  }
+
+  .depth4 {
+    padding-inline-start: var(--space-16);
+  }
+
+  .track {
+    position: relative;
+    block-size: var(--space-4);
+    border-radius: var(--radius-inline);
+    background: var(--color-surface-sunken);
+    overflow: hidden;
+  }
+
+  .segment {
+    --_from: 0;
+    --_width: 0;
+
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--_from);
+    inline-size: var(--_width);
+    min-inline-size: var(--space-1);
+  }
+
+  .running {
+    background: var(--color-accent);
+  }
+
+  .waiting {
+    inset-block: var(--space-1);
+    background: var(--color-warning);
+  }
+
+  .done {
+    background: var(--color-success);
+  }
+
+  .failed {
+    background: var(--color-danger);
+  }
+
+  .stopped {
+    background: var(--color-fg-muted);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .swatch {
+    display: inline-block;
+    inline-size: var(--space-3);
+    block-size: var(--space-3);
+    border-radius: var(--radius-inline);
+  }
+}

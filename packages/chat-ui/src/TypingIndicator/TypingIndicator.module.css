@@ -1,0 +1,12 @@
+/* TypingIndicator: the compact swell and the words, quiet and small. */
+@layer components {
+  .typing {
+    display: inline-flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+}

@@ -1,0 +1,9 @@
+/* Initial page-module load: centered in the main area. */
+@layer features {
+  .fallback {
+    display: grid;
+    flex: 1 1 auto;
+    place-items: center;
+    padding: var(--space-8);
+  }
+}

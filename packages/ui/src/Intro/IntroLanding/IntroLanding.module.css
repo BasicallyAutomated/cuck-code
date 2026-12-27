@@ -1,0 +1,24 @@
+/*
+ * IntroLanding: layout-neutral around its mark (an inline flex box). Waiting under the splash it is invisible; as
+ * the splash goes it fades in over the base duration on the standard curve, no movement. Reduced motion zeroes the
+ * duration: it is simply there.
+ */
+@layer components {
+  .landing {
+    display: inline-flex;
+  }
+
+  .landing[data-state='waiting'] {
+    opacity: 0;
+  }
+
+  .landing[data-state='landing'] {
+    animation: land var(--cc-duration-base) var(--cc-easing-standard) both;
+  }
+
+  @keyframes land {
+    from {
+      opacity: 0;
+    }
+  }
+}

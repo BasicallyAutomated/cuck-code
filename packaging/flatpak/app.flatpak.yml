@@ -1,0 +1,43 @@
+# GENERATED from brand/brand.config.ts — do not edit. Change the brand file, then run `pnpm brand:sync`.
+#
+# Repackages the .deb from the Ubuntu 22.04 builder (copy it next to this file as app.deb), then:
+#   flatpak-builder --force-clean --repo=<repo> <build-dir> packaging/flatpak/app.flatpak.yml
+# The metainfo next to this file is the Flatpak variant (its launchable is the renamed desktop file).
+id: app.cuckcode.desktop
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: cuck-code
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --share=network
+  - '--filesystem=host:ro'
+modules:
+  - name: cuck-code
+    buildsystem: simple
+    build-options:
+      no-debuginfo: true
+    sources:
+      - type: file
+        path: app.deb
+        only-arches:
+          - x86_64
+      - type: file
+        path: app.cuckcode.desktop.metainfo.xml
+    build-commands:
+      - 'ar x app.deb'
+      - 'tar -xf data.tar.*'
+      - 'install -Dm755 usr/bin/cuck-code /app/bin/cuck-code'
+      - 'if [ -e usr/bin/cuck-code-node ]; then install -Dm755 usr/bin/cuck-code-node /app/bin/cuck-code-node; fi'
+      - 'mkdir -p /app/lib'
+      - "cp -a 'usr/lib/Cuck Code' /app/lib/"
+      - "install -Dm644 'usr/share/applications/Cuck Code.desktop' /app/share/applications/app.cuckcode.desktop.desktop"
+      - 'desktop-file-edit --set-icon=app.cuckcode.desktop /app/share/applications/app.cuckcode.desktop.desktop'
+      - 'install -Dm644 app.cuckcode.desktop.metainfo.xml /app/share/metainfo/app.cuckcode.desktop.metainfo.xml'
+      - 'install -Dm644 usr/share/icons/hicolor/32x32/apps/cuck-code.png /app/share/icons/hicolor/32x32/apps/app.cuckcode.desktop.png'
+      - 'install -Dm644 usr/share/icons/hicolor/128x128/apps/cuck-code.png /app/share/icons/hicolor/128x128/apps/app.cuckcode.desktop.png'
+      - 'install -Dm644 usr/share/icons/hicolor/256x256@2/apps/cuck-code.png /app/share/icons/hicolor/256x256/apps/app.cuckcode.desktop.png'
+      - "install -Dm644 'usr/lib/Cuck Code/THIRD-PARTY-NOTICES.txt' /app/share/licenses/app.cuckcode.desktop/THIRD-PARTY-NOTICES.txt"

@@ -1,0 +1,27 @@
+/* VoiceStatus: the state in the display face, centred; the hint quieter under it. */
+@layer components {
+  .status {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    align-items: center;
+    text-align: center;
+  }
+
+  .state {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-display);
+    font-size: var(--cc-font-size-2xl);
+    font-weight: var(--cc-font-weight-medium);
+    letter-spacing: var(--cc-letter-spacing-tight);
+    line-height: var(--cc-line-height-2xl);
+  }
+
+  .hint {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

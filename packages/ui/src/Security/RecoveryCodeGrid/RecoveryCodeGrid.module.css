@@ -1,0 +1,40 @@
+/*
+ * RecoveryCodeGrid: a sunken block of numbered codes in mono, auto-filling columns (two on a dialog's width, one on
+ * phones); numbers in the muted ink, used codes struck in the subtle ink.
+ */
+@layer components {
+  .recovery-code-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--cc-layout-sidebar-width) * 0.6), 100%), 1fr));
+    gap: var(--cc-space-2) var(--cc-space-8);
+    margin: 0;
+    padding-block: var(--cc-space-3);
+    padding-inline: var(--cc-space-8) var(--cc-space-4);
+    border-radius: var(--cc-radius-container);
+    background: var(--cc-color-surface-sunken);
+    list-style: decimal-leading-zero;
+  }
+
+  .code {
+    position: relative;
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-md);
+    letter-spacing: var(--cc-letter-spacing-wide);
+  }
+
+  .code::marker {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+  }
+
+  .code[data-used='true'] {
+    color: var(--cc-color-fg-subtle);
+  }
+
+  .used {
+    margin-inline-start: var(--cc-space-2);
+    font-family: var(--cc-font-sans);
+    font-size: var(--cc-font-size-xs);
+  }
+}

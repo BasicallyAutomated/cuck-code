@@ -1,0 +1,36 @@
+/*
+ * UnreadDot: an accent disc ringed in the surface colour, so it stands out on a fill and on a busy icon; in forced
+ * colors the tokens become system colours (Highlight ringed in Canvas) and the shape still says "dot". `corner` sits on a positioned
+ * parent's top end corner (an icon button).
+ */
+@layer components {
+  .unread-dot {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+  }
+
+  .corner {
+    position: absolute;
+    inset-block-start: var(--cc-space-1);
+    inset-inline-end: var(--cc-space-1);
+    pointer-events: none;
+  }
+
+  .dot {
+    display: block;
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    border: var(--cc-space-0_5) solid var(--cc-color-surface);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-accent);
+    box-sizing: content-box;
+  }
+
+  /* Forced colors: the UA would repaint the fill as Canvas; the tokens already map to system colours there. */
+  @media (forced-colors: active) {
+    .dot {
+      forced-color-adjust: none;
+    }
+  }
+}

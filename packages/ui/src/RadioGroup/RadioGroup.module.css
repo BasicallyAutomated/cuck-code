@@ -1,0 +1,87 @@
+/*
+ * RadioGroup: each option is the radio, its label beside it and an optional description under the label. The
+ * radio's states come from the `control` palette (checked = accent fill); the dot inside is the non-colour cue,
+ * so a checked radio still reads as checked in forced colors and in greyscale.
+ */
+@layer components {
+  .group {
+    display: flex;
+    gap: var(--cc-space-2);
+  }
+
+  .vertical {
+    flex-direction: column;
+  }
+
+  .horizontal {
+    flex-flow: row wrap;
+    column-gap: var(--cc-space-5);
+  }
+
+  .option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--cc-space-2);
+    align-items: center;
+  }
+
+  .radio {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-icon-size-md);
+    block-size: var(--cc-icon-size-md);
+    border-radius: var(--cc-radius-full);
+  }
+
+  .indicator {
+    display: block;
+    inline-size: 40%;
+    block-size: 40%;
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-accent-fg);
+  }
+
+  .indicator[data-unchecked] {
+    display: none;
+  }
+
+  .label {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .description {
+    grid-column: 2;
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .radio:disabled ~ .label {
+    color: var(--cc-color-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  /* A disabled radio keeps its ring visible (the shared disabled edge nearly vanishes on a round control). */
+  .option .radio:disabled {
+    border-color: var(--cc-color-border-strong);
+  }
+
+  .radio:disabled .indicator {
+    background-color: var(--cc-color-fg-subtle);
+  }
+
+  @media (forced-colors: active) {
+    .indicator {
+      forced-color-adjust: none;
+      background-color: var(--cc-color-fg);
+    }
+  }
+}

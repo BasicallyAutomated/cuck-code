@@ -1,0 +1,40 @@
+/*
+ * The composer sits under the timeline (never over it): the timeline's viewport shrinks as the field grows,
+ * and a pinned timeline stays pinned (Virtuoso handles a shrinking viewport). Safe-area insets keep it clear
+ * of rounded corners and home indicators; the on-screen keyboard inset comes from the page (see ChatPage).
+ *
+ * No divider and no fill of its own: it floats on the conversation's wash. The field is the UI library's
+ * ComposerField (the pill, its controls inside); this module only places it and the key hint under it.
+ */
+@layer features {
+  /* A stacking context: it paints over the conversation's wash layer (see `.conversation` in chat.module.css). */
+  .composer {
+    flex: none;
+    padding-block: var(--space-2) var(--space-3);
+    padding-inline: var(--space-4);
+    isolation: isolate;
+  }
+
+  /* Under the welcome: the bottom half of the centred group (see `.welcome` in chat.module.css). */
+  .welcome {
+    margin-block-end: auto;
+    padding-block-end: var(--space-8);
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-inline-size: var(--layout-content-max-width);
+    margin-inline: auto;
+  }
+
+  .welcome .inner {
+    max-inline-size: calc(var(--layout-content-max-width) * 0.75);
+  }
+
+  .hint {
+    min-inline-size: 0;
+    text-align: center;
+  }
+}

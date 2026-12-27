@@ -1,0 +1,18 @@
+/* TagEye: BrandMark's square boxes (sm is the minimum), a block so the box is the mark's own height. The art: ./art.module.css. */
+@layer components {
+  .tag-eye {
+    display: block;
+  }
+
+  .sm {
+    inline-size: var(--cc-icon-size-lg);
+  }
+
+  .md {
+    inline-size: var(--cc-space-8);
+  }
+
+  .lg {
+    inline-size: var(--cc-space-12);
+  }
+}

@@ -1,0 +1,94 @@
+/* The conversation sidebar: a "New chat" action above a list that fills the rest of the column/drawer. */
+@layer features {
+  .sidebar {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
+  }
+
+  /* The search field (when on) above the list, which takes the rest of the column. */
+  .list-area {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  /* Messenger mode's Assistant | Messages switch, and "New message" under it in the Messages view. */
+  .views {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-block-end: var(--space-2);
+    padding-inline: var(--space-3);
+  }
+
+  .search {
+    flex: none;
+    padding-block-end: var(--space-2);
+    padding-inline: var(--space-3);
+  }
+
+  /* The list ends inside the panel's padding: its last row never runs into the rounded bottom corner. */
+  .list {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 0;
+    padding-block-end: var(--space-3);
+  }
+
+  /*
+   * The compact list page: like the thread, its rows never get less than a usable share of a short viewport
+   * (320×256, a phone in landscape, 200% text). Below that the page overflows main, which scrolls as a whole,
+   * instead of squeezing the list to a single row.
+   */
+  .page-list {
+    min-block-size: min(40dvh, 20rem);
+  }
+
+  /* Loading, failed or empty: the state in the same inline padding as New chat above it. */
+  .list-inset {
+    padding-inline: var(--space-3);
+  }
+
+  .virtual {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    align-items: center;
+    padding-block: var(--space-2);
+  }
+
+  /*
+   * "Load more" has a wrapper of its own, always rendered (no box of its own): when the button and the
+   * PageEdge change in one commit, React has updated the PageEdge before it removes the button.
+   */
+  .load-more {
+    display: contents;
+  }
+
+  /* One line: the title (ellipsized), and a messenger row's picture and unread count. */
+  .row {
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+}

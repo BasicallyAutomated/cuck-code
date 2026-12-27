@@ -1,0 +1,65 @@
+/* NotificationMatrixRow: the kind as a sticky row header (icon, name, muted description), a centred toggle per channel. */
+@layer components {
+  .kind,
+  .cell {
+    padding: var(--cc-space-1) var(--cc-space-3);
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .kind {
+    position: sticky;
+    inset-inline-start: 0;
+    background-color: var(--cc-color-surface);
+    text-align: start;
+    min-inline-size: calc(var(--cc-layout-sidebar-width) * 0.6);
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-regular);
+  }
+
+  /*
+   * A grid, not a flex row: WebKit gives a table column a flex row's minimum without its items' full widths, so the
+   * column came out narrower than the icon and the kind's longest word, which then painted past the cell (the
+   * settings dialog on an iPhone). A grid's minimum is its tracks' minimums in every engine; the matrix scrolls.
+   */
+  .kind-head {
+    display: grid;
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
+    gap: var(--cc-space-2);
+    align-items: start;
+    justify-content: start;
+  }
+
+  .kind-icon {
+    display: inline-flex;
+    flex: none;
+    padding-block-start: var(--cc-space-0_5);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .kind-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+  }
+
+  .kind-name {
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .kind-description {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .cell {
+    text-align: center;
+  }
+
+  /* Compact layouts (a phone, doubled text): no pinned kind column and no minimum width, so it never covers a toggle. */
+  :global([data-layout='compact']) .kind {
+    position: static;
+    min-inline-size: 0;
+  }
+}

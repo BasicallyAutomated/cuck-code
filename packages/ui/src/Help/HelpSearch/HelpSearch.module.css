@@ -1,0 +1,21 @@
+/* HelpSearch: the field, the count line (empty and collapsed until there is a query), then the results. */
+@layer components {
+  .help-search {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .status {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .status:empty {
+    display: none;
+  }
+}

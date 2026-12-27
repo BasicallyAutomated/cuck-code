@@ -1,0 +1,52 @@
+/* InviteStatusScreen: BlockingScreen's centred column, with the invitation's card and notice at reading width. */
+@layer components {
+  .invite-status-screen {
+    display: grid;
+
+    /* One column no wider than the screen: a long address breaks instead of widening the page (200% text). */
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    box-sizing: border-box;
+    padding-block: var(--cc-space-8);
+    padding-inline: var(--cc-space-4);
+    background: var(--cc-color-bg);
+    color: var(--cc-color-fg);
+    text-align: center;
+  }
+
+  /* As the window's main: the whole viewport, clear of the safe areas (notch, home indicator). */
+  .screen {
+    min-block-size: 100dvh;
+    padding-block: calc(var(--cc-space-8) + env(safe-area-inset-top, 0))
+      calc(var(--cc-space-8) + env(safe-area-inset-bottom, 0));
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--cc-space-3);
+    inline-size: 100%;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+
+    /* Readable measure, from the brand's layout: a little over half the content column. */
+    max-inline-size: calc(var(--cc-layout-content-max-width) * 0.6);
+  }
+
+  .visual {
+    display: block;
+    margin-block-end: var(--cc-space-2);
+  }
+
+  /* The card and the notice read as text blocks: start-aligned, the column's full width. */
+  .card {
+    align-self: stretch;
+    text-align: start;
+  }
+
+  .actions {
+    align-self: stretch;
+    margin-block-start: var(--cc-space-2);
+  }
+}

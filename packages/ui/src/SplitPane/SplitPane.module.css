@@ -1,0 +1,185 @@
+/*
+ * SplitPane. The primary pane takes `--_split-size` (set inline by the component, in percent) and the secondary
+ * the rest. The separator's box is a full touch target wide but takes no room: negative margins centre it on the
+ * seam, above both panes, and only its hairline (and a grip pill on hover, focus or drag) is drawn.
+ * The container fills its parent: give it a bounded height (a grid row, a flex child) like any scroller.
+ */
+@layer components {
+  .split {
+    display: flex;
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .vertical {
+    flex-direction: column;
+  }
+
+  .pane {
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* The component sets the size inline; the default only covers the first paint before it does. */
+  .primary {
+    --_split-size: 50%;
+
+    flex: 0 0 var(--_split-size);
+  }
+
+  .secondary {
+    flex: 1 1 0;
+  }
+
+  .collapsed {
+    display: none;
+  }
+
+  /*
+   * withoutSecondary="unwrap" with no secondary: neither box takes part in layout, on any layout class (the compact
+   * rules below set no display), so the primary content lays out as a child of the SplitPane's parent.
+   */
+  .unwrapped,
+  .unwrapped > .primary {
+    display: contents;
+  }
+
+  .splitter {
+    display: flex;
+    position: relative;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .horizontal > .splitter {
+    inline-size: var(--cc-layout-touch-target);
+    margin-inline: calc(var(--cc-layout-touch-target) / -2);
+    cursor: col-resize;
+  }
+
+  .vertical > .splitter {
+    block-size: var(--cc-layout-touch-target);
+    margin-block: calc(var(--cc-layout-touch-target) / -2);
+    cursor: row-resize;
+  }
+
+  /*
+   * A mouse needs no touch-sized grab area: the full target hung half over the neighbours, so a click on the top
+   * half of the bottom panel's tabs (Terminal, Tests, Problems…) grabbed the splitter instead (overnight
+   * 2026-11-19). Touch keeps the full target.
+   */
+  @media (pointer: fine) {
+    .horizontal > .splitter {
+      inline-size: var(--cc-space-2);
+      margin-inline: calc(var(--cc-space-2) / -2);
+    }
+
+    .vertical > .splitter {
+      block-size: var(--cc-space-2);
+      margin-block: calc(var(--cc-space-2) / -2);
+    }
+  }
+
+  /* The seam's hairline. */
+  .splitter::before {
+    position: absolute;
+    background-color: var(--cc-color-border);
+    content: '';
+  }
+
+  .horizontal > .splitter::before {
+    inset-block: 0;
+    inline-size: var(--cc-focus-ring-width);
+  }
+
+  .vertical > .splitter::before {
+    inset-inline: 0;
+    block-size: var(--cc-focus-ring-width);
+  }
+
+  /* The grip: a short pill over the hairline, shown while the separator is the thing in hand. */
+  .splitter::after {
+    position: relative;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-border-strong);
+    opacity: 0;
+    content: '';
+    transition-property: opacity;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .horizontal > .splitter::after {
+    inline-size: var(--cc-space-1);
+    block-size: var(--cc-space-8);
+  }
+
+  .vertical > .splitter::after {
+    inline-size: var(--cc-space-8);
+    block-size: var(--cc-space-1);
+  }
+
+  .splitter:focus-visible::after,
+  .splitter:active::after {
+    background-color: var(--cc-color-accent);
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .splitter:hover::after {
+      opacity: 1;
+    }
+  }
+
+  /* Without a hover pointer (touch) the grip always shows: it is the only cue that the seam can be dragged. */
+  @media (hover: none) {
+    .splitter::after {
+      opacity: 1;
+    }
+  }
+
+  /* Forced colors: the grip and the hairline are drawn in the text ink (backgrounds would be dropped). */
+  @media (forced-colors: active) {
+    .splitter::before,
+    .splitter::after {
+      background-color: var(--cc-color-fg);
+      forced-color-adjust: none;
+    }
+
+    .splitter:focus-visible::after {
+      background-color: var(--cc-color-accent);
+    }
+  }
+
+  /* ── compact: the panes stack (or one shows); there is no seam to drag ────────────────────────── */
+  :global([data-layout='compact']) .split {
+    flex-direction: column;
+    block-size: auto;
+  }
+
+  :global([data-layout='compact']) .splitter {
+    display: none;
+  }
+
+  :global([data-layout='compact']) .primary,
+  :global([data-layout='compact']) .secondary {
+    flex: none;
+    overflow: visible;
+  }
+
+  :global([data-layout='compact']) .primary.collapsed {
+    display: block;
+  }
+
+  :global([data-layout='compact']) .compact-primary > .secondary,
+  :global([data-layout='compact']) .compact-secondary > .primary {
+    display: none;
+  }
+}

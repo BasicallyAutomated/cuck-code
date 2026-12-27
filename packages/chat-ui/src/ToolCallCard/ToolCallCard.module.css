@@ -1,0 +1,117 @@
+/*
+ * ToolCallCard: a quiet bordered card (a hairline on the page's own surface, no lift: it is a record, not a
+ * panel). The header row is the toggle; the status pairs a toned icon with a word.
+ */
+@layer components {
+  .tool-call-card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    color: var(--cc-color-fg);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border-radius: var(--cc-radius-container);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    text-align: start;
+  }
+
+  .tool-call-card[data-open] > .header {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .chevron,
+  .tool-icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .chevron {
+    transition-property: rotate;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .header[data-panel-open] .chevron {
+    rotate: 90deg;
+  }
+
+  .header[data-panel-open] .chevron:dir(rtl) {
+    rotate: -90deg;
+  }
+
+  .name {
+    min-inline-size: 0;
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .done > :first-child {
+    color: var(--cc-color-success);
+  }
+
+  .error {
+    color: var(--cc-color-danger);
+  }
+
+  .duration {
+    margin-inline-start: auto;
+    color: var(--cc-color-fg-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    padding-block: var(--cc-space-2) var(--cc-space-3);
+    padding-inline: var(--cc-space-3);
+    border-block-start: thin solid var(--cc-color-border);
+    transition-property: opacity;
+    transition-duration: var(--cc-duration-base);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .panel[data-starting-style],
+  .panel[data-ending-style] {
+    opacity: 0;
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .block-title {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+  }
+}

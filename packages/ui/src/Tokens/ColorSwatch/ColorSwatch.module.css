@@ -1,0 +1,37 @@
+/*
+ * The chip: the token's colour over whatever it sits on (a translucent scrim composites over that scheme's page,
+ * as it does in use; a transparent track shows the page). A strong hairline keeps a page-coloured chip visible.
+ */
+@layer components {
+  .color-swatch {
+    --_swatch: transparent;
+
+    display: block;
+    flex: none;
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-control);
+    background-color: var(--_swatch);
+  }
+
+  .sm {
+    inline-size: var(--cc-icon-size-lg);
+    block-size: var(--cc-icon-size-lg);
+  }
+
+  .md {
+    inline-size: var(--cc-space-10);
+    block-size: var(--cc-space-10);
+  }
+
+  .lg {
+    inline-size: var(--cc-space-16);
+    block-size: var(--cc-space-12);
+  }
+
+  /* Forced colours flatten every token to a system colour: keep the chip's own paint so it still shows the token. */
+  @media (forced-colors: active) {
+    .color-swatch {
+      forced-color-adjust: none;
+    }
+  }
+}

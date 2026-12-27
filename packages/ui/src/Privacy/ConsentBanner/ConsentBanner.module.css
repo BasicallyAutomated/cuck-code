@@ -1,0 +1,76 @@
+/*
+ * ConsentBanner: a raised panel. Docked, it floats at the window's bottom edge on the sticky layer (dialogs and
+ * popovers still cover it), clear of the safe areas and, while bottom tabs show, above them. The transparent
+ * hairline outlines it in forced colors. Tokens only, logical properties, the library's layer.
+ */
+@layer components {
+  .consent-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--cc-space-4);
+    box-sizing: border-box;
+    padding: var(--cc-space-5);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-lg);
+  }
+
+  .docked {
+    position: fixed;
+    z-index: var(--cc-z-sticky);
+    inset-block-end: calc(var(--cc-space-4) + env(safe-area-inset-bottom));
+    inset-inline: calc(var(--cc-space-4) + env(safe-area-inset-left))
+      calc(var(--cc-space-4) + env(safe-area-inset-right));
+    max-block-size: calc(100dvh - var(--cc-space-8));
+    margin-inline: auto;
+    max-inline-size: var(--cc-layout-content-max-width);
+    overflow-y: auto;
+  }
+
+  :global(:root:has([data-ui='nav-item'][data-placement='tabs'])) .docked {
+    inset-block-end: calc(var(--cc-space-4) + var(--cc-layout-bottom-tabs-height) + env(safe-area-inset-bottom));
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 var(--cc-layout-sidebar-width);
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--cc-font-size-lg);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .notice {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .description {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .links {
+    font-size: var(--cc-font-size-sm);
+  }
+
+  .actions {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
+}

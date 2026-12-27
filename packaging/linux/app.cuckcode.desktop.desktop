@@ -1,0 +1,11 @@
+# GENERATED from brand/brand.config.ts — do not edit. Change the brand file, then run `pnpm brand:sync`.
+# Mirrors usr/share/applications/Cuck Code.desktop as written by tauri-bundler.
+[Desktop Entry]
+Type=Application
+Name=Cuck Code
+Comment=An open-source coding harness: watch AI write your code.
+Exec=cuck-code
+Icon=cuck-code
+StartupWMClass=cuck-code
+Categories=Development;
+Terminal=false

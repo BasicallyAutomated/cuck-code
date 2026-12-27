@@ -1,0 +1,31 @@
+/* PromptComposer: a raised panel; the options and the button share the bottom row and wrap when narrow. */
+@layer components {
+  .composer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: var(--cc-space-4);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-panel);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3);
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+
+  .options {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3);
+    align-items: flex-end;
+  }
+}

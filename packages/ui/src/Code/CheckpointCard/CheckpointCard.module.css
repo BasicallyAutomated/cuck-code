@@ -1,0 +1,21 @@
+/* CheckpointCard: the checkpoint's files as a plain list of paths in the mono face. */
+@layer components {
+  .files {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .file {
+    min-inline-size: 0;
+    color: var(--cc-color-fg-muted);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xs);
+    font-variant-ligatures: none;
+    line-height: var(--cc-line-height-xs);
+    overflow-wrap: anywhere;
+  }
+}

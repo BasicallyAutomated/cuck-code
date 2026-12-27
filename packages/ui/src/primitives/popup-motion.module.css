@@ -1,0 +1,19 @@
+/*
+ * Popup enter/exit motion, defined once for every popup so the enter scale and the exit curve cannot drift
+ * between components. Durations, the enter curve and what else moves stay with each component.
+ *  - `.scale`: popups that grow from their anchor or from the viewport centre (menus, popovers, tooltips,
+ *    centered dialogs) start and end slightly scaled down and transparent;
+ *  - `.exit`: every popup, backdrop, drawer and toast leaves on the brand's exit curve (--cc-easing-exit). Two
+ *    compounds, so it outranks the component's own `transition-timing-function` whatever the stylesheet order.
+ */
+@layer components {
+  .scale[data-starting-style],
+  .scale[data-ending-style] {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  .exit[data-ending-style] {
+    transition-timing-function: var(--cc-easing-exit);
+  }
+}

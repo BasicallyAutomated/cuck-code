@@ -1,0 +1,49 @@
+/*
+ * ChangelogEntry: the version and its dot on one line, the date beside them where it fits (under them where it does
+ * not), then the picture and the highlights as plain bulleted lists in the body ink.
+ */
+@layer components {
+  .changelog-entry {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+  }
+
+  .date {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding-inline-start: var(--cc-space-5);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .item {
+    overflow-wrap: anywhere;
+  }
+}

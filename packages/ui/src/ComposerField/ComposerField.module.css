@@ -1,0 +1,105 @@
+/*
+ * The composer's field: raised fill, hairline (decorative) edge and the floating-panel shadow, the text at the
+ * inline start and the controls inside at the inline end. `data-multiline` (set by the component once the text
+ * spans more than one line) turns it into a panel-cornered card with the controls by the last line. Paddings are the
+ * same in both shapes, so the switch never changes the text's width. The text column keeps at least 20ch beside
+ * the controls; where it cannot (a phone at 200% text), the controls wrap onto a row of their own at the end, and
+ * the component marks that as multi-line too.
+ *
+ * The focus indicator is the shell's: while the text has focus (the bare text draws none; the controls inside
+ * ring themselves) the hairline edge firms up into an inset borderStrong ring that follows the field's corners
+ * (>= 3:1 against the field and against the resting hairline). It is quieter than the offset ember ring other
+ * controls show, because a text field in the composer has focus nearly all the time — through mouse focus and
+ * after every send — and an ember halo would be the loudest thing on screen. Positioned, so the visually hidden
+ * label stays inside it. Forced colors drop the shadow and paint the hairline edge and ring in system colors:
+ * the field still has an outline, and focus still shows.
+ */
+@layer components {
+  .shell {
+    display: flex;
+    position: relative;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-5) var(--cc-space-2);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-field);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+  }
+
+  /* A leading control (Add) takes the start padding's place, so the text starts where it would have. */
+  .shell[data-leading] {
+    padding-inline-start: var(--cc-space-2);
+  }
+
+  .leading {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+
+  .shell[data-multiline] {
+    align-items: flex-end;
+    border-radius: var(--cc-radius-panel);
+  }
+
+  .shell:has(.text :focus-visible) {
+    outline: var(--cc-focus-ring-width) solid var(--cc-color-border-strong);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  /*
+   * The accent (2026-12-20): which harness answers the chat, before a word is sent. Its hue on the edge at
+   * rest, and the focus ring (the full ring width) in the same hue while typing, so it never goes back to
+   * grey the moment the field has focus. The hues are the palette's own, legible in both schemes: the burnt orange
+   * of literals, the green and link blue of the chart series.
+   */
+  .shell[data-accent='ember'] {
+    --_accent: var(--cc-color-syntax-literal);
+  }
+
+  .shell[data-accent='moss'] {
+    --_accent: var(--cc-color-chart-3);
+  }
+
+  .shell[data-accent='sky'] {
+    --_accent: var(--cc-color-chart-2);
+  }
+
+  .shell[data-accent] {
+    border-color: var(--_accent);
+  }
+
+  .shell[data-accent]:has(.text :focus-visible) {
+    outline-color: var(--_accent);
+  }
+
+  .shell:has(.text :disabled) {
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .text {
+    flex: 1 1 20ch;
+    min-inline-size: 0;
+  }
+
+  /*
+   * Its auto start margin only matters once wrapped (the text takes the free space otherwise): the end edge. On a
+   * row of its own it may still be wider than the pill (a phone at 200% text with a model picker, attach, voice
+   * and Send): then the controls wrap among themselves, still gathered at the end, instead of spilling out.
+   */
+  .actions {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    align-items: center;
+    justify-content: flex-end;
+    min-inline-size: 0;
+    margin-inline-start: auto;
+  }
+}

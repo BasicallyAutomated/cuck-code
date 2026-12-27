@@ -1,0 +1,152 @@
+/*
+ * Field layout and control visuals for every text input, textarea and select. The focus ring is the shared
+ * one from pressable.module.css; the invalid state pairs a danger border with the referenced error text.
+ * Field text breaks a word that cannot fit its column (like Text and Heading): beside a switch, at 200% text
+ * on a phone, "notifications" is wider than the label column and would otherwise paint over the control.
+ * A switch too wide for its row's room moves under its label (`.inline-end`).
+ */
+@layer components {
+  .field {
+    display: grid;
+    gap: var(--cc-space-1_5);
+    min-inline-size: 0;
+  }
+
+  .label {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .required-mark {
+    margin-inline-start: var(--cc-space-0_5);
+    color: var(--cc-color-danger);
+  }
+
+  .control-slot {
+    display: flex;
+    position: relative;
+    min-inline-size: 0;
+  }
+
+  .description {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .error {
+    margin: 0;
+    color: var(--cc-color-danger);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  /* Checkbox: control first, label beside it; description and error align under the label. */
+  .inline {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--cc-space-2);
+    align-items: center;
+  }
+
+  .inline .control-slot {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .inline .label {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .inline .description,
+  .inline .error {
+    grid-column: 2;
+  }
+
+  /*
+   * Switch: label first, control at the inline end. When the row cannot hold a readable label column beside the
+   * control (200% text in a narrow row: an icon-led settings row on a phone), the control wraps under the label
+   * instead of being squeezed out of its box; description and error take the whole width below.
+   */
+  .inline-end {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--cc-space-4);
+    align-items: center;
+  }
+
+  .inline-end .label {
+    flex: 1 1 calc(var(--cc-space-16) * 2);
+  }
+
+  .inline-end .control-slot {
+    flex: none;
+  }
+
+  .inline-end .description,
+  .inline-end .error {
+    flex-basis: 100%;
+  }
+
+  .control {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-field);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    font-family: inherit;
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+    transition-property: border-color, background-color;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .control::placeholder {
+    color: var(--cc-color-fg-subtle);
+    opacity: 1;
+  }
+
+  .control[aria-invalid='true'] {
+    border-color: var(--cc-color-danger);
+  }
+
+  .control:disabled {
+    border-color: var(--cc-color-border);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  .multiline {
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- iOS draws no resize handle, so `none` is already its behavior */
+    resize: none;
+  }
+
+  /* Native select keeps platform behavior (pickers, typeahead, mobile wheels); only the box is styled. */
+  .select {
+    appearance: none;
+    padding-inline-end: calc(var(--cc-space-3) * 2 + var(--cc-icon-size-sm));
+    cursor: pointer;
+  }
+
+  /* iOS zooms the page into inputs whose text is smaller than 16 px; the large step avoids it on touch. */
+  @media (pointer: coarse) {
+    .control {
+      font-size: var(--cc-font-size-lg);
+      line-height: var(--cc-line-height-lg);
+    }
+  }
+}

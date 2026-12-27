@@ -1,0 +1,45 @@
+#!/bin/sh
+# plan-check [--site <file>] <previousVersion> <version> <planFile>        a runner pre-gate of the self target
+#
+# The plan on the person's card (the runner writes it to <planFile>, 0600) must equal the plan this host derives
+# from the canonical repository (CCSU_REPO) for the build that runs now and <version>, with the same rules the app
+# used (deploy-runner/src/self-plan.ts `checkSelfPlan`, the runner's one check): same added migrations in the same
+# order, the same schemas changed outside them, no post-push step, <version> on CCSU_BRANCH and newer than what runs,
+# no applied migration edited, the request's full commits (request.self) matching. Otherwise the deploy stops here.
+#
+# The build that runs now is read from the running container's image (its org.cuckcode.commit label), never from
+# the request; <previousVersion> may be empty (the runner records it after the pre-gates), and when it is not it must
+# name the same build. A running image with no commit label (a hand build from before self-update) cannot be
+# updated through a card: build and start the first one by hand (bin/build --manual).
+#
+# The plan is derived from root's mirror of the branch (CCSU_MIRROR, synced first), never from the canonical
+# repository's folder, whose config an agent can write (lib/common.sh ccsu_mirror_sync; lib/git-clean).
+set -eu
+CCSU_SCRIPT="plan-check"
+here="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+# shellcheck source=../lib/common.sh
+. "$here/../lib/common.sh"
+ccsu_parse_site "$@"
+shift "$CCSU_SHIFT"
+ccsu_need CCSU_REPO CCSU_MIRROR
+[ $# -eq 3 ] || CCSU_DIE_CODE=2 ccsu_die "usage: plan-check [--site <file>] <previousVersion> <version> <planFile>"
+previous="$1"
+version="$2"
+plan="$3"
+[ -r "$plan" ] || CCSU_DIE_CODE=2 ccsu_die "cannot read the plan file"
+
+container="$(ccsu_compose ps -q "$CCSU_SERVICE" 2>/dev/null | head -n 1 || true)"
+[ -n "$container" ] || ccsu_die "the $CCSU_SERVICE service is not running, so the build it runs is unknown"
+image_id="$(docker inspect -f '{{.Image}}' "$container")"
+from="$(docker image inspect -f '{{index .Config.Labels "org.cuckcode.commit"}}' "$image_id" 2>/dev/null || true)"
+case "$from" in
+  [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*) ;;
+  *) ccsu_die "the running image names no commit (a hand build from before self-update): build and start the first one by hand (bin/build --manual)" ;;
+esac
+if [ -n "$previous" ] && [ "$previous" != "$(ccsu_version_of "$from")" ]; then
+  ccsu_die "the request says the running build is $previous, but $(ccsu_version_of "$from") runs"
+fi
+
+ccsu_mirror_sync "$CCSU_BRANCH"
+exec "$CCSU_NODE" "$here/../lib/plan-check.ts" --from "$from" --version "$version" --plan "$plan" \
+  --repo "$CCSU_MIRROR" --branch "$CCSU_BRANCH"

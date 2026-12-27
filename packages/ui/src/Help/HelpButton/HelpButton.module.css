@@ -1,0 +1,9 @@
+/* HelpButton: the IconButton, positioned so the UnreadDot can sit on its top end corner. */
+@layer components {
+  .help-button {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    inline-size: fit-content;
+  }
+}

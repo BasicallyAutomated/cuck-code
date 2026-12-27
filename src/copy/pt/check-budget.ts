@@ -1,0 +1,93 @@
+/** Portuguese: the `checkBudget` module of the English catalog, translated (same keys; standard naming style). */
+import type { Catalog } from '../en/index.ts';
+import type { Translation } from '../types.ts';
+
+export const checkBudget = {
+  verbatim: '{text}',
+  label: 'Verificações',
+  title: 'Orçamento de verificações',
+  regionLabel: 'As verificações de IA adicionais, quanto cada uma custa aqui e como estão configuradas',
+  errorTitle: 'Não foi possível carregar o orçamento de verificações',
+  empty: {
+    title: 'Ainda nada foi medido',
+    description:
+      'Nenhuma verificação foi executada neste projeto ainda. As opções abaixo valem a partir da primeira tarefa; o custo aparece aqui quando houver verificações executadas.',
+  },
+  scope: {
+    label: 'Aplicar a',
+    project: 'Este projeto',
+    session: 'Esta sessão',
+    workflow: 'Um fluxo de trabalho',
+    workflowPick: 'Fluxo de trabalho',
+    noWorkflows: 'Este projeto ainda não tem fluxos de trabalho.',
+  },
+  preset: {
+    label: 'Predefinição deste projeto',
+    full: 'Completa',
+    balanced: 'Equilibrada',
+    conservative: 'Conservadora',
+    from: {
+      project: 'Definido para este projeto',
+      session: 'Definido para esta sessão',
+      workflow: 'Definido para este fluxo de trabalho',
+      default: 'O padrão',
+      preset: 'Da predefinição',
+    },
+    help: 'Equilibrada é o padrão. Conservadora gasta menos tokens. Nada que um push, uma implantação, o acesso total ou a prova de uma linha exija é ignorado.',
+  },
+  kind: {
+    reviewer: 'Revisor',
+    verifierDepth: 'Profundidade do verificador',
+    mutation: 'Testes de mutação',
+    ladderReview: 'Revisão pelo próximo modelo',
+    planCritic: 'Crítico do plano',
+    research: 'Pesquisa',
+    supervisor: 'Varreduras do supervisor',
+  },
+  switch: {
+    label: '{kind}',
+    on: 'Sempre',
+    auto: 'Conforme o risco',
+    off: 'Desligada',
+  },
+  spend: {
+    title: 'Quanto cada verificação custa aqui',
+    window: 'Nos últimos {days} dias.',
+    cost: '{cost} em {calls} chamadas',
+    perCall: '{cost} por chamada',
+    floor: 'pelo menos {cost}',
+    unpriced: 'Sem preço: {names}',
+    notMeasured: 'Ainda não medida',
+    runs: 'Executada {runs} vezes, encontrou algo {caught} vezes',
+  },
+  suggestions: {
+    title: 'Sugerido desligar',
+    body: '{kind} foi executada {runs} vezes aqui e nunca encontrou nada.',
+    note: 'Continua ligada até você decidir.',
+    accept: 'Desligar',
+    dismiss: 'Manter ligada',
+    failed: 'Não foi possível salvar',
+  },
+  saveFailed: 'Não foi possível alterar o orçamento de verificações',
+  readOnly: 'Você pode ver o orçamento de verificações deste projeto, mas não alterá-lo.',
+  crew: {
+    label: 'Verificações',
+    risk: { low: 'risco baixo', medium: 'risco médio', high: 'risco alto' },
+    runs: 'Executa {kinds}',
+    skips: 'Ignora {kinds}',
+    none: 'nenhuma',
+    required: '{kind} (exigida por {by})',
+    reason: {
+      tripwire: 'toca o alerta {detail}',
+      sensitive_path: 'toca {detail}',
+      many_files: '{detail} arquivos',
+      some_files: '{detail} arquivos',
+      large_change: '{detail} linhas alteradas',
+      earlier_failures: 'falhou {detail} vezes antes',
+      risky_action: 'um {detail}',
+      classifier: 'avaliada: {detail}',
+      small_change: 'uma mudança pequena',
+    },
+    by: { push: 'um push', deploy: 'uma implantação', fullAccess: 'o acesso total', proof: 'a prova da linha' },
+  },
+} as const satisfies Translation<Catalog['checkBudget']>;

@@ -1,0 +1,18 @@
+{
+  "//": "The published ./hub entry (@cuckcode/sdk/hub): JavaScript and declarations in dist/hub, built by `pnpm run build:hub` (prepack). src/hub imports nothing outside itself, which is what lets it build alone.",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "rewriteRelativeImportExtensions": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "src/hub",
+    "outDir": "dist/hub",
+    "lib": ["ES2023", "DOM"],
+    "types": [],
+    "incremental": false
+  },
+  "include": ["src/hub/**/*.ts"],
+  "exclude": ["src/hub/**/*.test.ts"]
+}

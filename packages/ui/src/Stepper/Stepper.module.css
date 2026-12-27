@@ -1,0 +1,154 @@
+/*
+ * Stepper. `--_marker` is the disc's diameter (text-relative, so it grows at 200% text); the connector between
+ * two markers is a hairline drawn by each step towards the next one, in the accent once that step is completed.
+ * Forced colors: the completed disc keeps the system selection pair, like a selected control.
+ */
+@layer components {
+  .stepper {
+    --_marker: calc(var(--cc-icon-size-sm) * 1.75);
+
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    position: relative;
+    min-inline-size: 0;
+  }
+
+  .marker {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--_marker);
+    block-size: var(--_marker);
+    border: var(--cc-focus-ring-width) solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-surface);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .completed .marker {
+    border-color: var(--cc-color-accent);
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .current .marker {
+    border-color: var(--cc-color-accent);
+    color: var(--cc-color-fg);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .label {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .completed .label {
+    color: var(--cc-color-fg);
+  }
+
+  .current .label {
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .description {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /* ── horizontal: equal columns, the marker centred over its label ─────────────────────────── */
+  .horizontal {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--cc-space-2);
+  }
+
+  .horizontal .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--cc-space-2);
+    text-align: center;
+  }
+
+  .horizontal .step:not(:last-child)::after {
+    position: absolute;
+    inset-block-start: calc(var(--_marker) / 2);
+    inset-inline-start: calc(50% + var(--_marker) / 2 + var(--cc-space-1));
+    inline-size: calc(100% - var(--_marker));
+    border-block-start: thin solid var(--cc-color-border-strong);
+    content: '';
+  }
+
+  /* ── vertical: marker beside its text, the connector running down to the next marker ─────────── */
+  .vertical {
+    gap: 0;
+  }
+
+  .vertical .step {
+    display: flex;
+    gap: var(--cc-space-3);
+    padding-block-end: var(--cc-space-5);
+  }
+
+  .vertical .step:last-child {
+    padding-block-end: 0;
+  }
+
+  .vertical .text {
+    padding-block-start: calc((var(--_marker) - var(--cc-line-height-sm)) / 2);
+  }
+
+  .vertical .step:not(:last-child)::after {
+    position: absolute;
+    inset-block: calc(var(--_marker) + var(--cc-space-1)) var(--cc-space-1);
+    inset-inline-start: calc(var(--_marker) / 2);
+    border-inline-start: thin solid var(--cc-color-border-strong);
+    content: '';
+  }
+
+  .completed:not(:last-child)::after {
+    border-color: var(--cc-color-accent);
+  }
+
+  /*
+   * Phones: only the current step's words show; the others keep theirs for screen readers (the visually-hidden
+   * recipe of primitives/visually-hidden.module.css, applied by layout).
+   */
+  :global([data-layout='compact']) .horizontal .step:not(.current) .text {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    overflow: hidden;
+    inline-size: 1em;
+    block-size: 1em;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  @media (forced-colors: active) {
+    .completed .marker {
+      forced-color-adjust: none;
+    }
+  }
+}

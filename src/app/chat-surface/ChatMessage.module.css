@@ -1,0 +1,18 @@
+/* A chat row (./ChatMessage.tsx). */
+@layer features {
+  /*
+   * A message that just arrived glides in (MessageFrame's `entrance`): its row clips the rise, so it never adds
+   * scrollable overflow under a view pinned to the bottom (as the Chat tab's article does).
+   */
+  .glide {
+    overflow: clip;
+  }
+
+  /* A message a deep link named (the Chat tab's `?message=`): marked until another link names another. */
+  .linked {
+    border-radius: var(--radius-container);
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--focus-ring-offset);
+    background-color: var(--color-accent-subtle);
+  }
+}

@@ -1,0 +1,57 @@
+/* WeekStrip: a row of day pills that scrolls sideways when the days do not fit (narrow phones, 200% text). */
+@layer components {
+  .scroller {
+    min-inline-size: 0;
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+  }
+
+  .week-strip {
+    display: flex;
+    gap: var(--cc-space-1);
+    inline-size: max-content;
+    min-inline-size: 100%;
+    padding-block: var(--cc-space-1);
+  }
+
+  .day {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 3rem;
+    padding-block: var(--cc-space-1_5);
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+  }
+
+  .weekday {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .number {
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .day[data-today] .number {
+    text-decoration: underline;
+    text-decoration-thickness: var(--cc-space-0_5);
+    text-underline-offset: var(--cc-space-1);
+    text-decoration-color: var(--cc-color-accent);
+  }
+
+  .mark {
+    inline-size: var(--cc-space-1_5);
+    block-size: var(--cc-space-1_5);
+    border-radius: var(--cc-radius-full);
+  }
+
+  .mark[data-marked] {
+    background-color: var(--cc-color-fg-muted);
+  }
+}

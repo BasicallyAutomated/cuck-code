@@ -1,0 +1,137 @@
+/*
+ * TestResults and TestSummaryLine. With suites the component fills its box (the tree takes the rest); with failures
+ * alone it is as tall as its list. Status icons carry the tone; the words (visible or visually hidden) carry the
+ * meaning.
+ */
+@layer components {
+  .test-results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .fill {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .tree {
+    flex: 1;
+    min-block-size: 0;
+  }
+
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-1) var(--cc-space-3);
+    margin: 0;
+    padding: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    list-style: none;
+  }
+
+  .fact {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+  }
+
+  .duration {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fact-icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .success {
+    color: var(--cc-color-success);
+  }
+
+  .danger {
+    color: var(--cc-color-danger);
+  }
+
+  .neutral {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .case-mark {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .row {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .name {
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--cc-color-fg);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .muted {
+    flex: none;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .failure-message {
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--cc-color-danger);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .failures {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .failure {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .failure-head {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /* In the failure list the whole message shows, wrapped (it is short: the part carries a summary). */
+  .failure > .failure-message {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+}

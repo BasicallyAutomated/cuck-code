@@ -1,0 +1,98 @@
+/*
+ * MediaTransport: no box of its own (display: contents); the player's row lays out its parts. The slider grows, the
+ * waveform's bars are borders (forced colors still draw them) with the played part in the accent ink, the thumb is a
+ * ring the focus ring wraps when the slider has keyboard focus.
+ */
+@layer components {
+  .transport {
+    display: contents;
+  }
+
+  .slider {
+    flex: 1 1 calc(var(--cc-space-16) * 2);
+    min-inline-size: var(--cc-space-16);
+  }
+
+  .control {
+    display: flex;
+    align-items: center;
+    block-size: var(--cc-space-8);
+    touch-action: none;
+  }
+
+  .track {
+    position: relative;
+    inline-size: 100%;
+    block-size: var(--cc-space-1);
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-border-strong);
+  }
+
+  .waveform {
+    block-size: var(--cc-space-6);
+    background-color: transparent;
+  }
+
+  .indicator {
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-accent);
+  }
+
+  .peaks {
+    display: flex;
+    gap: var(--cc-space-0_5);
+    align-items: center;
+    justify-content: space-between;
+    block-size: 100%;
+  }
+
+  .peak {
+    --_peak: 1;
+
+    flex: 1 1 0;
+    box-sizing: border-box;
+    max-inline-size: var(--cc-space-1);
+    block-size: calc(var(--_peak) * 100%);
+    border-inline-start: var(--cc-space-0_5) solid var(--cc-color-fg-subtle);
+    border-radius: var(--cc-radius-pill);
+  }
+
+  .played {
+    border-color: var(--cc-color-accent);
+  }
+
+  .thumb {
+    box-sizing: border-box;
+    inline-size: var(--cc-space-3);
+    block-size: var(--cc-space-3);
+    border: var(--cc-space-0_5) solid var(--cc-color-accent);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  .thumb:has(:focus-visible) {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  .time {
+    flex: none;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .rate {
+    flex: none;
+    min-inline-size: var(--cc-space-10);
+    min-block-size: var(--cc-space-8);
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-pill);
+    font-size: var(--cc-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+  }
+}

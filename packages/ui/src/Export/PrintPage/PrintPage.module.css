@@ -1,0 +1,52 @@
+/*
+ * PrintPage: the library's print stylesheet for a print view. In print the document switches to the light scheme
+ * while a print page is on it (tokens are light-dark() pairs, so every colour follows: dark ink on white paper),
+ * and the sheet drops its screen framing.
+ */
+@layer components {
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-6);
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--cc-layout-content-max-width);
+    margin-inline: auto;
+    margin-block: var(--cc-space-6);
+    padding: var(--cc-space-8);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-panel);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  :global([data-layout='compact']) .page {
+    margin-block: 0;
+    padding: var(--cc-space-4);
+    border-inline: none;
+    border-radius: var(--cc-radius-none);
+  }
+
+  @media print {
+    :root:has(.page) {
+      color-scheme: light;
+    }
+
+    .page,
+    :global([data-layout='compact']) .page {
+      max-inline-size: none;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: none;
+      box-shadow: none;
+    }
+
+    /* Paper has no hover: a link prints its address after its text. */
+    .page a[href^='http']::after {
+      content: ' (' attr(href) ')';
+      overflow-wrap: anywhere;
+    }
+  }
+}

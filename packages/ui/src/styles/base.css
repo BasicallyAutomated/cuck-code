@@ -1,0 +1,95 @@
+/*
+ * Base (cascade layer `base`): document-level brand defaults — page surface, type, selection — and the
+ * boot-error swap. Theme switching needs nothing here: color tokens are light-dark() values and
+ * html[data-theme] only flips `color-scheme` (generated tokens).
+ */
+@layer base {
+  html {
+    /* The shell owns scrolling: no rubber-band / pull-to-refresh of the whole document. */
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background-color: var(--cc-color-bg);
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-sans);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+
+    /* Body tracking; form controls and Pressable inherit it (reset), headings use the tight step. */
+    letter-spacing: var(--cc-letter-spacing-normal);
+  }
+
+  /*
+   * While the app's frame is drawn (`data-app-frame`, the shell: fixed to the viewport) the document itself never
+   * scrolls, by a drag or a rubber band (2026-11-30): only the regions inside the frame do. A page without the
+   * frame (a boot error, a test harness) scrolls as a document.
+   */
+  :root:has([data-app-frame]),
+  :root:has([data-app-frame]) body {
+    overflow: hidden;
+  }
+
+  /*
+   * Headings use the brand's display face (typography.fonts.display): page and section titles, dialog titles,
+   * headings inside messages. Sizes, weights and tracking stay with the component that renders them.
+   */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--cc-font-display);
+  }
+
+  /*
+   * Code-like elements use the brand's mono stack. The UA stylesheet gives them `font-family: monospace`
+   * directly, which beats anything they would inherit (a CodeBlock's <pre>), so a rebrand of
+   * typography.fonts.mono would otherwise never reach code bodies. Library classes (CodeBlock, inline code,
+   * Kbd) sit in the components layer and still set their own faces.
+   */
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--cc-font-mono);
+  }
+
+  /*
+   * Programmatic focus targets (the shell's <main> for route focus and focus rescue, list-end markers marked
+   * `data-focus-target`): no ring for a pointer-driven or scripted focus, the brand ring once the user is on
+   * the keyboard — never the UA's default outline. Inset, because these fill their container. Scoped to these
+   * elements on purpose: Base UI popups also take tabindex=-1 and style their own focus.
+   */
+  :where(main, [data-focus-target])[tabindex='-1']:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  :where(main, [data-focus-target])[tabindex='-1']:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: var(--cc-color-selection);
+    color: var(--cc-color-fg);
+  }
+
+  /* Portalled popups (dialogs, menus, toasts) stack above the app regardless of z-indexes inside it. */
+  #root {
+    isolation: isolate;
+  }
+
+  /* A failed boot shows the static, catalog-copy boot error (theme-boot / main.tsx) instead of a dead app. */
+  :root[data-boot-error] #root {
+    display: none;
+  }
+
+  /* Reduced motion is one root attribute (theme-boot: the person's choice, else the OS; config/personalize.ts). */
+  :root[data-reduced-motion='true'] {
+    scroll-behavior: auto;
+  }
+}

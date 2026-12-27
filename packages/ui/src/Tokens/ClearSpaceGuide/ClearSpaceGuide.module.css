@@ -1,0 +1,27 @@
+/*
+ * The zone: a quarter of the mark's box (BrandMark's per-size box tokens) on every side, tinted and dashed; the mark
+ * sits on the page colour inside it, so the zone's edge is where nothing may enter.
+ */
+@layer components {
+  .clear-space-guide {
+    --_box: var(--cc-space-8);
+
+    display: inline-flex;
+    padding: calc(var(--_box) / 4);
+    border: thin dashed var(--cc-color-border-strong);
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  .sm {
+    --_box: var(--cc-icon-size-lg);
+  }
+
+  .lg {
+    --_box: var(--cc-space-12);
+  }
+
+  .mark {
+    display: inline-flex;
+    background-color: var(--cc-color-bg);
+  }
+}

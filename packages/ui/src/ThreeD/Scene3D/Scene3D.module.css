@@ -1,0 +1,84 @@
+/*
+ * Scene3D: the toolbar, then the stage — a sunken box of a fixed shape (aspect-ratio, so nothing shifts while the
+ * engine loads) holding the canvas surface, with the overlay (progress, a notice) laid over it in the same cell.
+ * The canvas paints its own background from the same token (--cc-color-surface-sunken), so the box and the scene meet
+ * without a seam.
+ */
+@layer components {
+  .frame {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .frame[data-size='fill'] {
+    block-size: 100%;
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    min-inline-size: 0;
+    min-block-size: 12rem;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .stage[data-size='sm'] {
+    aspect-ratio: 16 / 9;
+  }
+
+  .stage[data-size='lg'] {
+    aspect-ratio: 1;
+  }
+
+  .stage[data-size='fill'] {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+  }
+
+  .stage > * {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .surface {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    cursor: grab;
+  }
+
+  .surface:active {
+    cursor: grabbing;
+  }
+
+  /* A lost context: the canvas stays (so the browser can restore it) but is out of sight, focus and the a11y tree. */
+  .paused {
+    visibility: hidden;
+  }
+
+  .overlay {
+    display: grid;
+    place-items: center;
+    padding: var(--cc-space-4);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .overlay > * {
+    inline-size: 100%;
+    max-inline-size: 24rem;
+  }
+
+  .placeholder {
+    display: grid;
+    align-content: center;
+    padding: var(--cc-space-4);
+  }
+}

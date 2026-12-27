@@ -1,0 +1,96 @@
+/*
+ * Popout's surface (and Popover's, which is the `popover` preset): a raised panel on the popover layer, anchored
+ * by Base UI's positioner, enter/exit from popup-motion. Header (title, header slot, pin, Close), body, footer,
+ * actions. The popup scrolls as a whole (not an inner body): it always holds its focusable controls, so a keyboard
+ * user can reach and scroll it (axe scrollable-region-focusable).
+ */
+@layer components {
+  .positioner {
+    z-index: var(--cc-z-popover);
+  }
+
+  .popup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: min(var(--cc-layout-sidebar-width), var(--available-width));
+    max-block-size: var(--available-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--cc-space-3);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .popup:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  /* Fixed widths, never wider than the room beside the anchor. */
+  .sm {
+    inline-size: min(var(--cc-layout-sidebar-width), var(--available-width));
+  }
+
+  .md {
+    inline-size: min(calc(var(--cc-layout-sidebar-width) * 1.5), var(--available-width));
+    max-inline-size: min(calc(var(--cc-layout-sidebar-width) * 1.5), var(--available-width));
+  }
+
+  .lg {
+    inline-size: min(calc(var(--cc-layout-sidebar-width) * 2), var(--available-width));
+    max-inline-size: min(calc(var(--cc-layout-sidebar-width) * 2), var(--available-width));
+  }
+
+  /* The title (or the header slot) takes the free room, so what follows sits at the end; a lone Close stays at the
+     start, as it always has. */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+  }
+
+  /* The header slot (a feature's controls beside the title) grows; the trailing buttons keep their size. */
+  .header-slot {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .title {
+    margin: 0;
+    margin-inline-end: auto;
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .body {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .footer {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--cc-space-2);
+  }
+}

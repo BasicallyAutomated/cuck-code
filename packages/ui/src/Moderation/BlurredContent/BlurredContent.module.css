@@ -1,0 +1,78 @@
+/* BlurredContent: the content laid out under a blur, a raised card over its middle; tokens only. */
+@layer components {
+  .blurred {
+    position: relative;
+    display: grid;
+    min-inline-size: 0;
+    min-block-size: calc(var(--cc-layout-min-row) * 4);
+  }
+
+  .shown {
+    gap: var(--cc-space-1);
+    min-block-size: 0;
+  }
+
+  .bar {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .content {
+    min-inline-size: 0;
+  }
+
+  .blurred:not(.shown) > .content {
+    overflow: hidden;
+    max-block-size: calc(var(--cc-layout-min-row) * 6);
+
+    /* Text dissolves into a soft haze (a text-shadow with no text ink); media are faded out of sight. */
+    color: transparent;
+    text-shadow: 0 0 var(--cc-space-2) var(--cc-color-fg-muted);
+    user-select: none;
+    pointer-events: none;
+
+    /* Without the blur (forced colours drop it), nothing of the content may show through. */
+    @media (forced-colors: active) {
+      visibility: hidden;
+    }
+
+    /* Inked descendants (links, code, marks) haze too; pictures and players fade out entirely. */
+    & * {
+      color: transparent;
+      border-color: transparent;
+      background-color: transparent;
+    }
+
+    & :is(img, video, canvas, svg, picture) {
+      opacity: 0;
+    }
+  }
+
+  .cover {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: var(--cc-space-2);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    align-items: center;
+    max-inline-size: 100%;
+    padding: var(--cc-space-3) var(--cc-space-4);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-sm);
+    color: var(--cc-color-fg);
+    text-align: center;
+  }
+
+  .icon {
+    display: inline-flex;
+    color: var(--cc-color-warning);
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "bug",
+  "split": "held-out",
+  "title": "worker install --trust takes a key that starts with a dash",
+  "request": "`cuck worker install|update <release> --trust <key>` (packages/cli/src/worker/command.ts, `workerMain`) refuses a release key that starts with `-`: node's parseArgs says \"Option '--trust' argument is ambiguous\". A release key is base64url, so one key in 64 starts with a dash, and a person pasting such a key is refused. Fix it: export a function `attachTrustKey(argv: readonly string[]): string[]` from that file that rewrites `--trust <value>` into `--trust=<value>` (leaving every other argument, and an already attached `--trust=<value>`, as they are), and have `workerMain` parse its arguments through it. Add a test.",
+  "parentCommit": "cfd6db14b4e449d14a2d3fbda004cfa15625f804",
+  "referenceCommit": "635df12a401ce6564060166fe6bfbba5a5369d75",
+  "judge": {
+    "command": "./node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={junit} packages/cli/src/worker/release-command.test.ts",
+    "timeoutMs": 600000,
+    "paths": ["packages/cli/src/worker/release-command.test.ts"]
+  },
+  "setup": {
+    "command": "NPM_CONFIG_USERCONFIG=/mnt/data/cc-verdaccio/lead.npmrc pnpm install --frozen-lockfile --prefer-offline --ignore-scripts >/dev/null 2>&1",
+    "timeoutMs": 900000
+  },
+  "typecheck": null,
+  "differential": null,
+  "sessions": [],
+  "reference": {
+    "files": ["packages/cli/src/worker/command.ts", "packages/cli/src/worker/release-command.test.ts"],
+    "changedLines": 19
+  },
+  "mutants": [],
+  "admitted": {
+    "at": "2026-11-24T01:13:05.572Z",
+    "reference": "passed: 2 of 2 cases passed",
+    "parent": "failed: 1 of 2 cases passed"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@cuckcode/model-routing",
+  "version": "0.1.0-w4.1",
+  "license": "Apache-2.0",
+  "description": "Model tiers, roles, ordered chains, account pools and rollover decisions as pure types and logic (no I/O), shared by the app and AutoHUB's AI Manager.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node ../../node_modules/typescript/bin/tsc -p tsconfig.build.json && node ../fix-dts-extensions.mjs",
+    "prepack": "pnpm run build"
+  },
+  "publishConfig": {
+    "registry": "http://localhost:4873/",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  }
+}

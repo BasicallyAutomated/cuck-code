@@ -1,0 +1,7 @@
+@layer components {
+  .external-mark {
+    display: inline-flex;
+    margin-inline-start: var(--cc-space-0_5);
+    vertical-align: middle;
+  }
+}

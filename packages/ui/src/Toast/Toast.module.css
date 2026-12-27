@@ -1,0 +1,116 @@
+/*
+ * Toast stack at the block-end, inline-end corner (safe-area aware). Tone shows as a leading border so it
+ * never depends on color alone in forced colors (border survives; the icon-free text carries the meaning).
+ * The other edges are transparent: the toast floats on its shadow, and forced colors still outline it.
+ * While bottom tabs are on screen (NavItem placement="tabs", a bar of --cc-layout-bottom-tabs-height above
+ * the bottom safe area) the stack sits above them, so a toast never covers primary navigation.
+ */
+@layer components {
+  .viewport {
+    display: flex;
+    position: fixed;
+    flex-direction: column-reverse;
+    gap: var(--cc-space-2);
+    z-index: var(--cc-z-toast);
+    inset-block-end: calc(var(--cc-space-4) + env(safe-area-inset-bottom));
+    inset-inline-end: calc(var(--cc-space-4) + env(safe-area-inset-right));
+    inline-size: min(var(--cc-layout-sidebar-width), calc(100vw - var(--cc-space-8)));
+    outline: 0;
+  }
+
+  .viewport:dir(rtl) {
+    inset-inline-end: calc(var(--cc-space-4) + env(safe-area-inset-left));
+  }
+
+  :global(:root:has([data-ui='nav-item'][data-placement='tabs'])) .viewport {
+    inset-block-end: calc(var(--cc-space-4) + var(--cc-layout-bottom-tabs-height) + env(safe-area-inset-bottom));
+  }
+
+  .toast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--cc-space-2);
+    padding: var(--cc-space-3);
+    border: thin solid transparent;
+    border-inline-start-width: var(--cc-focus-ring-width);
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+    transition-property: opacity, translate;
+    transition-duration: var(--cc-duration-base);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .toast:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  .toast[data-starting-style],
+  .toast[data-ending-style] {
+    opacity: 0;
+    translate: 0 var(--cc-space-4);
+  }
+
+  .neutral {
+    border-inline-start-color: var(--cc-color-border-strong);
+  }
+
+  .accent {
+    border-inline-start-color: var(--cc-color-accent);
+  }
+
+  .danger {
+    border-inline-start-color: var(--cc-color-danger);
+  }
+
+  .success {
+    border-inline-start-color: var(--cc-color-success);
+  }
+
+  .warning {
+    border-inline-start-color: var(--cc-color-warning);
+  }
+
+  .content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .description {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .action {
+    margin-block-start: var(--cc-space-1);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /* The seconds left of a countdown toast (decoration: the description says the window). */
+  .countdown {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-xs);
+  }
+}

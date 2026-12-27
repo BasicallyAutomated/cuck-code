@@ -1,0 +1,37 @@
+/*
+ * GitStatusBadge: git's letter in the mono face, toned; its name is visually hidden text. A fixed inline size keeps
+ * a column of badges aligned. Forced colours: the tone tokens map to system colours; the letter stays readable.
+ */
+@layer components {
+  .git-status-badge {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--cc-icon-size-sm);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .success {
+    color: var(--cc-color-success);
+  }
+
+  .warning {
+    color: var(--cc-color-warning);
+  }
+
+  .danger {
+    color: var(--cc-color-danger);
+  }
+
+  .accent {
+    color: var(--cc-color-accent);
+  }
+
+  .neutral {
+    color: var(--cc-color-fg-muted);
+  }
+}

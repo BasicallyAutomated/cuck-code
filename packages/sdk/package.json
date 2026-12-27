@@ -1,0 +1,36 @@
+{
+  "name": "@cuckcode/sdk",
+  "version": "0.1.0",
+  "description": "Typed client for the app's API: HTTP/SSE/WebSocket and mock transports, token stores, the remote-model/local-tools agent turn, and the hub link's self-contained client (./hub).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts",
+    "./hub": "./src/hub/index.ts"
+  },
+  "files": [
+    "dist/hub",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "http://localhost:4873/",
+    "exports": {
+      "./hub": {
+        "types": "./dist/hub/index.d.ts",
+        "default": "./dist/hub/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build:hub": "node ../../node_modules/typescript/bin/tsc -p tsconfig.hub.json",
+    "prepack": "pnpm run build:hub",
+    "test": "vitest run --root ../.. --project node packages/sdk"
+  }
+}

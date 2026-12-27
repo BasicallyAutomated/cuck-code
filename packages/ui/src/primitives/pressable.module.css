@@ -1,0 +1,419 @@
+/*
+ * The ONE stylesheet for interactive visuals. Every button-like element in the app carries `.pressable` plus
+ * one appearance class, and links, fields and focusable regions reuse the focus-ring classes below, so the
+ * focus ring, hover/active/pressed/selected/disabled states, cursor, touch target and transitions change in
+ * exactly one place. Composites (Button, IconButton, Tabs, …) add geometry only — padding, size, radius,
+ * layout — never colors or states.
+ *
+ * Colors are brand tokens; hover/active fills are the precomputed `--color-*-hover|active` shades. Selected,
+ * current, pressed and checked states pair the fill with a border indicator, so they survive forced colors
+ * (backgrounds become Canvas; the accent token maps to Highlight) and never rely on color alone. Two palettes
+ * draw that indicator inside a rounded shape instead of on a border: `item` rows (rounded selections) carry
+ * a short tick at their inline start (the red thread on a navigation list's current row, the accent on a selected
+ * option), and `nav` (rail and bottom-tab destinations) lights its `.indicator` with the red thread at its inline
+ * start and sets the label in the semibold weight.
+ */
+@layer components {
+  /* Native button reset at zero specificity: a composite's geometry always wins, whatever the stylesheet order. */
+  :where(.pressable) {
+    margin: 0;
+    padding: 0;
+    border: thin solid transparent;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    text-transform: none;
+  }
+
+  .pressable {
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, border-color, color;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  /* Focus ring: shared with LinkBase, FieldBase, ScrollBase and ListboxBase through these classes. */
+  .pressable:focus-visible,
+  .focus-ring:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  /* Inside scrollers and popups an outset ring is clipped by the container edge. */
+  .inset:focus-visible,
+  .focus-ring-inset:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  /*
+   * Touch: every pressable control meets the brand's minimum target (WCAG 2.5.8; 44 px by default). A `control`
+   * (a checkbox box, a switch track, a radio) keeps its drawn size and gets the target as an invisible hit area
+   * around it instead: grown to the target, a switch drew as a 44 px circle and a checkbox as a 44 px box (A2.40,
+   * UI-SPEC CC-23). The hit area is centred on the control (logical insets, so the same in both directions).
+   */
+  @media (pointer: coarse) {
+    /* :where() keeps this at one class, as before: a component's own sizing (the bottom tabs' min-inline-size: 0) wins. */
+    .pressable:where(:not(.control)) {
+      min-block-size: var(--cc-layout-touch-target);
+      min-inline-size: var(--cc-layout-touch-target);
+    }
+
+    .control {
+      position: relative;
+    }
+
+    .control::after {
+      position: absolute;
+      inset-block: min(var(--cc-space-0), calc((100% - var(--cc-layout-touch-target)) / 2));
+      inset-inline: min(var(--cc-space-0), calc((100% - var(--cc-layout-touch-target)) / 2));
+      content: '';
+    }
+  }
+
+  /* ── appearances: resting state ─────────────────────────────────────────────────────────────── */
+  .primary,
+  .composer {
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .danger {
+    background-color: var(--cc-color-danger);
+    color: var(--cc-color-danger-fg);
+  }
+
+  /* A brand glyph's red thread on a filled control takes the control's ink (Icon.module.css › .accent). */
+  .primary [data-thread],
+  .composer [data-thread],
+  .danger [data-thread] {
+    stroke: currentcolor;
+  }
+
+  /*
+   * A flat raised chip with a hairline (decorative) edge, no elevation of its own (shadows are for floating
+   * panels): its label names it, so it needs no 3:1 border.
+   */
+  .secondary {
+    border-color: var(--cc-color-border);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+  }
+
+  .ghost,
+  .item {
+    color: var(--cc-color-fg);
+  }
+
+  /* Positioned: the current/selected tick below is placed inside the row's own rounded box. */
+  .item {
+    position: relative;
+  }
+
+  .tab {
+    border-block-end-width: var(--cc-focus-ring-width);
+    color: var(--cc-color-fg-muted);
+  }
+
+  /*
+   * Rail / bottom-tab destination: icon over a label. States paint the `.indicator` around the icon (the link stays
+   * transparent), so the rail reads as quiet glyphs with one lit, squared box carrying the red thread.
+   */
+  .nav {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .indicator {
+    display: inline-flex;
+    position: relative;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--cc-radius-control);
+    transition-property: background-color, color;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .segment {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .control {
+    border-color: var(--cc-color-border-strong);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .bare {
+    color: inherit;
+  }
+
+  /* Destructive ink wins over every palette's resting and hover ink (but not over disabled). */
+  .pressable.destructive:not(:disabled, [aria-disabled='true']),
+  .pressable.destructive:hover:not(:disabled, [aria-disabled='true']) {
+    color: var(--cc-color-danger);
+  }
+
+  /* ── toggled / selected / current / checked ─────────────────────────────────────────────────── */
+  .ghost[aria-pressed='true'],
+  .secondary[aria-pressed='true'] {
+    border-color: var(--cc-color-accent);
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  .segment:is([aria-pressed='true'], [aria-checked='true']) {
+    border-color: var(--cc-color-border-strong);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  .item[aria-current='page'],
+  .item[aria-selected='true'] {
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  /*
+   * The non-color indicator of a current/selected row: a tick (>= 3:1 like any indicator) centred on the inline
+   * start. A navigation list's current row (aria-current) takes the red thread (`motif`), as the rail does; a
+   * selected option keeps the accent. Rows whose content carries its own non-color cue (`data-cue="content"`, e.g. a
+   * semibold title) draw none.
+   */
+  .item:is([aria-current='page'], [aria-selected='true']):not([data-cue='content'])::before {
+    position: absolute;
+    inset-block: 30%;
+    inset-inline-start: var(--cc-space-1_5);
+    inline-size: var(--cc-focus-ring-width);
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-accent);
+    content: '';
+  }
+
+  .item[aria-current='page']:not([data-cue='content'])::before {
+    background-color: var(--cc-color-motif);
+  }
+
+  .tab[aria-selected='true'],
+  .tab[aria-current='page'] {
+    border-block-end-color: var(--cc-color-accent);
+    color: var(--cc-color-fg);
+  }
+
+  .nav:is([aria-current='page'], [aria-current='true']) {
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .nav:is([aria-current='page'], [aria-current='true']) .indicator {
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  /* The red thread: a bar down the lit box's inline start (AutoHUB's active-navigation mark). */
+  .nav:is([aria-current='page'], [aria-current='true']) .indicator::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--cc-space-1);
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+    background-color: var(--cc-color-motif);
+    content: '';
+  }
+
+  .control:is([aria-checked='true'], [aria-checked='mixed']) {
+    border-color: var(--cc-color-accent);
+    background-color: var(--cc-color-accent);
+  }
+
+  .control[aria-invalid='true'] {
+    border-color: var(--cc-color-danger);
+  }
+
+  /*
+   * Forced colors (Windows contrast themes, Firefox "override colors"): fills become Canvas and the UA repaints
+   * borders and link text, so a subtle selected fill or border indicator would vanish. Selected, current and
+   * pressed controls opt out of the repaint and use the system selection pair instead — the accent tokens map
+   * to Highlight / HighlightText in this mode (generated tokens).
+   */
+  @media (forced-colors: active) {
+    /*
+     * Filled palettes drop their fill: the UA paints a Canvas backplate behind text, so accent-fg
+     * (HighlightText) or danger-fg (Canvas) ink on it would vanish. They read as system buttons instead
+     * (ButtonText on ButtonFace with a visible border); hover/active and disabled rules below still apply.
+     */
+    .primary,
+    .composer,
+    .danger {
+      border-color: var(--cc-color-fg);
+      background-color: var(--cc-color-bg);
+      color: var(--cc-color-fg);
+    }
+
+    .item[aria-current='page'],
+    .item[aria-selected='true'],
+    .tab[aria-selected='true'],
+    .tab[aria-current='page'],
+    .segment:is([aria-pressed='true'], [aria-checked='true']),
+    .ghost[aria-pressed='true'],
+    .secondary[aria-pressed='true'],
+    .nav:is([aria-current='page'], [aria-current='true']) .indicator {
+      border-color: var(--cc-color-accent);
+      background-color: var(--cc-color-accent);
+      color: var(--cc-color-accent-fg);
+      forced-color-adjust: none;
+    }
+
+    /* The opt-out is inherited: everything inside a selected control (muted captions, icons) uses its ink. */
+    .item[aria-current='page'] *,
+    .item[aria-selected='true'] *,
+    .tab[aria-selected='true'] *,
+    .tab[aria-current='page'] *,
+    .segment:is([aria-pressed='true'], [aria-checked='true']) *,
+    .ghost[aria-pressed='true'] *,
+    .secondary[aria-pressed='true'] *,
+    .nav:is([aria-current='page'], [aria-current='true']) .indicator * {
+      color: inherit;
+    }
+  }
+
+  /*
+   * ── disabled: muted ink, no accent ─────────────────────────────────────────────────────────────
+   * Deliberately AFTER every resting and toggled/selected/current/checked rule above (forced colors
+   * included): those have the same specificity as `.pressable:disabled`, so source order is what makes a
+   * disabled control lose its enabled ink. Filled palettes lose their fill; toggled, selected and current
+   * controls keep a neutral version of their indicator, so "on but unavailable" still reads as on.
+   */
+  .pressable:disabled,
+  .pressable[aria-disabled='true'] {
+    color: var(--cc-color-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  /*
+   * The disabled fill of a filled or outlined control (buttons, checkbox boxes, switch tracks): the raised surface
+   * one step toward the ink (its pressed shade), in EITHER scheme. The sunken sky it was steps toward black, which
+   * greys a light control but made a dark one a near-black well under light ink that read as enabled (7.9:1 with
+   * this brand). Subtle ink on this fill keeps the app's body contrast in both schemes (5.6:1 light, 5.9:1 dark
+   * with this brand), about a third of an enabled label's.
+   */
+  .primary:disabled,
+  .primary[aria-disabled='true'],
+  .danger:disabled,
+  .danger[aria-disabled='true'],
+  .secondary:disabled,
+  .secondary[aria-disabled='true'],
+  .control:disabled,
+  .control[aria-disabled='true'] {
+    border-color: var(--cc-color-border);
+    background-color: var(--cc-color-surface-raised-active);
+  }
+
+  /* A toggle pressed (or a segment chosen) while unavailable keeps a neutral "on", the sunken well, apart from off. */
+  :is(.ghost[aria-pressed='true'], .segment:is([aria-pressed='true'], [aria-checked='true'])):is(
+    :disabled,
+    [aria-disabled='true']
+  ) {
+    border-color: var(--cc-color-border);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  /*
+   * The composer's disc stays the brand's even while it cannot send (an empty field is the composer's resting
+   * state): the soft accent fill with the glyph in the accent itself (>= 3:1 against that fill and the field), so
+   * the first screen shows where Send is without a grey, broken-looking control. The muted fill is the cue that it
+   * is not available yet, with aria-disabled and the not-allowed cursor.
+   */
+  .composer:disabled,
+  .composer[aria-disabled='true'] {
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-accent);
+  }
+
+  .item:is([aria-current='page'], [aria-selected='true']):is(:disabled, [aria-disabled='true']) {
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .item:is([aria-current='page'], [aria-selected='true']):is(:disabled, [aria-disabled='true'])::before {
+    background-color: var(--cc-color-border-strong);
+  }
+
+  .tab:is([aria-selected='true'], [aria-current='page']):is(:disabled, [aria-disabled='true']) {
+    border-block-end-color: var(--cc-color-border-strong);
+  }
+
+  .nav:is([aria-current='page'], [aria-current='true']):is(:disabled, [aria-disabled='true']) .indicator {
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  /* ── hover (real hover only: touch would leave the state stuck after a tap) ─────────────────── */
+  @media (hover: hover) {
+    .primary:hover:not(:disabled, [aria-disabled='true']),
+    .composer:hover:not(:disabled, [aria-disabled='true']) {
+      background-color: var(--cc-color-accent-hover);
+    }
+
+    .danger:hover:not(:disabled, [aria-disabled='true']) {
+      background-color: var(--cc-color-danger-hover);
+    }
+
+    .secondary:hover:not(:disabled, [aria-disabled='true']),
+    .control:hover:not(:disabled, [aria-disabled='true'], [aria-checked='true'], [aria-checked='mixed']) {
+      background-color: var(--cc-color-surface-raised-hover);
+    }
+
+    .ghost:hover:not(:disabled, [aria-disabled='true']),
+    .item:hover:not(:disabled, [aria-disabled='true']),
+    .tab:hover:not(:disabled, [aria-disabled='true']),
+    .segment:hover:not(:disabled, [aria-disabled='true']) {
+      background-color: var(--cc-color-surface-hover);
+      color: var(--cc-color-fg);
+    }
+
+    /* Rail and tab bar sit on the sunken sky: its own hover shade lifts the pill there. */
+    .nav:hover:not(:disabled, [aria-disabled='true']) {
+      color: var(--cc-color-fg);
+    }
+
+    .nav:hover:not(:disabled, [aria-disabled='true'], [aria-current='page'], [aria-current='true']) .indicator {
+      background-color: var(--cc-color-surface-sunken-hover);
+    }
+  }
+
+  /* Keyboard highlight inside Base UI menus (focus follows the highlight there). */
+  .item[data-highlighted] {
+    background-color: var(--cc-color-surface-hover);
+  }
+
+  /* ── active (while pressed) ─────────────────────────────────────────────────────────────────── */
+  .primary:active:not(:disabled, [aria-disabled='true']),
+  .composer:active:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--cc-color-accent-active);
+  }
+
+  .danger:active:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--cc-color-danger-active);
+  }
+
+  .secondary:active:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--cc-color-surface-raised-active);
+  }
+
+  .ghost:active:not(:disabled, [aria-disabled='true']),
+  .item:active:not(:disabled, [aria-disabled='true']),
+  .tab:active:not(:disabled, [aria-disabled='true']),
+  .segment:active:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--cc-color-surface-active);
+  }
+
+  .nav:active:not(:disabled, [aria-disabled='true'], [aria-current='page'], [aria-current='true']) .indicator {
+    background-color: var(--cc-color-surface-sunken-active);
+  }
+}

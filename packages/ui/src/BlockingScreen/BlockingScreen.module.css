@@ -1,0 +1,60 @@
+/* BlockingScreen: tokens only (Stylelint refuses raw values), logical properties, the library's layer. */
+@layer components {
+  .blocking-screen {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding-block: var(--cc-space-10);
+    padding-inline: var(--cc-space-4);
+    background: var(--cc-color-bg);
+    color: var(--cc-color-fg);
+    text-align: center;
+  }
+
+  /* As the window's main: the whole viewport, clear of the safe areas (notch, home indicator). */
+  .screen {
+    min-block-size: 100dvh;
+    padding-block: calc(var(--cc-space-10) + env(safe-area-inset-top, 0))
+      calc(var(--cc-space-10) + env(safe-area-inset-bottom, 0));
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--cc-space-3);
+
+    /* Readable measure, from the brand's layout: half the content column. */
+    max-inline-size: calc(var(--cc-layout-content-max-width) / 2);
+  }
+
+  /* `size="lg"`: three quarters of the content column (a long title, choices with forms); a phone's width anyway. */
+  .lg .body {
+    max-inline-size: calc(var(--cc-layout-content-max-width) * 3 / 4);
+  }
+
+  /* The title's focus on arrival without the keyboard (BlockingScreen.tsx): for screen readers, no ring. */
+  .body [data-quiet-focus]:focus-visible {
+    outline: none;
+  }
+
+  .visual {
+    display: block;
+    margin-block-end: var(--cc-space-2);
+  }
+
+  /* Extra content (a list of documents): the column's full width, read from the start edge. */
+  .extra {
+    align-self: stretch;
+    margin-block-start: var(--cc-space-2);
+    text-align: start;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--cc-space-2);
+    margin-block-start: var(--cc-space-3);
+  }
+}

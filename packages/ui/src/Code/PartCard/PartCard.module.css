@@ -1,0 +1,76 @@
+/*
+ * PartCard: a quiet bordered record in a reply (a hairline on the page's own surface, no lift), like ToolCallCard.
+ * Waiting for the user, its inline-start edge takes the red thread (`motif`) at the width of a schedule event's edge.
+ */
+@layer components {
+  .part-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-2) var(--cc-space-3);
+    padding-inline: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .attention {
+    border-inline-start: var(--cc-space-1) solid var(--cc-color-motif);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .title {
+    display: inline-flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: var(--cc-space-0_5) var(--cc-space-2);
+    align-items: baseline;
+    min-inline-size: 0;
+  }
+
+  .kind {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .subject {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .mono {
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    font-variant-ligatures: none;
+  }
+
+  .status {
+    display: inline-flex;
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+}

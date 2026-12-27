@@ -1,0 +1,17 @@
+/* Visually hidden until it (its button) has keyboard focus; then pinned to the top inline-start corner. */
+@layer features {
+  .skip {
+    position: fixed;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: var(--z-overlay);
+
+    &:not(:focus-within) {
+      overflow: hidden;
+      inline-size: 0.0625rem;
+      block-size: 0.0625rem;
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+  }
+}

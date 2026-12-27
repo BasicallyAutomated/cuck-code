@@ -1,0 +1,14 @@
+**/node_modules
+**/.git
+.git
+.lane
+dist
+**/dist
+src-tauri/target
+**/coverage
+**/test-results
+**/.vite
+**/*.tsbuildinfo
+.env
+.env.*
+!.env.example

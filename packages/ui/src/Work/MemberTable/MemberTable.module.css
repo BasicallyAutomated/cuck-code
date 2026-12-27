@@ -1,0 +1,6 @@
+/* MemberTable: a role Select keeps room for the longest role name and its chevron when the table is narrow. */
+@layer components {
+  .role {
+    min-inline-size: 14ch;
+  }
+}

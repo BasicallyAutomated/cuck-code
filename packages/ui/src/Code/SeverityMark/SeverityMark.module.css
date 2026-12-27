@@ -1,0 +1,36 @@
+/* SeverityMark: the icon carries the tone; the word stays in the text colour so it reads at any tone. */
+@layer components {
+  .severity-mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--cc-space-1);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .label {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .error .icon {
+    color: var(--cc-color-danger);
+  }
+
+  .warning .icon {
+    color: var(--cc-color-warning);
+  }
+
+  .info .icon {
+    color: var(--cc-color-accent);
+  }
+
+  .hint .icon {
+    color: var(--cc-color-fg-muted);
+  }
+}

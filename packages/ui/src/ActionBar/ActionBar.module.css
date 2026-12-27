@@ -1,0 +1,49 @@
+/* ActionBar: buttons in a row that wraps, at the start (default) or the end; the More menu last; `fill` stacks
+   full-width buttons. */
+@layer components {
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .start {
+    justify-content: flex-start;
+  }
+
+  .center {
+    justify-content: center;
+  }
+
+  .end {
+    justify-content: flex-end;
+  }
+
+  /* A link action beside the buttons: text the size of the buttons' words. */
+  .link {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .link.sm {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .link.md {
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .fill {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* The More menu's wrapper (MoreMenu: it finds the loaded trigger in it) takes no box: its button is the flex item. */
+  .more {
+    display: contents;
+  }
+}

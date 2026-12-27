@@ -1,0 +1,28 @@
+/* FeedbackButtons: two small square toggles, then the reason button. States: pressable.module.css. */
+@layer components {
+  .feedback-buttons {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-1);
+  }
+
+  .group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-0_5);
+  }
+
+  .thumb {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--cc-space-1);
+    border-radius: var(--cc-radius-control);
+  }
+
+  .indicator {
+    display: inline-flex;
+  }
+}

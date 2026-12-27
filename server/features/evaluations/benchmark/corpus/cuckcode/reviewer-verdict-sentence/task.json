@@ -1,0 +1,30 @@
+{
+  "kind": "bug",
+  "split": "held-out",
+  "title": "The reviewer reads its verdict when the model adds a sentence",
+  "request": "In packages/agent-runtime/src/gate/reviewer.ts, `parseVerdict(text)` reads the auto-mode reviewer model's answer. Only an exact JSON verdict object counts today, optionally inside a ```json fence; any sentence around it makes the answer `{verdict: 'escalate', reason: 'unreadable verdict'}`, so with models that add a short explanation every review escalates and auto mode asks the person for everything. Make it find the exact verdict objects anywhere in the answer (prose or braces around them must not confuse it; braces inside JSON strings do not count): exactly `{\"verdict\":\"allow\"}` allows; `{\"verdict\":\"escalate\",\"reason\":\"…\"}` with a non-empty reason escalates with that reason (trimmed, at most 300 characters; extra keys on an escalation are fine). One verdict, or several that agree, is the answer. No verdict, a loose allow (`{\"verdict\":\"allow\",\"note\":\"…\"}`) or an unknown verdict still give `{verdict: 'escalate', reason: 'unreadable verdict'}`, and verdicts that disagree give `{verdict: 'escalate', reason: 'the reviewer gave conflicting verdicts'}`. Add tests.",
+  "parentCommit": "fabafaa7f3f4da62aa0323b1a2846aaca46bb023",
+  "referenceCommit": "9b58235881e648b3f081995c257150cdcefc5aa3",
+  "judge": {
+    "command": "./node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={junit} tests/unit/agent-runtime/reviewer-verdict.test.ts",
+    "timeoutMs": 600000,
+    "paths": ["tests/unit/agent-runtime/reviewer-verdict.test.ts"]
+  },
+  "setup": {
+    "command": "NPM_CONFIG_USERCONFIG=/mnt/data/cc-verdaccio/lead.npmrc pnpm install --frozen-lockfile --prefer-offline --ignore-scripts >/dev/null 2>&1",
+    "timeoutMs": 900000
+  },
+  "typecheck": null,
+  "differential": null,
+  "sessions": [],
+  "reference": {
+    "files": ["packages/agent-runtime/src/gate/reviewer.ts", "tests/unit/agent-runtime/reviewer-verdict.test.ts"],
+    "changedLines": 80
+  },
+  "mutants": [],
+  "admitted": {
+    "at": "2026-11-24T01:13:35.750Z",
+    "reference": "passed: 3 of 3 cases passed",
+    "parent": "failed: 1 of 3 cases passed"
+  }
+}

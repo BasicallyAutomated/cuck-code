@@ -1,0 +1,44 @@
+/* PrintHeader: display-face title over a quiet row of facts; a rule under it separates it from the content. */
+@layer components {
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    padding-block-end: var(--cc-space-4);
+    margin-block-end: var(--cc-space-6);
+    border-block-end: thin solid var(--cc-color-border);
+    break-after: avoid;
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+    letter-spacing: var(--cc-letter-spacing-wide);
+    text-transform: uppercase;
+  }
+
+  .title {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-display);
+    font-size: var(--cc-font-size-2xl);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-2xl);
+    overflow-wrap: anywhere;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-4);
+    margin: 0;
+    padding: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    list-style: none;
+  }
+}

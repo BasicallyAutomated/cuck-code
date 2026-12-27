@@ -1,0 +1,34 @@
+/* The Databases tab: its content column (aligned with the page header), project chips and the grid's toolbar. */
+@layer features {
+  .content {
+    padding: var(--space-2) var(--space-4);
+    padding-block-end: calc(var(--space-8) + env(safe-area-inset-bottom, 0));
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      padding-inline: var(--space-6);
+    }
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .picker {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+}

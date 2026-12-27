@@ -1,0 +1,21 @@
+/* CallStage: the tiles take the body's height; the notice keeps its own under them. */
+@layer components {
+  .stage {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-block-size: 0;
+  }
+
+  .tiles {
+    display: flex;
+    flex: 1 1 auto;
+    min-block-size: calc(var(--cc-space-16) * 2);
+  }
+
+  .notice {
+    align-self: center;
+    inline-size: min(100%, var(--cc-layout-content-max-width));
+  }
+}

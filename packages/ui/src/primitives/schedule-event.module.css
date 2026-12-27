@@ -1,0 +1,110 @@
+/*
+ * One event in a schedule view (ScheduleEventButton): a tinted fill and an edge stripe in the event's tone, the ink
+ * stays the regular foreground (the tone decorates; the words carry it). Geometry per shape; the composite places it.
+ */
+@layer components {
+  .event {
+    --_tint: var(--cc-color-surface-sunken);
+    --_edge: var(--cc-color-border-strong);
+
+    display: block;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: none;
+    border-inline-start: var(--cc-space-0_5) solid var(--_edge);
+    border-radius: var(--cc-radius-sm);
+    background-color: var(--_tint);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-align: start;
+  }
+
+  .event[data-tone='accent'] {
+    --_tint: var(--cc-color-accent-subtle);
+    --_edge: var(--cc-color-accent);
+  }
+
+  .event[data-tone='success'] {
+    --_tint: var(--cc-color-success-subtle);
+    --_edge: var(--cc-color-success);
+  }
+
+  .event[data-tone='warning'] {
+    --_tint: var(--cc-color-warning-subtle);
+    --_edge: var(--cc-color-warning);
+  }
+
+  .event[data-tone='danger'] {
+    --_tint: var(--cc-color-danger-subtle);
+    --_edge: var(--cc-color-danger);
+  }
+
+  /* A piece of a longer event: the cut edge is square, and the lane bar loses its stripe there. */
+  .event[data-continues-before] {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    border-inline-start-color: transparent;
+  }
+
+  .event[data-continues-after] {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  /* Padding gives way in a very narrow block (overlapping events at 200% text): the block never overflows. */
+  .block {
+    inline-size: 100%;
+    block-size: 100%;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: min(var(--cc-space-1_5), 10%);
+  }
+
+  .bar,
+  .chip {
+    inline-size: 100%;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-1_5);
+    white-space: nowrap;
+  }
+
+  .bar .content,
+  .chip .content {
+    flex-direction: row;
+    gap: var(--cc-space-1);
+  }
+
+  .row {
+    inline-size: 100%;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border-inline-start-width: var(--cc-space-1);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .row .content {
+    display: grid;
+    grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+    gap: var(--cc-space-0_5) var(--cc-space-4);
+    align-items: baseline;
+
+    :global([data-layout='compact']) & {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .event[data-short] .content {
+    flex-flow: row wrap;
+    column-gap: var(--cc-space-1);
+  }
+}

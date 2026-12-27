@@ -1,0 +1,52 @@
+/*
+ * DropOverlay: the area itself is unstyled; while files are over it, an overlay covers it with the accent edge
+ * (solid, the FileDropzone's dragging look) on a soft accent tint, and the message stays in view near the top of
+ * a tall area. The overlay never takes pointer events, so the drag keeps targeting the area.
+ */
+@layer components {
+  /* Its own stacking context: the overlay (last, positioned) paints above the content without a z-index. */
+  .drop-overlay {
+    position: relative;
+    isolation: isolate;
+    min-inline-size: 0;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    border: var(--cc-focus-ring-width) solid var(--cc-color-accent);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-accent-subtle);
+    pointer-events: none;
+  }
+
+  .message {
+    position: sticky;
+    inset-block-start: var(--cc-space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    align-items: center;
+    align-self: flex-start;
+    margin-block-start: var(--cc-space-10);
+    padding: var(--cc-space-5);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-md);
+    text-align: center;
+  }
+
+  .icon {
+    display: inline-flex;
+    color: var(--cc-color-accent);
+  }
+
+  .label {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-md);
+  }
+}

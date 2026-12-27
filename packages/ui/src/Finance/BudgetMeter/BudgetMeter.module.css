@@ -1,0 +1,41 @@
+/* BudgetMeter: icon, name and figures on one wrapping line, the bar, the level in words under it. */
+@layer components {
+  .budget-meter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1_5);
+    min-inline-size: 0;
+    list-style: none;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .name {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .figures {
+    color: var(--cc-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .actions {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+  }
+
+  .level {
+    display: flex;
+    min-block-size: var(--cc-line-height-xs);
+  }
+}

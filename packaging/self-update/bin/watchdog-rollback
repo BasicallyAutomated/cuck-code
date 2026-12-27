@@ -1,0 +1,122 @@
+#!/bin/sh
+# watchdog-rollback --site <file> [<targetId> <jobId>]
+#
+# The ONE thing the watchdog's ssh key may run on this host: it is installed as that key's forced command
+# (`command="…/watchdog-rollback --site <file>",restrict <key>` in authorized_keys), so the key can do nothing else.
+# The watchdog asks for `<targetId> <jobId>` (SSH_ORIGINAL_COMMAND; on a local run, the two arguments). This script:
+#   1. accepts only this site's target id (CCSU_TARGET_ID) and a job id shaped like a UUID;
+#   2. takes the target lock (CCSU_LOCK), the same one the runner's steps and bin/snapshot take, so a runner that
+#      comes back never acts at the same time;
+#   3. reads the job from the runner's journal (CCSU_JOURNAL, read-only) and applies the runner's own rules:
+#      - nothing that changes what runs was ever started (the runner's `changed()`: place-new, restart, post:*, the
+#        health gate): the live app is still the one from before the job, and `:rollback` may still be an OLDER
+#        deploy's image (tag-rollback runs late), so nothing is retagged or restored. Only a service a cold snapshot
+#        left stopped is started again, on the same image and the same data; that snapshot is then marked stale (its
+#        COMPLETE moved aside), because turns run after it, so a runner that resumes takes a fresh one (exit 4);
+#      - something changed but `tag-rollback` never finished: `:rollback` is not this job's, nothing is changed and a
+#        person decides (exit 3; the runner never starts a change step before tag-rollback, so this is a damaged
+#        journal);
+#      - the job took a snapshot and never reached `deployed`: stop, restore the snapshot (bin/restore), then the
+#        images;
+#      - it took a snapshot and DID reach `deployed`: nothing is changed (exit 3): turns ran on the new version, so
+#        restoring loses their work and rolling the image back alone runs the old code on the new schema; a person
+#        chooses on the status page;
+#      - no snapshot: the images only;
+#   4. retags each repository's `:rollback` as `:latest` (CCSU_IMAGES, or CCSU_IMAGE) and brings the project up.
+# Exit 0: rolled back (or the job was already rolled back). 2: refused input. 3: needs a person. 4: there is nothing to
+# roll back (the job is settled: succeeded, aborted; or it changed nothing that runs). 75: the lock stayed busy.
+set -eu
+CCSU_SCRIPT="watchdog-rollback"
+here="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+# shellcheck source=../lib/common.sh
+. "$here/../lib/common.sh"
+ccsu_parse_site "$@"
+shift "$CCSU_SHIFT"
+ccsu_need CCSU_TARGET_ID CCSU_JOURNAL CCSU_IMAGE
+
+if [ -n "${SSH_ORIGINAL_COMMAND:-}" ]; then
+  # Word-split on purpose: the request is two plain words, anything else is refused below.
+  set -f
+  # shellcheck disable=SC2086
+  set -- $SSH_ORIGINAL_COMMAND
+  set +f
+fi
+[ $# -eq 2 ] || CCSU_DIE_CODE=2 ccsu_die "expected '<targetId> <jobId>'"
+target="$1"
+job="$2"
+case "$target" in
+  [a-z]*) ;;
+  *) CCSU_DIE_CODE=2 ccsu_die "refused: not a target id" ;;
+esac
+case "$target" in *[!a-z0-9-]*) CCSU_DIE_CODE=2 ccsu_die "refused: not a target id" ;; esac
+[ "$target" = "$CCSU_TARGET_ID" ] || CCSU_DIE_CODE=2 ccsu_die "refused: not this host's target"
+case "$job" in
+  ????????-????-????-????-????????????) ;;
+  *) CCSU_DIE_CODE=2 ccsu_die "refused: not a job id" ;;
+esac
+case "$job" in *[!0-9a-f-]*) CCSU_DIE_CODE=2 ccsu_die "refused: not a job id" ;; esac
+
+ccsu_relock "$target" "$job"
+
+facts="$("$CCSU_NODE" "$here/../lib/journal-query.ts" --journal "$CCSU_JOURNAL" --job "$job")" || {
+  CCSU_DIE_CODE=3 ccsu_die "the journal does not answer for job $job: nothing changed, a person decides"
+}
+jtarget="$(printf '%s' "$facts" | sed -n 's/^target=\([^ ]*\) .*/\1/p')"
+status="$(printf '%s' "$facts" | sed -n 's/.* status=\([^ ]*\) .*/\1/p')"
+rule="$(printf '%s' "$facts" | sed -n 's/.* rule=\([a-z]*\) .*/\1/p')"
+tagged="$(printf '%s' "$facts" | sed -n 's/.* tagged=\([01]\) .*/\1/p')"
+snap="$(printf '%s' "$facts" | sed -n 's/.* snapshot=\(.*\)$/\1/p')"
+[ "$jtarget" = "$target" ] || CCSU_DIE_CODE=2 ccsu_die "refused: job $job is not a job of $target"
+case "$status" in
+  succeeded | aborted) CCSU_DIE_CODE=4 ccsu_die "job $job is $status: there is nothing to roll back" ;;
+  rolled_back)
+    ccsu_say "job $job is already rolled back"
+    exit 0
+    ;;
+esac
+
+# The runner's own rule (deploy-runner/src/rollback-rule.ts, read through job-facts): nothing else decides.
+case "$rule" in
+  nothing) CCSU_DIE_CODE=4 ccsu_die "job $job changed nothing that runs: there is nothing to roll back" ;;
+  ask) CCSU_DIE_CODE=3 ccsu_die "job $job could not be undone and reached deployed: nothing changed, a person chooses on the status page" ;;
+  start)
+    # A cold snapshot stopped the service and no image moved: the SAME image comes up again on the same data.
+    running="$(ccsu_compose ps -q --status running "$CCSU_SERVICE" 2>/dev/null | head -n 1 || true)"
+    if [ -z "$running" ]; then
+      if [ -n "$snap" ] && [ -f "$snap/COMPLETE" ]; then
+        mv -- "$snap/COMPLETE" "$snap/STALE-$(date -u +%Y%m%dT%H%M%SZ)"
+        ccsu_say "job $job: its snapshot is marked stale (the service runs again after it)"
+      fi
+      ccsu_compose start "$CCSU_SERVICE"
+      ccsu_say "job $job moved no image: $CCSU_SERVICE was stopped (a cold snapshot) and is started again on the same image"
+    fi
+    CCSU_DIE_CODE=4 ccsu_die "job $job moved no image: there is nothing to roll back"
+    ;;
+  restore | image) ;;
+  *) CCSU_DIE_CODE=3 ccsu_die "the journal's answer for job $job is not understood: nothing changed, a person decides" ;;
+esac
+[ "$tagged" = 1 ] ||
+  CCSU_DIE_CODE=3 ccsu_die "job $job changed what runs but never finished tag-rollback: :rollback is not its previous image, nothing changed, a person decides"
+
+if [ "$rule" = restore ]; then
+  [ -n "$snap" ] || CCSU_DIE_CODE=3 ccsu_die "job $job should restore a snapshot but names none: nothing changed, a person decides"
+  ccsu_say "job $job never reached deployed: restoring its snapshot first"
+  "$here/restore" "$snap"
+fi
+
+images="${CCSU_IMAGES:-$CCSU_IMAGE}"
+ifs="$IFS"
+IFS=:
+set -f
+# shellcheck disable=SC2086 # a ':' list of image repositories
+set -- $images
+set +f
+IFS="$ifs"
+for repo in "$@"; do
+  docker image inspect "$repo:rollback" >/dev/null 2>&1 || ccsu_die "no $repo:rollback image to go back to"
+done
+for repo in "$@"; do
+  docker tag "$repo:rollback" "$repo:latest"
+done
+ccsu_compose up -d --no-build --remove-orphans
+ccsu_say "job $job: $target is back on its :rollback images"

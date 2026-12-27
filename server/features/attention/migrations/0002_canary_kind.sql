@@ -1,0 +1,2 @@
+-- A3.19: a canary trip files an inbox item of its own kind (server/features/project-secrets/canary/trips.ts).
+-- SQLite cannot alter a check constraint: its table is rebuilt with the wider check in 0003_local_canary_kind.sql.

@@ -1,0 +1,259 @@
+/*
+ * The phone's session view: a column as tall as the visual viewport (the keyboard never covers the composer), the
+ * one view filling what the header, the crew bar and the bottom tab bar leave. Every control a thumb uses is at
+ * least a touch target tall; text follows the phone's own size (rem, never px); motion respects reduced motion.
+ */
+@layer components {
+  .phone {
+    --_viewport-block: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    block-size: 100%;
+    min-block-size: 0;
+    color: var(--cc-color-fg);
+  }
+
+  /*
+   * Only while the keyboard is open is the view capped to what the visual viewport shows below its top: capped
+   * always, a short window (or 200% text) whose page scrolls would squeeze the timeline to nothing under the header
+   * and the composer.
+   */
+  .phone[data-keyboard] {
+    max-block-size: var(--_viewport-block);
+  }
+
+  /*
+   * The view bounds what it shows, with a floor: room for a few timeline entries over the composer (18rem, so it
+   * grows with the text size). On a short window or with 200% text the session then grows past its container and
+   * the page scrolls, instead of the composer and the header covering the timeline.
+   */
+  .view {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 18rem;
+    overflow: hidden;
+  }
+
+  /* The views' tab row, under the header: icon and label side by side, the selected one underlined. */
+  .tabs {
+    display: flex;
+    flex: none;
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .tabs[hidden] {
+    display: none;
+  }
+
+  /*
+   * Icon over a short label, each still a full touch target tall. Each starts from its own width and shares what is
+   * left (not equal widths): seven views keep their whole labels on a 360 px phone, the short ones (Chat, Files,
+   * More) giving room to the long ones.
+   */
+  .tab {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+    min-block-size: var(--cc-layout-touch-target);
+    padding-inline: var(--cc-space-0_5);
+    padding-block: var(--cc-space-0_5);
+    border-block-end: var(--cc-space-0_5) solid transparent;
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .tab-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-0_5);
+  }
+
+  .tab-label {
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tab[aria-selected='true'] {
+    border-block-end-color: var(--cc-color-accent);
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .timeline-frame {
+    position: relative;
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 12rem;
+  }
+
+  .entries {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    margin: 0;
+    padding: var(--cc-space-3);
+    list-style: none;
+  }
+
+  .asked {
+    align-self: flex-end;
+    max-inline-size: 85%;
+    margin-inline-start: auto;
+    padding: var(--cc-space-2) var(--cc-space-3);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  .said {
+    padding-block: var(--cc-space-1);
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-block-size: var(--cc-layout-touch-target);
+    padding-inline: var(--cc-space-2);
+    border-inline-start: var(--cc-space-1) solid var(--cc-color-border);
+  }
+
+  .step > :nth-child(2) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .step-status {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--cc-space-1);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .step-status[data-status='done'] {
+    color: var(--cc-color-success);
+  }
+
+  .step-status[data-status='failed'] {
+    color: var(--cc-color-danger);
+  }
+
+  .step-status[data-status='running'] {
+    color: var(--cc-color-accent);
+  }
+
+  .step-status[data-status='waiting'] {
+    color: var(--cc-color-warning);
+  }
+
+  .jump {
+    position: absolute;
+    inset-block-end: var(--cc-space-3);
+    inset-inline: 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .jump > * {
+    pointer-events: auto;
+  }
+
+  .approval {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    padding: var(--cc-space-4);
+    border: thin solid transparent;
+    border-inline-start: var(--cc-space-1) solid var(--cc-color-motif);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface);
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  .approval-head {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+  }
+
+  /* One row of buttons at their natural width, wrapping on a narrow screen (A2.40, UI-SPEC § 7: never a stack). */
+  .approval-actions {
+    display: flex;
+    flex-flow: row wrap;
+    gap: var(--cc-space-2);
+  }
+
+  .approval-actions > * {
+    min-block-size: var(--cc-layout-touch-target);
+  }
+
+  .changes,
+  .one-file {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-block-size: 0;
+    padding: var(--cc-space-2);
+    overflow: auto;
+  }
+
+  .diff-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-2);
+  }
+
+  .diff-bar > :nth-child(2) {
+    flex: 1 1 auto;
+  }
+
+  .diff {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  .terminal {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-block-size: 0;
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .terminal-view {
+    margin: 0;
+    padding: var(--cc-space-2);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .key-bar {
+    display: flex;
+    flex: none;
+    gap: var(--cc-space-1);
+    padding: var(--cc-space-1);
+    overflow-x: auto;
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  .key-bar > * {
+    flex: none;
+    min-block-size: var(--cc-layout-touch-target);
+  }
+}

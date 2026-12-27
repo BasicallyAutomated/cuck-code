@@ -1,0 +1,34 @@
+/* PermissionLabel: the name in the body colour, the sentence and the needs line quieter beneath it. */
+@layer components {
+  .permission-label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+    text-align: start;
+  }
+
+  .name {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .description {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-regular);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .needs {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    align-items: center;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-regular);
+    line-height: var(--cc-line-height-xs);
+  }
+}

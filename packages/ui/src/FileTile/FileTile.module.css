@@ -1,0 +1,157 @@
+/*
+ * FileTile: a raised card (tile) or a quiet row. The open control's hit area is stretched over the whole item
+ * (its ::after), so a click anywhere opens it; the focus ring is drawn around the item. Actions are lifted above
+ * the stretched area so they stay their own targets.
+ */
+@layer components {
+  .file-tile {
+    position: relative;
+    display: grid;
+    min-inline-size: 0;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    transition: background-color var(--cc-duration-fast) var(--cc-easing-standard);
+  }
+
+  .file-tile[data-layout='tile'] {
+    grid-template-areas:
+      'preview preview'
+      'text actions';
+    grid-template-columns: minmax(0, 1fr) auto;
+    overflow: hidden;
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  .file-tile[data-layout='row'] {
+    grid-template-areas: 'preview text actions';
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--cc-space-3);
+    align-items: center;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    background-color: transparent;
+  }
+
+  .file-tile:has(.open:hover) {
+    background-color: var(--cc-color-surface-raised-hover);
+  }
+
+  .file-tile:has(.open:active) {
+    background-color: var(--cc-color-surface-raised-active);
+  }
+
+  .file-tile:has(.open:focus-visible) {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  .preview {
+    display: flex;
+    grid-area: preview;
+    min-inline-size: 0;
+  }
+
+  /* Every tile's preview is the same 4:3 box, whatever is inside (so a grid's rows line up). */
+  .file-tile[data-layout='tile'] .preview {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .file-tile[data-layout='tile'] .preview > * {
+    position: absolute;
+    inset: 0;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .folder {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--cc-radius-control);
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .file-tile[data-layout='tile'] .folder {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 0;
+  }
+
+  .file-tile[data-layout='row'] .folder {
+    inline-size: var(--cc-space-10);
+    block-size: var(--cc-space-10);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    grid-area: text;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .file-tile[data-layout='tile'] .text {
+    padding-block: var(--cc-space-3);
+    padding-inline: var(--cc-space-4) var(--cc-space-1);
+  }
+
+  /* Clipped to the column, so a long name ends in an ellipsis (the stretched area is positioned on the tile, so
+     it is not clipped). */
+  .open {
+    justify-content: flex-start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    padding: 0;
+    text-align: start;
+  }
+
+  /* The ring is the item's (above); the stretched area carries the click. */
+  .file-tile .open:focus-visible {
+    outline: none;
+  }
+
+  .open::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--cc-radius-container);
+    content: '';
+  }
+
+  .name {
+    overflow: hidden;
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .details {
+    overflow: hidden;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Positioned after the stretched open area, so it paints (and takes clicks) above it. */
+  .actions {
+    position: relative;
+    display: flex;
+    grid-area: actions;
+    align-items: center;
+  }
+
+  .file-tile[data-layout='tile'] .actions {
+    padding-inline-end: var(--cc-space-2);
+  }
+}

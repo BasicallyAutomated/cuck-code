@@ -1,0 +1,24 @@
+/* ParamTable: the name in monospace with its required/optional badge; the type in monospace too. */
+@layer components {
+  .param-table {
+    min-inline-size: 0;
+  }
+
+  .name {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    align-items: center;
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+  }
+
+  .type {
+    color: var(--cc-color-fg-muted);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xs);
+
+    /* A word ("string") keeps the column at least its width; only a word longer than the table breaks. */
+    overflow-wrap: break-word;
+  }
+}

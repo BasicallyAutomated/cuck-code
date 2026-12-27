@@ -1,0 +1,116 @@
+/*
+ * The Meter's track and type (Meter.module.css), for a task. Base UI sizes the determinate fill (an inline width,
+ * stepped, never animated: size properties do not move). The indeterminate segment is "motion is breath": it glides
+ * to the track's end, settles, and glides back on the standard curve, each leg arriving and slowing like an
+ * exhale. Reduced motion zeroes --cc-loop-drift, so the segment stops; the full track breathes in opacity on
+ * --cc-loop-breath instead (opacity only, never movement).
+ */
+@layer components {
+  .progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1_5);
+    min-inline-size: 0;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-3);
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .label {
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+  }
+
+  .value {
+    color: var(--cc-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .track {
+    position: relative;
+    overflow: hidden;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .md .track {
+    block-size: var(--cc-space-2);
+  }
+
+  .sm .track {
+    block-size: var(--cc-space-1);
+  }
+
+  .fill {
+    display: block;
+    block-size: 100%;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-chart-1);
+  }
+
+  .fill[data-indeterminate] {
+    inline-size: 40%;
+    animation: drift var(--cc-loop-drift) var(--cc-easing-standard) infinite;
+
+    &:dir(rtl) {
+      animation-name: drift-rtl;
+    }
+  }
+
+  /* Each leg runs on the curve on its own (the timing function applies per keyframe interval). */
+  @keyframes drift {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+
+    50% {
+      translate: 150% 0;
+    }
+  }
+
+  @keyframes drift-rtl {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+
+    50% {
+      translate: -150% 0;
+    }
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+  }
+
+  :root[data-reduced-motion='true'] .fill[data-indeterminate] {
+    inline-size: 100%;
+    animation: breathe var(--cc-loop-breath) var(--cc-easing-standard) infinite;
+  }
+
+  @media (forced-colors: active) {
+    .track {
+      border-color: CanvasText;
+    }
+
+    .fill {
+      background-color: var(--cc-color-fg);
+    }
+  }
+}

@@ -1,0 +1,90 @@
+/*
+ * ThemeCard: a bordered card with the two previews over the name. Selected, its edge turns accent and a check disc
+ * sits in its top end corner (over the dark preview): two cues besides colour (the thicker edge and the check), so it reads in greyscale and
+ * forced colors too.
+ */
+@layer components {
+  .theme-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+    padding: var(--cc-space-2);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface);
+    text-align: start;
+  }
+
+  .selected {
+    border-color: var(--cc-color-accent);
+    outline: var(--cc-focus-ring-width) solid var(--cc-color-accent);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  .previews {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--cc-space-1_5);
+  }
+
+  .scheme {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .scheme-name {
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-align: center;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+    padding-inline: var(--cc-space-1);
+  }
+
+  .name {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .check {
+    position: absolute;
+    inset-block-start: var(--cc-space-3);
+    inset-inline-end: var(--cc-space-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-icon-size-lg);
+    block-size: var(--cc-icon-size-lg);
+    border: var(--cc-space-0_5) solid var(--cc-color-surface);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+  }
+
+  /* Forced colors: the tokens map to Highlight / HighlightText; keep the UA from repainting the disc as Canvas. */
+  @media (forced-colors: active) {
+    .check {
+      forced-color-adjust: none;
+    }
+  }
+}

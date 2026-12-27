@@ -1,0 +1,13 @@
+/*
+ * The licence notices: thousands of preformatted blocks, of which only those on screen are laid out (10 s → 3 s on a
+ * phone at 200% text). Content stays in the accessibility tree and find-in-page. Only here: the placeholder size is a
+ * guess, and a block that takes its real size as it scrolls into view moves what is under it (WebKit does no scroll
+ * anchoring), which a list a person only reads can afford.
+ */
+@layer features {
+  .notice {
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- an enhancement: Safari 17 ignores it and lays out every block, as without it */
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 3lh;
+  }
+}

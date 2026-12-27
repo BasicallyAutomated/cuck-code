@@ -1,0 +1,19 @@
+/*
+ * ComposerSendSlot: no box of its own (its buttons sit in the composer's actions, in that row's gap). The mid-turn
+ * Send has the composer action's footprint (the control radius, the md icon), as a secondary button, so the accent
+ * stays on Stop.
+ */
+@layer components {
+  .slot {
+    display: contents;
+  }
+
+  .send {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+  }
+}

@@ -1,0 +1,28 @@
+/* BranchNavigator: two small square steps around a tabular counter. States: pressable.module.css. */
+@layer components {
+  .branch-navigator {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-0_5);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .step {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--cc-space-1);
+    border-radius: var(--cc-radius-control);
+  }
+
+  .counter {
+    min-inline-size: var(--cc-space-8);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
+}

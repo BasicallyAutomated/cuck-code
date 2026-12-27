@@ -1,0 +1,46 @@
+/*
+ * DeliveryStatus: a small line of icon and word in the quiet ink. A failure takes the danger ink for its icon and
+ * word (the word says it; the colour only echoes it). The readers' avatars overlap a little, each ringed in the
+ * ground colour so they stay apart.
+ */
+@layer components {
+  .status {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    align-items: center;
+    min-inline-size: 0;
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .read {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .failed {
+    gap: var(--cc-space-2);
+    color: var(--cc-color-danger);
+  }
+
+  .readers {
+    display: inline-flex;
+    align-items: center;
+    padding-inline-start: var(--cc-space-1);
+  }
+
+  .readers > * {
+    box-shadow: 0 0 0 var(--cc-space-0_5) var(--cc-color-bg);
+  }
+
+  .readers > * + * {
+    margin-inline-start: calc(var(--cc-space-1_5) * -1);
+  }
+
+  .more {
+    padding-inline-start: var(--cc-space-1_5);
+    color: var(--cc-color-fg-muted);
+    box-shadow: none;
+  }
+}

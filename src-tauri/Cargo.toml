@@ -1,0 +1,101 @@
+# The native shell crate. Deliberately generic: no name, description, authors or URLs — the product
+# identity (productName, identifier, binary name, version, publisher) comes from brand/brand.config.ts via
+# tauri.conf.json, so rebranding never touches Rust.
+#
+# Version policy: `=` pins only for tauri, tauri-build and the tauri plugins (they move in lockstep with
+# the @tauri-apps/* npm packages); leaf crates use caret ranges. The committed Cargo.lock decides the
+# real versions: it is generated under the 7-day publish-age policy (`docker/run.sh lock`), checked by
+# `pnpm check:crates`, and every build/test runs with `--locked`.
+[package]
+name = "app-shell"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.90"
+license = "Apache-2.0"
+publish = false
+
+# The tool host (desktop local mode) is its own crate: no Tauri, so it builds and tests anywhere (and its
+# `tool-host` binary is what the conformance suite spawns). One lockfile and target dir for both.
+[workspace]
+members = [".", "tool-host"]
+default-members = [".", "tool-host"]
+
+[lib]
+# `_lib` suffix: on Windows a lib and bin with the same name collide (cargo#8519). staticlib/cdylib are
+# what `tauri android|ios init` link against, so mobile needs no crate changes.
+name = "app_shell_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.7.4", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.5", features = [] }
+tauri-plugin-opener = "=2.7.2"
+tauri-plugin-log = "=2.10.1"
+# The custom URL scheme (src/deep_links.rs; docs/recipes/push-and-deep-links.md). MIT OR Apache-2.0.
+tauri-plugin-deep-link = "=2.6.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+percent-encoding = "2"
+# E2E only (cargo feature `e2e`): an in-process W3C WebDriver server and the execute/log bridge used by
+# @wdio/tauri-service. Never part of a release build — CI asserts it with `cargo tree -e features`.
+tauri-plugin-wdio = { version = "=1.5.0", optional = true }
+tauri-plugin-wdio-webdriver = { version = "=1.5.0", optional = true }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+# Desktop only: remembers size/position (never visibility — the window starts hidden until first paint).
+tauri-plugin-window-state = "=2.5.0"
+# Desktop auto-update (src/updates.rs; CAPABILITIES.lifecycle.autoUpdate): signed update feeds per channel. Only
+# registered when tauri.conf.json `plugins.updater` has a public key (docs/recipes/ship-desktop-updates.md).
+tauri-plugin-updater = "=2.14.1"
+# One instance: a second launch forwards its scheme link here (the `deep-link` feature). MIT OR Apache-2.0.
+tauri-plugin-single-instance = { version = "=2.5.2", features = ["deep-link"] }
+
+# Desktop local mode (src/local_mode.rs; CAPABILITIES.code.localMode): the native folder picker the grant comes from.
+# Called from Rust only: no dialog:* permission is granted, so the webview cannot open dialogs or name paths itself.
+tauri-plugin-dialog = "=2.8.1"
+# The tool host that runs the coding agent's tools on the granted folder (this workspace's tool-host crate).
+app-tool-host = { path = "tool-host" }
+# The per-launch token of the local-mode engine (src/engine.rs): OS randomness, already in the lockfile.
+getrandom = "=0.3.4"
+
+[target.'cfg(windows)'.dependencies]
+# Same versions wry 0.57 uses, so the WebView2 COM types unify (browser accelerator keys, lib.rs).
+webview2-com = "=0.39.1"
+windows-core = "=0.62.2"
+
+[dev-dependencies]
+# ACL snapshot test: resolves the generated capabilities with Tauri's own resolver (same as tauri itself).
+tauri-utils = "=2.10.2"
+
+[features]
+default = []
+e2e = ["dep:tauri-plugin-wdio", "dep:tauri-plugin-wdio-webdriver"]
+
+[lints.rust]
+unsafe_code = "deny"
+# `dev`, `desktop` and `mobile` are cfg aliases emitted by tauri-build (with check-cfg).
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(dev)", "cfg(desktop)", "cfg(mobile)"] }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+# What ships (CI bundles, release.yml, `docker/run.sh build-deb --profile release`): fat LTO over the whole
+# Tauri/WebKitGTK graph with one codegen unit, the smallest and fastest binary and the slowest link there is,
+# repeated in full whenever anything in the app crate (or the frontend it embeds) changes.
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true
+
+# The local build-deb → smoke-deb loop (`docker/run.sh build-deb`, the default outside CI): the release
+# profile (opt-level 3, no debug assertions, so release-only code is compiled and exercised) without LTO,
+# with parallel codegen and incremental reuse, so an iteration recompiles and links only what changed.
+# Builds into target/smoke. Never shipped: CI builds the .deb with the release profile.
+[profile.smoke]
+inherits = "release"
+codegen-units = 16
+incremental = true
+lto = false

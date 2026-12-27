@@ -1,0 +1,69 @@
+/*
+ * DocumentCard: a quiet bordered record on the reply's own ground (a hairline, no lift), like ToolCallCard. The
+ * icon sits in a soft sunken tile; the actions wrap under the text when the column is narrow (or the text large).
+ */
+@layer components {
+  .document-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-3);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-3);
+    padding-inline: var(--cc-space-3) var(--cc-space-4);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    color: var(--cc-color-fg);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-space-10);
+    block-size: var(--cc-space-10);
+    border-radius: var(--cc-radius-control);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 calc(var(--cc-space-16) * 4);
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .title {
+    overflow-wrap: anywhere;
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .meta {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .action {
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-2) var(--cc-space-4);
+  }
+
+  .link {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

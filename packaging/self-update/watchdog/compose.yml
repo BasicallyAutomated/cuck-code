@@ -1,0 +1,47 @@
+# The self-update watchdog (deploy-runner/watchdog, docs/deploy-runner.md § The watchdog) on a THIRD machine: not the
+# runner's host and not on the same physical host, so it does not stall with what it watches. Its own compose
+# project, never part of any other stack on that machine. install-watchdog.sh writes this file, its .env (the base
+# image pinned by digest, the folders) and the folders:
+#   code/    the runner's code tree (deploy-runner/, runner/src/strict.ts), read-only
+#   config/  watchdog.json, runner.secret (0600), the ssh key (cc_watchdog, made here) and known_hosts, read-only
+#   state/   its journal
+# The only image change is openssh-client on top of the pinned Node base: the rollback is an ssh to the runner's
+# host, whose authorized_keys lets this key run exactly one script (bin/watchdog-rollback).
+name: ${CCSU_WATCHDOG_PROJECT:-cc-watchdog}
+
+services:
+  watchdog:
+    build:
+      context: .
+      dockerfile_inline: |
+        ARG BASE
+        FROM $${BASE}
+        RUN apt-get update \
+         && apt-get install -y --no-install-recommends openssh-client \
+         && rm -rf /var/lib/apt/lists/*
+      args:
+        BASE: ${CCSU_WATCHDOG_BASE:?set CCSU_WATCHDOG_BASE in .env (the Node base image, pinned by digest)}
+    image: ${CCSU_WATCHDOG_PROJECT:-cc-watchdog}:local
+    container_name: ${CCSU_WATCHDOG_PROJECT:-cc-watchdog}
+    restart: unless-stopped
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.25
+    pids_limit: 256
+    read_only: true
+    tmpfs:
+      - /tmp
+    user: '0:0'
+    environment:
+      CC_WATCHDOG_CONFIG: /config/watchdog.json
+    working_dir: /app
+    command: ['node', '/app/deploy-runner/watchdog/main.ts']
+    volumes:
+      - ./code:/app:ro
+      - ./config:/config:ro
+      - ./state:/state
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'

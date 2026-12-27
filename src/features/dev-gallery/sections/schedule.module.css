@@ -1,0 +1,8 @@
+/* The schedule section: a bounded frame, so a TimeGrid's hours scroll inside it like they do on a page. */
+@layer features {
+  .frame {
+    display: flex;
+    flex-direction: column;
+    block-size: 26rem;
+  }
+}

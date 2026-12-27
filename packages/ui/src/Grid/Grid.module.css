@@ -1,0 +1,22 @@
+/* Column minimums derive from brand layout sizes, so a rebrand's sidebar/content widths scale the grid too. */
+@layer components {
+  .grid {
+    --_min: var(--cc-layout-sidebar-width);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--_min), 100%), 1fr));
+    min-inline-size: 0;
+  }
+
+  .sm {
+    --_min: calc(var(--cc-layout-sidebar-width) * 0.6);
+  }
+
+  .md {
+    --_min: var(--cc-layout-sidebar-width);
+  }
+
+  .lg {
+    --_min: calc(var(--cc-layout-content-max-width) / 2);
+  }
+}

@@ -1,0 +1,56 @@
+/*
+ * Tone pairs reuse checked contrast pairs: fg on subtle surfaces, accent-fg on accent. A chip is a soft pill with a
+ * semibold label; the neutral tone takes the accent's subtle tint (a sunken fill read as a hole on raised cards).
+ * The transparent edge outlines every chip in forced colors. A chip keeps one line in a row (it never shrinks) and
+ * wraps only when wider than its whole container (200% text on a phone), rather than spilling out of it.
+ */
+@layer components {
+  .badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    max-inline-size: 100%;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-2);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-pill);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .neutral {
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  .accent {
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .danger {
+    background-color: var(--cc-color-danger-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  .success {
+    background-color: var(--cc-color-success-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  .warning {
+    background-color: var(--cc-color-warning-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  /* Forced colors: accent-fg (HighlightText) ink on the UA's Canvas text backplate would vanish. */
+  @media (forced-colors: active) {
+    .accent {
+      border-color: var(--cc-color-fg);
+      background-color: var(--cc-color-bg);
+      color: var(--cc-color-fg);
+    }
+  }
+}

@@ -1,0 +1,129 @@
+/*
+ * ModelPicker: a quiet ghost trigger (the model's name and a chevron). `composer` is a small pill that sits among a
+ * ComposerField's actions; `header` is a title-bar control in the medium weight. Options are rows of the shared
+ * `item` palette (pressable.module.css) in a raised popup like the library Menu's.
+ */
+@layer components {
+  .trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    color: var(--cc-color-fg);
+  }
+
+  .composer {
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2) var(--cc-space-1_5);
+    border-radius: var(--cc-radius-control);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .header {
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2) var(--cc-space-1_5);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .value {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chevron {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .positioner {
+    z-index: var(--cc-z-popover);
+    outline: 0;
+  }
+
+  .popup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    box-sizing: border-box;
+    min-inline-size: max(var(--anchor-width), var(--cc-layout-sidebar-width));
+    max-inline-size: min(calc(var(--cc-layout-sidebar-width) * 1.5), var(--available-width));
+    max-block-size: var(--available-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--cc-space-1);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .popup:focus-visible {
+    outline: 0;
+  }
+
+  .option {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3) var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+    text-align: start;
+  }
+
+  .option-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-1_5);
+  }
+
+  .name {
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .check {
+    display: inline-flex;
+    margin-inline-start: auto;
+    color: var(--cc-color-accent);
+  }
+
+  .description,
+  .reason {
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .description {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .reason {
+    color: var(--cc-color-fg-muted);
+    font-style: italic;
+  }
+
+  @media (forced-colors: active) {
+    .check {
+      color: inherit;
+    }
+  }
+}

@@ -1,0 +1,9 @@
+/*
+ * The APP's global styles (reset, document defaults, scrollbars), imported once by src/main.tsx after the generated
+ * tokens (which declare the layer order: reset, tokens, base, features, components, utilities). They style `html`
+ * and `body`, so they are not part of the kit a host mounts: nothing in the package entry imports them, a host
+ * brings its own, and the portability check (scripts/portability/check.ts) holds the kit's own CSS to no global rule.
+ */
+@import url('./reset.css') layer(reset);
+@import url('./base.css') layer(base);
+@import url('./scrollbars.css') layer(base);

@@ -1,0 +1,49 @@
+/* ChangesList: compact rows (a control's height), the label taking the room and the DiffStat at the inline end. */
+@layer components {
+  .changes-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    min-inline-size: 0;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--cc-space-8);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    text-align: start;
+  }
+
+  .label {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .old-path {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .empty {
+    margin: 0;
+    padding: var(--cc-space-2);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+  }
+}

@@ -1,0 +1,125 @@
+/** Spanish: the `credentials` module of the English catalog, translated (same keys; standard naming style). */
+import type { Catalog } from '../en/index.ts';
+import type { Translation } from '../types.ts';
+
+export const credentials = {
+  label: 'Credenciales',
+  dataName: '{name}',
+  settings: {
+    intro:
+      'Claves de API, inicios de sesión, claves SSH y secretos que tus agentes pueden usar por su nombre. Un agente nunca ve un valor: escribe un marcador ({envVar} en un comando, {placeholder} en una solicitud HTTP), el valor se coloca justo antes de que la acción se ejecute y se elimina de todo lo que vuelve. Un comando al que permites una credencial es distinto: se ejecuta con el valor real, así que un comando puede mostrarlo (partido, invertido, codificado). Permite comandos solo para credenciales cuyos comandos aceptarías confiar al agente, y prefiere las solicitudes HTTP. Aquí los valores también son de solo escritura: una vez guardados, no se vuelven a mostrar.',
+    engineNote:
+      'Las ejecuciones de Claude Code reciben credenciales solo a través de la herramienta http_request que les presta esta app (y list_credentials), nunca en comandos con credenciales ni como variables de entorno del propio Claude Code: las herramientas de archivos de Claude Code podrían leer lo que un comando haya escrito.',
+    execNote:
+      'Un comando con una credencial se ejecuta con su valor real y puede mostrarlo: se te pregunta cada vez (salvo que la credencial sea de confianza). Un comando no se puede limitar a ciertos hosts. Los comandos en el sandbox de este equipo no tienen red; las solicitudes HTTP van solo a los hosts que indiques.',
+    regionLabel: 'Tus credenciales',
+    errorTitle: 'No se pudieron cargar tus credenciales',
+    empty: {
+      title: 'Aún no hay credenciales',
+      description: 'Agrega una y tus agentes podrán usarla por su nombre sin verla nunca.',
+    },
+    add: 'Agregar una credencial',
+    rules: 'Editar',
+    replace: 'Reemplazar el valor',
+    uses: 'Uso',
+    delete: 'Eliminar',
+    deleteConfirm: {
+      title: '¿Eliminar {name}?',
+      description: 'Los agentes ya no podrán usarla. Su registro de uso se elimina con ella.',
+      confirm: 'Eliminar',
+    },
+  },
+  type: {
+    api_key: 'Clave de API o token',
+    login: 'Inicio de sesión',
+    ssh_key: 'Clave SSH',
+    secret: 'Secreto',
+    env_set: 'Variables de entorno',
+  },
+  tool: {
+    exec: 'Comandos',
+    http: 'Solicitudes HTTP',
+    browser: 'Inicio de sesión en el navegador',
+  },
+  field: {
+    value: 'Valor',
+    password: 'Contraseña',
+    username: 'Usuario',
+    totp: 'Semilla del autenticador (opcional)',
+    privateKey: 'Clave privada',
+    passphrase: 'Frase de contraseña (opcional)',
+  },
+  meta: {
+    hub: 'Guardada en AutoHUB',
+    trusted: 'Se usa sin preguntar',
+    asks: 'Pregunta en el primer uso de cada sesión',
+    everyProject: 'Todos los proyectos',
+    someProjects: 'Algunos proyectos',
+    noHosts: 'Sin hosts HTTP',
+    hosts: 'Hosts: {hosts}',
+    fingerprint: 'Huella {fingerprint}',
+    endsWith: 'Termina en {mask}',
+    lastUsed: 'Último uso',
+    neverUsed: 'Nunca se usó',
+  },
+  dialog: {
+    addTitle: 'Agregar una credencial',
+    add: 'Guardar',
+    name: 'Nombre',
+    nameHelp: 'Lo que escriben los agentes: mayúsculas, dígitos y _ (por ejemplo GITHUB_TOKEN).',
+    nameInvalid: 'Usa mayúsculas, dígitos y _, entre 2 y 64, sin empezar por CC_.',
+    type: 'Tipo',
+    description: 'Descripción (opcional)',
+    envSet: 'Variables',
+    envSetHelp: 'Un NOMBRE=valor por línea. Cada valor tiene al menos 8 caracteres.',
+    envSetInvalid: 'Cada línea es NOMBRE=valor, con un valor de al menos 8 caracteres.',
+    valueRequired: 'Este valor es obligatorio.',
+    valueShort: 'Al menos 8 caracteres: un valor más corto no se podría mantener fuera de la salida.',
+    tools: 'Pueden usarla',
+    hosts: 'Hosts HTTP',
+    hostsHelp: 'Un host por línea (api.example.com, o host:puerto). Las solicitudes a cualquier otro host se rechazan.',
+    hostsRequired: 'Las solicitudes HTTP necesitan al menos un host.',
+    hostsInvalid: 'Un nombre de host por línea, opcionalmente con :puerto.',
+    trusted: 'Usar sin preguntar',
+    trustedHelp:
+      'Desactivado (recomendado): su primer uso en cada sesión te pregunta, sea cual sea el modo de la sesión.',
+    fillAnywhere: 'Rellenar en direcciones y cuerpos',
+    fillAnywhereHelp:
+      'Desactivado (recomendado): una solicitud HTTP solo puede poner la credencial en una cabecera. Activado: también en la dirección y el cuerpo, donde la propia solicitud podría publicarla en un lugar público.',
+    rulesTitle: 'Editar {name}',
+    rulesSave: 'Guardar',
+    replaceTitle: 'Reemplazar {name}',
+    replaceHelp: 'El valor anterior se reemplaza y no se puede volver a mostrar.',
+    replaceSave: 'Reemplazar',
+  },
+  usage: {
+    title: 'Dónde se usó {name}',
+    regionLabel: 'El registro de uso',
+    errorTitle: 'No se pudo cargar el registro de uso',
+    empty: 'Aún no se ha usado.',
+    close: 'Cerrar',
+    outcome: {
+      used: 'Usada',
+      refused: 'Rechazada',
+      declined: 'Denegada',
+      failed: 'Falló',
+    },
+  },
+  hub: {
+    title: 'Desde AutoHUB',
+    intro:
+      'Credenciales que compartiste con esta app en AutoHUB. Una vinculada guarda su valor en AutoHUB: se pide en el momento de usarla y nunca se guarda aquí.',
+    notLinked: 'Esta app no está vinculada a AutoHUB.',
+    notOffered: 'El AutoHUB vinculado aún no comparte credenciales (necesita la API del hub 2.6).',
+    notYours: 'Otra persona de este servidor vinculó esta app con AutoHUB: solo ella puede usar sus credenciales.',
+    error: 'No se pudo contactar con AutoHUB.',
+    none: 'AutoHUB no comparte credenciales con esta app.',
+    link: 'Vincular',
+    linked: 'Vinculada',
+  },
+  failed: {
+    save: 'No se pudo guardar la credencial',
+    delete: 'No se pudo eliminar la credencial',
+    link: 'No se pudo vincular la credencial',
+  },
+} as const satisfies Translation<Catalog['credentials']>;

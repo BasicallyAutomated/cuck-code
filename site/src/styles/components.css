@@ -1,0 +1,354 @@
+/* The site's component set (site/src/components): tokens only. One block per component. */
+@layer components {
+  /* Icon */
+  .c-icon {
+    flex: none;
+    inline-size: var(--icon-size-md);
+    block-size: var(--icon-size-md);
+    stroke-width: var(--icon-stroke);
+  }
+
+  /* SkipLink */
+  .c-skip-link {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: var(--z-tooltip);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-control);
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+    font-weight: var(--font-weight-semibold);
+    translate: 0 -200%;
+  }
+
+  .c-skip-link:focus {
+    translate: none;
+    color: var(--color-accent-fg);
+  }
+
+  /* BrandLogo */
+  .c-logo {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .c-logo__img {
+    inline-size: var(--space-8);
+    block-size: var(--space-8);
+  }
+
+  .c-logo--lg .c-logo__img {
+    inline-size: var(--space-16);
+    block-size: var(--space-16);
+  }
+
+  /* ButtonLink */
+  .c-button {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--layout-touch-target);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--easing-standard),
+      border-color var(--duration-fast) var(--easing-standard);
+  }
+
+  .c-button--primary,
+  .c-button--primary:hover {
+    color: var(--color-accent-fg);
+  }
+
+  .c-button--primary {
+    background: var(--color-accent);
+  }
+
+  .c-button--primary:hover {
+    background: var(--color-accent-hover);
+  }
+
+  .c-button--primary:active {
+    background: var(--color-accent-active);
+  }
+
+  .c-button--secondary,
+  .c-button--secondary:hover {
+    color: var(--color-fg);
+  }
+
+  .c-button--secondary {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-raised);
+  }
+
+  .c-button--secondary:hover {
+    background: var(--color-surface-raised-hover);
+  }
+
+  .c-button--quiet:hover {
+    background: var(--color-surface-hover);
+  }
+
+  /* IconButton (theme toggle, search submit) */
+  .c-icon-button {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--layout-touch-target);
+    block-size: var(--layout-touch-target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--color-fg-muted);
+    cursor: pointer;
+  }
+
+  .c-icon-button:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-fg);
+  }
+
+  .c-icon-button[hidden] {
+    display: none;
+  }
+
+  /* Hero */
+  .c-hero {
+    padding-block: var(--space-16);
+    background: var(--color-surface);
+  }
+
+  .c-hero__inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-5);
+    inline-size: 100%;
+    max-inline-size: calc(var(--layout-content-max-width) * 1.6);
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+  }
+
+  .c-hero__title {
+    max-inline-size: 18em;
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-3xl);
+  }
+
+  .c-hero__lede {
+    max-inline-size: 36em;
+    color: var(--color-fg-muted);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-lg);
+  }
+
+  .c-hero__actions,
+  .c-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  /* Card, IconTile, CardGrid */
+  .c-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-4);
+    padding: 0;
+  }
+
+  .c-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-container);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .c-card--highlighted {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  .c-card__badge {
+    align-self: flex-start;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-subtle);
+    color: var(--color-fg);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-xs);
+  }
+
+  .c-card__title {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-lg);
+  }
+
+  .c-card__link {
+    color: var(--color-fg);
+    text-decoration: none;
+  }
+
+  .c-card:has(.c-card__link) {
+    position: relative;
+  }
+
+  .c-card:has(.c-card__link):hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .c-card__link::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    content: '';
+  }
+
+  .c-card__body {
+    color: var(--color-fg-muted);
+  }
+
+  .c-icon-tile {
+    display: inline-grid;
+    place-items: center;
+    inline-size: calc(var(--icon-size-lg) + var(--space-4));
+    block-size: calc(var(--icon-size-lg) + var(--space-4));
+    border-radius: var(--radius-control);
+    background: var(--color-accent-subtle);
+    color: var(--color-fg);
+  }
+
+  .c-icon-tile .c-icon {
+    inline-size: var(--icon-size-lg);
+    block-size: var(--icon-size-lg);
+  }
+
+  /* PlanCard */
+  .c-plan__price {
+    margin-block-start: var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-xl);
+  }
+
+  .c-plan__alternative {
+    color: var(--color-fg-subtle);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-sm);
+  }
+
+  .c-plan__highlights {
+    display: grid;
+    gap: var(--space-1);
+    margin-block: var(--space-2);
+    padding-inline-start: var(--space-5);
+  }
+
+  .c-plan__action {
+    margin-block-start: auto;
+  }
+
+  /* ScreenshotStrip */
+  .c-shots {
+    display: grid;
+    grid-auto-columns: minmax(16rem, 80%);
+    grid-auto-flow: column;
+    gap: var(--space-4);
+    padding: 0 0 var(--space-2);
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+  }
+
+  @media (--medium) {
+    .c-shots {
+      grid-auto-columns: auto;
+      grid-auto-flow: row;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      overflow-x: visible;
+    }
+  }
+
+  .c-shot {
+    scroll-snap-align: start;
+  }
+
+  .c-shot__figure {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .c-shot__frame {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-container);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .c-shot__img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .c-shot__placeholder {
+    display: grid;
+    place-items: center;
+    block-size: 100%;
+    padding: var(--space-4);
+    color: var(--color-fg-subtle);
+    text-align: center;
+  }
+
+  .c-shot__caption {
+    color: var(--color-fg-muted);
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* Faq */
+  .c-faq {
+    display: grid;
+    gap: var(--space-2);
+    max-inline-size: 48em;
+  }
+
+  .c-faq__item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-container);
+    background: var(--color-surface-raised);
+  }
+
+  .c-faq__question {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--layout-touch-target);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-container);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+  }
+
+  .c-faq__question:hover {
+    background: var(--color-surface-raised-hover);
+  }
+
+  .c-faq__answer {
+    padding: 0 var(--space-4) var(--space-4);
+    color: var(--color-fg-muted);
+  }
+}

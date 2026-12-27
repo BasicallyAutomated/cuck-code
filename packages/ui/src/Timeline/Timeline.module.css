@@ -1,0 +1,172 @@
+/*
+ * Three columns shared by every event (subgrid): the times, right-aligned to the rail; the rail of nodes; the text.
+ * A thin connector runs from below each node to just above the next event, leaving a breath of air at both ends.
+ * Nodes sit on the title's first line: a dot centred on it, or an icon disc as tall as it. Dot inks are the
+ * StatusIndicator's (checked as indicators); icon discs use the tone's soft fill with the tone's ink.
+ */
+@layer components {
+  .timeline {
+    display: grid;
+    grid-template-columns: max-content var(--cc-space-6) minmax(0, 1fr);
+    column-gap: var(--cc-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .event {
+    --_node-end: calc((var(--cc-line-height-md) + var(--cc-space-2)) / 2);
+
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    min-inline-size: 0;
+  }
+
+  .with-icon {
+    --_node-end: var(--cc-line-height-md);
+  }
+
+  .time {
+    padding-block-start: calc((var(--cc-line-height-md) - var(--cc-line-height-sm)) / 2);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    text-align: end;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rail {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .event:not(:last-child) .rail::before {
+    position: absolute;
+    inset-block: calc(var(--_node-end) + var(--cc-space-1)) var(--cc-space-1);
+    inset-inline-start: 50%;
+    border-inline-start: thin solid var(--cc-color-border);
+    content: '';
+    translate: -50% 0;
+  }
+
+  .event:not(:last-child) .rail:dir(rtl)::before {
+    translate: 50% 0;
+  }
+
+  .node {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-full);
+  }
+
+  .dot {
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    margin-block-start: calc((var(--cc-line-height-md) - var(--cc-space-2)) / 2);
+  }
+
+  .badge {
+    inline-size: var(--cc-line-height-md);
+    block-size: var(--cc-line-height-md);
+  }
+
+  .dot.neutral {
+    background-color: var(--cc-color-border-strong);
+  }
+
+  .dot.accent {
+    background-color: var(--cc-color-accent);
+  }
+
+  .dot.success {
+    background-color: var(--cc-color-success);
+  }
+
+  .dot.warning {
+    background-color: var(--cc-color-warning);
+  }
+
+  .dot.danger {
+    background-color: var(--cc-color-danger);
+  }
+
+  .badge.neutral {
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .badge.accent {
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-accent);
+  }
+
+  .badge.success {
+    background-color: var(--cc-color-success-subtle);
+    color: var(--cc-color-success);
+  }
+
+  .badge.warning {
+    background-color: var(--cc-color-warning-subtle);
+    color: var(--cc-color-warning);
+  }
+
+  .badge.danger {
+    background-color: var(--cc-color-danger-subtle);
+    color: var(--cc-color-danger);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+    padding-block-end: var(--cc-space-5);
+  }
+
+  .event:last-child .content {
+    padding-block-end: 0;
+  }
+
+  .title {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /* Phones: no time column; each time sits above its title, beside the node. */
+  :global([data-layout='compact']) .timeline {
+    grid-template-columns: var(--cc-space-6) minmax(0, 1fr);
+
+    .time {
+      grid-area: 1 / 2;
+      padding-block-start: 0;
+      text-align: start;
+    }
+
+    .rail {
+      grid-area: 1 / 1 / span 2;
+    }
+
+    .content {
+      grid-area: 2 / 2;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .dot {
+      background-color: var(--cc-color-fg);
+    }
+  }
+}

@@ -1,0 +1,106 @@
+/*
+ * ChatTranscript: fills its box; the rows stack with the message rhythm, the empty state centred in the space.
+ * Virtuoso measures each row with a ResizeObserver, so a row establishes a block formatting context (flow-root:
+ * inner margins cannot collapse out of it) and the virtual form spaces rows by padding (a gap or a margin would not
+ * be measured).
+ */
+@layer components {
+  .transcript {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    box-sizing: border-box;
+    min-block-size: 100%;
+    padding: var(--cc-space-3);
+  }
+
+  /* The long form: the engine (./TranscriptFeed.tsx) fills the box with its own scroller. */
+  .engine {
+    position: relative;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  /* Its rows are spaced by padding (Virtuoso measures them; a gap or a margin would not be measured). */
+  .virtual-row {
+    display: flow-root;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  .virtual-row:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+  }
+
+  .virtual-header {
+    padding-block-start: var(--cc-space-3);
+    padding-inline: var(--cc-space-3);
+  }
+
+  .feed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+  }
+
+  .feed,
+  .row {
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  .row {
+    display: flow-root;
+    min-inline-size: 0;
+  }
+
+  .row:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+  }
+
+  .empty {
+    display: grid;
+    flex: 1 1 auto;
+    place-items: center;
+  }
+
+  /* "Jump to latest": over the transcript's foot, at its inline end. */
+  .jump {
+    position: absolute;
+    inset-block-end: var(--cc-space-3);
+    inset-inline-end: var(--cc-space-4);
+    z-index: var(--cc-z-sticky);
+  }
+
+  /*
+   * The corner's controls, stacked over the transcript's foot at its inline end: the host's own (a chat's "Choose
+   * what this chat shows"), "Jump to your last message" and "Jump to latest", newest-going last (nearest the
+   * composer). Only the buttons take the pointer: the stack's box never blocks the rows under it.
+   */
+  .corner {
+    position: absolute;
+    inset-block-end: var(--cc-space-3);
+    inset-inline-end: var(--cc-space-4);
+    z-index: var(--cc-z-sticky);
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .corner > * {
+    pointer-events: auto;
+  }
+}

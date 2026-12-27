@@ -1,0 +1,23 @@
+/*
+ * OtpField: a row of square boxes with FieldBase's control look, one character each in the mono face (so 1 and l,
+ * 0 and O stay apart). Boxes shrink together on a narrow screen rather than wrap: a code reads as one line.
+ */
+@layer components {
+  .root {
+    display: flex;
+    gap: var(--cc-space-1_5);
+    max-inline-size: 100%;
+  }
+
+  /* Two classes: outranks FieldBase's `.control` padding and width. */
+  .root .slot {
+    flex: 0 1 calc(var(--cc-font-size-xl) * 2);
+    min-inline-size: 0;
+    padding-inline: 0;
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xl);
+    line-height: var(--cc-line-height-xl);
+    text-align: center;
+    aspect-ratio: 5 / 6;
+  }
+}

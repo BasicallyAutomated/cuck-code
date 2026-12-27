@@ -1,0 +1,79 @@
+/* SourcesProgressCard: a quiet bordered card in a reply (PartCard's hairline and density). */
+@layer components {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-2) var(--cc-space-3);
+    padding-inline: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .title {
+    display: inline-flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: var(--cc-space-0_5) var(--cc-space-2);
+    align-items: baseline;
+    min-inline-size: 0;
+  }
+
+  .kind {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .subject {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .status {
+    display: inline-flex;
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .sources {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-0_5) var(--cc-space-2);
+    align-items: baseline;
+    justify-content: space-between;
+    min-inline-size: 0;
+  }
+
+  .source-title {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

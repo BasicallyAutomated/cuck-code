@@ -1,0 +1,92 @@
+/*
+ * NotificationList: rows separated by space, not rules. A row is the open button (icon | text | unread dot) and,
+ * when unread, a quiet "Mark as read" button beside it. Unread rows set the title in the semibold weight and show
+ * the accent dot; the word "Unread" is in the row's name for screen readers.
+ */
+@layer components {
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    display: flex;
+    gap: var(--cc-space-1);
+    align-items: flex-start;
+    min-inline-size: 0;
+  }
+
+  .main {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--cc-space-3);
+    align-items: start;
+    min-inline-size: 0;
+    padding: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+    text-align: start;
+  }
+
+  .icon {
+    display: flex;
+    margin-block-start: var(--cc-space-0_5);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .title {
+    overflow-wrap: anywhere;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-regular);
+    line-height: var(--cc-line-height-sm);
+
+    .unread & {
+      font-weight: var(--cc-font-weight-semibold);
+    }
+  }
+
+  .body {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .time {
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .dot {
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    margin-block-start: var(--cc-space-1_5);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-accent);
+  }
+
+  .action {
+    display: flex;
+    flex: none;
+    padding-block-start: var(--cc-space-1);
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "recorded": "since 2026-11-16",
+  "shards": {
+    "backend": {
+      "seconds": 55,
+      "runs": 3
+    },
+    "browser-chromium": {
+      "seconds": 87,
+      "runs": 3
+    },
+    "browser-cross": {
+      "seconds": 878,
+      "runs": 1
+    },
+    "bundles": {
+      "seconds": 19,
+      "runs": 3
+    },
+    "capabilities-1": {
+      "seconds": 348,
+      "runs": 2,
+      "slices": 8
+    },
+    "capabilities-2": {
+      "seconds": 509,
+      "runs": 3,
+      "slices": 8
+    },
+    "capabilities-3": {
+      "seconds": 819,
+      "runs": 3,
+      "slices": 8
+    },
+    "capabilities-4": {
+      "seconds": 242,
+      "runs": 3,
+      "slices": 8
+    },
+    "capabilities-5": {
+      "seconds": 267,
+      "runs": 3,
+      "slices": 8
+    },
+    "capabilities-6": {
+      "seconds": 343,
+      "runs": 3,
+      "slices": 8
+    },
+    "capabilities-7": {
+      "seconds": 544,
+      "runs": 3,
+      "slices": 8
+    },
+    "capabilities-8": {
+      "seconds": 271,
+      "runs": 3,
+      "slices": 8
+    },
+    "e2e-chromium-1": {
+      "seconds": 418,
+      "runs": 3,
+      "slices": 4
+    },
+    "e2e-chromium-2": {
+      "seconds": 593,
+      "runs": 2,
+      "slices": 4
+    },
+    "e2e-chromium-3": {
+      "seconds": 464,
+      "runs": 3,
+      "slices": 4
+    },
+    "e2e-chromium-4": {
+      "seconds": 356,
+      "runs": 3,
+      "slices": 4
+    },
+    "e2e-cross-1": {
+      "seconds": 872,
+      "runs": 2,
+      "slices": 4
+    },
+    "e2e-cross-2": {
+      "seconds": 701,
+      "runs": 2,
+      "slices": 4
+    },
+    "e2e-cross-3": {
+      "seconds": 643,
+      "runs": 2,
+      "slices": 4
+    },
+    "e2e-cross-4": {
+      "seconds": 546,
+      "runs": 3,
+      "slices": 4
+    },
+    "e2e-gallery-1": {
+      "seconds": 214,
+      "runs": 3
+    },
+    "e2e-gallery-2": {
+      "seconds": 143,
+      "runs": 3
+    },
+    "e2e-gallery-3": {
+      "seconds": 80,
+      "runs": 3
+    },
+    "generators-alone-1": {
+      "seconds": 1088,
+      "runs": 3,
+      "slices": 5
+    },
+    "generators-alone-2": {
+      "seconds": 900,
+      "runs": 3,
+      "slices": 5
+    },
+    "generators-alone-3": {
+      "seconds": 898,
+      "runs": 3,
+      "slices": 5
+    },
+    "generators-alone-4": {
+      "seconds": 604,
+      "runs": 3,
+      "slices": 5
+    },
+    "generators-alone-5": {
+      "seconds": 315,
+      "runs": 3,
+      "slices": 5
+    },
+    "generators-generate": {
+      "seconds": 804,
+      "runs": 3
+    },
+    "generators-together": {
+      "seconds": 725,
+      "runs": 2
+    },
+    "lint-packages": {
+      "seconds": 105,
+      "runs": 3
+    },
+    "lint-rest": {
+      "seconds": 137,
+      "runs": 3
+    },
+    "lint-server": {
+      "seconds": 43,
+      "runs": 3
+    },
+    "lint-src": {
+      "seconds": 125,
+      "runs": 3
+    },
+    "rebrand": {
+      "seconds": 91,
+      "runs": 3
+    },
+    "rust": {
+      "seconds": 237,
+      "runs": 3
+    },
+    "secrets": {
+      "seconds": 11,
+      "runs": 3
+    },
+    "static-fast": {
+      "seconds": 57,
+      "runs": 3
+    },
+    "static-types": {
+      "seconds": 96,
+      "runs": 3
+    },
+    "unit": {
+      "seconds": 89,
+      "runs": 3,
+      "slices": 1
+    },
+    "vitals": {
+      "seconds": 66,
+      "runs": 3
+    },
+    "win-cli": {
+      "seconds": 47,
+      "runs": 2
+    },
+    "win-server-code": {
+      "seconds": 61,
+      "runs": 2
+    },
+    "win-tool-host": {
+      "seconds": 57,
+      "runs": 2
+    },
+    "windows": {
+      "seconds": 30,
+      "runs": 3
+    }
+  }
+}

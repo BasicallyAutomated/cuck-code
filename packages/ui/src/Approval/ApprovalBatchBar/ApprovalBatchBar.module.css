@@ -1,0 +1,15 @@
+/* ApprovalBatchBar: a raised strip over the list while requests are selected. */
+@layer components {
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2) var(--cc-space-3);
+    align-items: center;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background: var(--cc-color-surface-raised);
+  }
+}

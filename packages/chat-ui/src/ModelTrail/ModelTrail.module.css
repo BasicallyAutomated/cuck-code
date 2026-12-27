@@ -1,0 +1,52 @@
+/*
+ * ModelTrail: a small muted line under a reply, a touch target tall, that wraps as a group on a narrow screen. The
+ * warning phrase (the reply ran on another model than the person's pick) takes the warning ink and its own line when
+ * it is long; the rest stays quiet.
+ */
+@layer components {
+  .trail {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-block-size: var(--cc-layout-touch-target);
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-1);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-align: start;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .icon[data-tone='warning'] {
+    color: var(--cc-color-warning);
+  }
+
+  .phrases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .phrase {
+    white-space: nowrap;
+  }
+
+  .phrase[data-tone='warning'] {
+    color: var(--cc-color-warning);
+    font-weight: var(--cc-font-weight-semibold);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .separator {
+    margin-inline-end: var(--cc-space-1);
+  }
+}

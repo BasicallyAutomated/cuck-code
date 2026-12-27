@@ -1,0 +1,59 @@
+/*
+ * HelpCategoryList: topics as outlined tiles in a grid that fills the width (one column on a phone, more as it
+ * widens). Each tile is one item button: the hairline edge marks it at rest, the item palette lights it on hover.
+ */
+@layer components {
+  .help-category-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cc-space-16) * 3.5)), 1fr));
+    gap: var(--cc-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .category {
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--cc-space-3);
+    align-items: flex-start;
+    min-inline-size: 0;
+    padding: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    text-align: start;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .title {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .count {
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+}

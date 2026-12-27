@@ -1,0 +1,276 @@
+/*
+ * Modal surfaces. Enter/exit use Base UI's data-starting-style / data-ending-style hooks with duration tokens
+ * (zeroed under reduced motion); the centered window's scale and every exit curve come from
+ * primitives/popup-motion.module.css. The popup scrolls as a whole, so long content never hides the footer
+ * behind an inner scroller on small screens.
+ */
+@layer components {
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--cc-z-overlay);
+    background-color: var(--cc-color-overlay);
+    transition-property: opacity;
+    transition-duration: var(--cc-duration-base);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .backdrop[data-starting-style],
+  .backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  .popup {
+    display: flex;
+    position: fixed;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    z-index: var(--cc-z-overlay);
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--cc-space-6);
+
+    /* Elevation, not an edge: the transparent hairline only shows in forced colors. */
+    border: thin solid transparent;
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-lg);
+    transition-property: opacity, scale, translate;
+    transition-duration: var(--cc-duration-base);
+    transition-timing-function: var(--cc-easing-emphasized);
+  }
+
+  .popup:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  /*
+   * ── center ────────────────────────────────────────────────────────────────────────────────────
+   * Centred in the SAFE area (viewport-fit=cover): the window keeps clear of a status bar, notch or home
+   * indicator, so its title and Close button are never under them (the `full` size included).
+   */
+  .center {
+    inset-block-start: calc(50% + (env(safe-area-inset-top, 0) - env(safe-area-inset-bottom, 0)) / 2);
+    inset-inline-start: calc(50% + (env(safe-area-inset-left, 0) - env(safe-area-inset-right, 0)) / 2);
+    max-block-size: calc(100dvh - var(--cc-space-8) * 2 - env(safe-area-inset-top, 0) - env(safe-area-inset-bottom, 0));
+    border-radius: var(--cc-radius-panel);
+    translate: -50% -50%;
+  }
+
+  /* On a phone the window keeps the page's own inline padding, so large text keeps a readable column. */
+  :global([data-layout='compact']) .center {
+    padding-inline: var(--cc-space-4);
+  }
+
+  .center:dir(rtl) {
+    /* Inline start is the right edge here: the safe-area offset turns round with it. */
+    inset-inline-start: calc(50% + (env(safe-area-inset-right, 0) - env(safe-area-inset-left, 0)) / 2);
+    translate: 50% -50%;
+  }
+
+  .sm {
+    inline-size: min(calc(var(--cc-layout-content-max-width) / 2), calc(100vw - var(--cc-space-8)));
+  }
+
+  .md {
+    inline-size: min(calc(var(--cc-layout-content-max-width) * 0.75), calc(100vw - var(--cc-space-8)));
+  }
+
+  .lg {
+    inline-size: min(var(--cc-layout-content-max-width), calc(100vw - var(--cc-space-8)));
+  }
+
+  /*
+   * `wide`: a centred window of fixed height and a content width of its own (a two-pane settings window: a 14.5rem
+   * navigation, a gap and a 48rem column, plus the popup's padding), so it never spans a wide screen with a gap.
+   */
+  .wide {
+    inline-size: min(
+      68rem,
+      calc(100vw - var(--cc-space-8) - env(safe-area-inset-left, 0) - env(safe-area-inset-right, 0))
+    );
+    block-size: calc(100dvh - var(--cc-space-8) - env(safe-area-inset-top, 0) - env(safe-area-inset-bottom, 0));
+  }
+
+  .full {
+    inline-size: calc(100vw - var(--cc-space-8) - env(safe-area-inset-left, 0) - env(safe-area-inset-right, 0));
+    block-size: calc(100dvh - var(--cc-space-8) - env(safe-area-inset-top, 0) - env(safe-area-inset-bottom, 0));
+  }
+
+  /*
+   * On a phone `full` is the whole screen, a page of its own (A2.40, UI-SPEC § 9.5: a near-full window with a strip
+   * of page around it read as a dialog over a page that was still there). The safe area stays clear by padding.
+   */
+  :global([data-layout='compact']) .center:is(.full, .wide) {
+    inset: 0;
+    inline-size: auto;
+    block-size: auto;
+    max-block-size: none;
+    padding-block: calc(var(--cc-space-4) + env(safe-area-inset-top, 0))
+      calc(var(--cc-space-4) + env(safe-area-inset-bottom, 0));
+    border-radius: 0;
+    translate: none;
+  }
+
+  /*
+   * ── drawer: from the inline-start edge, full height, safe-area aware ─────────────────────────
+   * Stacks on the drawer layer (below dialogs, popovers and toasts), with its own backdrop on the same
+   * layer, so a dialog opened from the drawer covers it.
+   */
+  .drawer-backdrop {
+    z-index: var(--cc-z-drawer);
+  }
+
+  .drawer {
+    z-index: var(--cc-z-drawer);
+    inset-block: 0;
+    inset-inline-start: 0;
+
+    /* Never the full width: one touch target of backdrop stays visible, to tap outside and close. */
+    inline-size: min(var(--cc-layout-sidebar-width), calc(100vw - var(--cc-layout-touch-target)));
+    padding-block: calc(var(--cc-space-6) + env(safe-area-inset-top))
+      calc(var(--cc-space-6) + env(safe-area-inset-bottom));
+    padding-inline-start: calc(var(--cc-space-4) + env(safe-area-inset-left));
+    border-start-end-radius: var(--cc-radius-panel);
+    border-end-end-radius: var(--cc-radius-panel);
+  }
+
+  .drawer:dir(rtl) {
+    padding-inline-start: calc(var(--cc-space-4) + env(safe-area-inset-right));
+  }
+
+  .drawer[data-starting-style],
+  .drawer[data-ending-style] {
+    translate: -100% 0;
+  }
+
+  .drawer[data-starting-style]:dir(rtl),
+  .drawer[data-ending-style]:dir(rtl) {
+    translate: 100% 0;
+  }
+
+  /*
+   * ── sheet: from the bottom edge, full width, as tall as its content (capped), safe-area aware ──
+   * On the drawer layer like the drawer. The cap leaves a strip of backdrop above it to tap outside and close.
+   */
+  .sheet {
+    z-index: var(--cc-z-drawer);
+    inset-block-end: 0;
+    inset-inline: 0;
+    max-block-size: calc(100dvh - var(--cc-layout-touch-target) - env(safe-area-inset-top, 0));
+    padding-block-end: calc(var(--cc-space-6) + env(safe-area-inset-bottom, 0));
+    padding-inline: calc(var(--cc-space-6) + env(safe-area-inset-left, 0))
+      calc(var(--cc-space-6) + env(safe-area-inset-right, 0));
+    border-start-start-radius: var(--cc-radius-panel);
+    border-start-end-radius: var(--cc-radius-panel);
+  }
+
+  .sheet:dir(rtl) {
+    padding-inline: calc(var(--cc-space-6) + env(safe-area-inset-right, 0))
+      calc(var(--cc-space-6) + env(safe-area-inset-left, 0));
+  }
+
+  .sheet[data-starting-style],
+  .sheet[data-ending-style] {
+    translate: 0 100%;
+  }
+
+  /*
+   * ── end: from the inline-end edge, full height, safe-area aware (Sheet edge="end") ──────────────
+   * The drawer's mirror, a little wider (side tasks hold forms and details, not only a list), on the drawer
+   * layer. One touch target of backdrop always stays visible, to tap outside and close.
+   */
+  .end {
+    z-index: var(--cc-z-drawer);
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: min(calc(var(--cc-layout-sidebar-width) * 1.5), calc(100vw - var(--cc-layout-touch-target)));
+    padding-block: calc(var(--cc-space-6) + env(safe-area-inset-top, 0))
+      calc(var(--cc-space-6) + env(safe-area-inset-bottom, 0));
+    padding-inline-end: calc(var(--cc-space-6) + env(safe-area-inset-right, 0));
+    border-start-start-radius: var(--cc-radius-panel);
+    border-end-start-radius: var(--cc-radius-panel);
+  }
+
+  .end:dir(rtl) {
+    padding-inline-end: calc(var(--cc-space-6) + env(safe-area-inset-left, 0));
+  }
+
+  .end[data-starting-style],
+  .end[data-ending-style] {
+    translate: 100% 0;
+  }
+
+  .end[data-starting-style]:dir(rtl),
+  .end[data-ending-style]:dir(rtl) {
+    translate: -100% 0;
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    padding-inline-end: var(--cc-space-10);
+  }
+
+  /* An alert dialog has no Close button to keep clear of. */
+  .header-alert {
+    padding-inline-end: 0;
+  }
+
+  /*
+   * A title wraps between words, never leaving one word alone on its last line, so the name a question ends with stays
+   * whole where it can ("Unassign Bench PC from / Bob Walker?", not "… from Bob / Walker?"); inside a word (a long name
+   * or address) only when it fits on no line of its own.
+   */
+  .title {
+    margin: 0;
+    font-size: var(--cc-font-size-xl);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xl);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  /*
+   * Grows to fill `.full` and drawer heights but never shrinks below its content: when the popup reaches its
+   * max-block-size the POPUP scrolls (header, body and footer together). A shrinkable body would collapse
+   * to 0 px and its content would spill over the footer.
+   */
+  .body {
+    flex: 1 0 auto;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--cc-space-2);
+  }
+
+  .close {
+    position: absolute;
+    inset-block-start: var(--cc-space-3);
+    inset-inline-end: var(--cc-space-3);
+  }
+
+  /* The edge panels run under the status bar / notch: their Close button moves down with their padding. */
+  .drawer .close,
+  .end .close {
+    inset-block-start: calc(var(--cc-space-3) + env(safe-area-inset-top));
+  }
+
+  /* So does a phone's full-screen dialog's (A2.40, § 9.5: the whole screen, its top inset padded clear). */
+  :global([data-layout='compact']) .center:is(.full, .wide) .close {
+    inset-block-start: calc(var(--cc-space-3) + env(safe-area-inset-top, 0));
+  }
+}

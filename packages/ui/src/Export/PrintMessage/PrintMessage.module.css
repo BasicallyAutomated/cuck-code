@@ -1,0 +1,58 @@
+/* PrintMessage: an entry marked on its start edge by the author's kind (assistant replies in the accent). */
+@layer components {
+  .message {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    padding-inline-start: var(--cc-space-4);
+    border-inline-start: var(--cc-space-0_5) solid var(--cc-color-border-strong);
+  }
+
+  /* Consecutive messages sit apart (they are rendered as siblings, whatever wraps them). */
+  .message + .message {
+    margin-block-start: var(--cc-space-6);
+  }
+
+  .assistant {
+    border-inline-start-color: var(--cc-color-accent);
+  }
+
+  .system {
+    border-inline-start-style: dashed;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    align-items: baseline;
+    break-after: avoid;
+  }
+
+  .author {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .fact {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .body {
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+  }
+
+  .parts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+  }
+}

@@ -1,0 +1,143 @@
+/*
+ * Lightbox: the whole window, safe-area aware. A top bar (position, zoom, Close), the picture between Previous
+ * and Next, the caption at the foot. The page colour backs the picture in both schemes (no hard-coded dark
+ * room: a rebrand keeps its own ground).
+ */
+@layer components {
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--cc-z-overlay);
+    background-color: var(--cc-color-overlay);
+    transition-property: opacity;
+    transition-duration: var(--cc-duration-base);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .backdrop[data-starting-style],
+  .backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  .popup {
+    display: flex;
+    position: fixed;
+    inset: var(--cc-space-2);
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    z-index: var(--cc-z-overlay);
+    box-sizing: border-box;
+    padding-block: calc(var(--cc-space-2) + env(safe-area-inset-top, 0))
+      calc(var(--cc-space-3) + env(safe-area-inset-bottom, 0));
+    padding-inline: calc(var(--cc-space-2) + env(safe-area-inset-left, 0))
+      calc(var(--cc-space-2) + env(safe-area-inset-right, 0));
+
+    /* Elevation, not an edge: the transparent hairline only shows in forced colors. */
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-panel);
+    background-color: var(--cc-color-bg);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-lg);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-base);
+    transition-timing-function: var(--cc-easing-emphasized);
+  }
+
+  .popup:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+
+  :global([data-layout='compact']) .popup {
+    inset: 0;
+    border-radius: 0;
+  }
+
+  .bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--cc-space-2);
+  }
+
+  .position {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    padding-inline-start: var(--cc-space-2);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .zoom {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-1);
+  }
+
+  .percent {
+    min-inline-size: 4ch;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-sm);
+    text-align: center;
+  }
+
+  .reset {
+    padding-block: var(--cc-space-1_5);
+    padding-inline: var(--cc-space-3);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    white-space: nowrap;
+  }
+
+  /* Phones: the percentage and the words make room for the controls. */
+  :global([data-layout='compact']) .percent,
+  :global([data-layout='compact']) .reset {
+    display: none;
+  }
+
+  .control {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-layout-touch-target);
+    block-size: var(--cc-layout-touch-target);
+    border-radius: var(--cc-radius-pill);
+  }
+
+  .viewer {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-block-size: 0;
+  }
+
+  .stage-frame {
+    display: flex;
+    flex: 1 1 auto;
+    align-self: stretch;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .stage {
+    flex: 1 1 auto;
+  }
+
+  .caption {
+    flex: none;
+    max-inline-size: var(--cc-layout-content-max-width);
+    margin-inline: auto;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}

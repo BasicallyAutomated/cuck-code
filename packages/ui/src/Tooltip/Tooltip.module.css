@@ -1,0 +1,45 @@
+/*
+ * Inverted chip (fg on bg reuses the checked text/surface contrast pair). Enter/exit motion: popup-motion.
+ */
+@layer components {
+  .positioner {
+    z-index: var(--cc-z-tooltip);
+  }
+
+  .popup {
+    /* --available-width: the positioner's room beside the anchor, collision padding already removed. */
+    max-inline-size: min(var(--cc-layout-sidebar-width), var(--available-width));
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-inline);
+    background-color: var(--cc-color-fg);
+    color: var(--cc-color-bg);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  /*
+   * Touch screens: a tooltip (shown when focus comes back to its trigger, e.g. after Escape closes a menu) never takes
+   * a tap meant for what it covers. Hovering into it, the reason it takes pointer input elsewhere, needs a hover.
+   */
+  @media (hover: none), (pointer: coarse) {
+    .positioner,
+    .popup {
+      pointer-events: none;
+    }
+  }
+
+  /* Forced colors: the inverted chip would put Canvas ink on the UA's Canvas text backplate (invisible). */
+  @media (forced-colors: active) {
+    .popup {
+      border-color: var(--cc-color-fg);
+      background-color: var(--cc-color-bg);
+      color: var(--cc-color-fg);
+    }
+  }
+}

@@ -1,0 +1,165 @@
+/*
+ * The subagent cards: a crew card (bordered record, indented by its depth in the tree with a hairline on its start
+ * edge, so nesting reads without colour), the "Started N subagents" chip and the result card. The status pairs a
+ * toned icon with its word.
+ */
+@layer components {
+  .card {
+    --_depth: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin-inline-start: calc(var(--_depth) * var(--cc-space-4));
+    padding: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    color: var(--cc-color-fg);
+  }
+
+  .card[data-depth]:not([data-depth='0']) {
+    border-inline-start-width: var(--cc-space-1);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .role {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .names {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .status {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--cc-space-1);
+  }
+
+  .status[data-tone='accent'] {
+    color: var(--cc-color-accent);
+  }
+
+  .status[data-tone='warning'] {
+    color: var(--cc-color-warning);
+  }
+
+  .status[data-tone='success'] {
+    color: var(--cc-color-success);
+  }
+
+  .status[data-tone='danger'] {
+    color: var(--cc-color-danger);
+  }
+
+  .status[data-tone='neutral'] {
+    color: var(--cc-color-fg-muted);
+  }
+
+  /* A worker (parent by request): its model line, and the escalation that handed it the task with the parent's reason. */
+  .worker {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .escalation {
+    display: flex;
+    align-items: baseline;
+    gap: var(--cc-space-1);
+    margin: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    color: var(--cc-color-fg-muted);
+  }
+
+  /* The savings line above the cards (the phone's sheet, a chat's crew). */
+  .with-spend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+  }
+
+  .spend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .card[data-large] .actions > * {
+    min-block-size: var(--cc-layout-touch-target);
+    min-inline-size: var(--cc-layout-touch-target);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-1);
+    padding-block-start: var(--cc-space-1);
+  }
+
+  /* A finished card in a host with no transcript to open has no buttons left. */
+  .actions:empty {
+    display: none;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chip-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+    list-style: none;
+  }
+
+  .chip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-block-size: var(--cc-layout-touch-target);
+  }
+
+  .result {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    padding: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+  }
+
+  .result-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-2);
+  }
+}

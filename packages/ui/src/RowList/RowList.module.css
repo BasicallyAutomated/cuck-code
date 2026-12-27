@@ -1,0 +1,23 @@
+/* RowList: a plain list; `divided` draws a hairline between rows (not above the first). */
+@layer components {
+  .row-list {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .divided > li + li {
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  .empty {
+    margin: 0;
+    padding-block: var(--cc-space-3);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

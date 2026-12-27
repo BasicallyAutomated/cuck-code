@@ -1,0 +1,84 @@
+/*
+ * VoiceTranscript: a quiet column of turns, readable width, centred. The user's turns sit at the inline end in the
+ * muted ink, the assistant's at the start in the body ink, like the chat's letter and bubble without the bubble.
+ */
+@layer components {
+  .transcript {
+    box-sizing: border-box;
+    inline-size: min(100%, var(--cc-layout-content-max-width));
+    max-block-size: 100%;
+    margin-inline: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--cc-space-2);
+    border-radius: var(--cc-radius-container);
+  }
+
+  .transcript:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  .turns {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .turn {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    max-inline-size: 85%;
+  }
+
+  .user {
+    align-items: flex-end;
+    align-self: flex-end;
+    color: var(--cc-color-fg-muted);
+    text-align: end;
+  }
+
+  .assistant {
+    align-self: flex-start;
+    color: var(--cc-color-fg);
+  }
+
+  .speaker {
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    letter-spacing: var(--cc-letter-spacing-wide);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .text {
+    margin: 0;
+    font-size: var(--cc-font-size-lg);
+    line-height: var(--cc-line-height-lg);
+    overflow-wrap: anywhere;
+  }
+
+  .swell {
+    display: inline-block;
+    margin-inline-start: var(--cc-space-2);
+  }
+
+  .interrupted {
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    font-style: italic;
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .empty {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+    text-align: center;
+  }
+}

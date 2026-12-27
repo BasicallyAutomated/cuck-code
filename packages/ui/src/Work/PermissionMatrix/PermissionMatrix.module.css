@@ -1,0 +1,82 @@
+/*
+ * PermissionMatrix: a compact grid table, permission names (PermissionLabel) in the first (sticky) column, roles
+ * across; group rows are a quiet band; an absent permission is a short muted dash, a granted one the accent's check,
+ * an editable one a checkbox.
+ */
+@layer components {
+  .permission-matrix {
+    max-inline-size: 100%;
+    overflow: hidden;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface);
+  }
+
+  .table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .corner,
+  .role,
+  .permission,
+  .cell {
+    padding: var(--cc-space-2) var(--cc-space-3);
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .corner,
+  .permission {
+    position: sticky;
+    inset-inline-start: 0;
+    background-color: var(--cc-color-surface);
+    text-align: start;
+  }
+
+  .corner,
+  .role {
+    color: var(--cc-color-fg-muted);
+    font-weight: var(--cc-font-weight-medium);
+    white-space: nowrap;
+  }
+
+  .role {
+    text-align: center;
+  }
+
+  .permission {
+    min-inline-size: calc(var(--cc-layout-sidebar-width) * 0.75);
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-regular);
+    vertical-align: top;
+  }
+
+  .group {
+    padding: var(--cc-space-2) var(--cc-space-3);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-semibold);
+    text-align: start;
+  }
+
+  .cell {
+    color: var(--cc-color-accent);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  /* An editable cell: the checkbox alone, centred (its label is the row and column headers, for assistive tech). */
+  .control {
+    display: inline-flex;
+    justify-content: center;
+  }
+
+  .none {
+    display: inline-block;
+    inline-size: var(--cc-space-2);
+    border-block-start: thin solid var(--cc-color-border-strong);
+    vertical-align: middle;
+  }
+}

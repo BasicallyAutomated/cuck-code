@@ -1,0 +1,66 @@
+/*
+ * The wordmark: the display face at its heaviest weight (`heavy`, else bold), tight tracking, the second word in the
+ * red thread. The eye that stands in for an O is the logo's alpha as a mask over the word's colour, a square a
+ * little under the font size, sat on the baseline like a capital O. Forced colours: the eye keeps the word's (system) colour.
+ */
+@layer components {
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-display);
+    font-weight: var(--cc-font-weight-heavy);
+    letter-spacing: var(--cc-letter-spacing-tight);
+    white-space: nowrap;
+
+    /* Narrower than the name (a phone at 200% text: About's large wordmark ran 134 px out of its column), the second
+       word goes under the first instead of out of the box. */
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+  }
+
+  .md {
+    font-size: var(--cc-font-size-2xl);
+    line-height: var(--cc-line-height-2xl);
+  }
+
+  .lg {
+    gap: var(--cc-space-3);
+    font-size: calc(var(--cc-font-size-3xl) * 1.5);
+    line-height: calc(var(--cc-line-height-3xl) * 1.5);
+  }
+
+  .words {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    min-inline-size: 0;
+  }
+
+  .tail {
+    display: inline-flex;
+    align-items: baseline;
+    color: var(--cc-color-motif);
+  }
+
+  .eye {
+    --_logo: none;
+
+    display: inline-block;
+    inline-size: 0.82em;
+    block-size: 0.82em;
+    align-self: center;
+    background-color: currentcolor;
+    mask-image: var(--_logo);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+
+  @media (forced-colors: active) {
+    .eye {
+      forced-color-adjust: none;
+    }
+  }
+}

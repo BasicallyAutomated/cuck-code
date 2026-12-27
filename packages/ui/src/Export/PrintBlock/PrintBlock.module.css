@@ -1,0 +1,72 @@
+/* PrintBlock: a quiet bordered box; it stays on one page when it fits. */
+@layer components {
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+    break-inside: avoid;
+  }
+
+  .danger {
+    border-color: var(--cc-color-danger);
+  }
+
+  .label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .name {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .danger .name {
+    color: var(--cc-color-danger);
+  }
+
+  .prose {
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .code {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding-inline-start: var(--cc-space-5);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  @media print {
+    .block {
+      background: none;
+    }
+  }
+}

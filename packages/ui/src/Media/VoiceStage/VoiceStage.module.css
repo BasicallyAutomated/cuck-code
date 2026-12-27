@@ -1,0 +1,47 @@
+/*
+ * VoiceStage: one centred column. The swell and status hold the top; the transcript takes what height is left and
+ * scrolls; the controls and playback rows keep their size at the bottom. At 200% text the whole body scrolls.
+ */
+@layer components {
+  .stage {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    align-items: center;
+    min-block-size: 0;
+  }
+
+  .focus {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    align-items: center;
+    inline-size: 100%;
+    padding-block-start: var(--cc-space-4);
+  }
+
+  .transcript {
+    display: flex;
+    flex: 1 1 var(--cc-space-16);
+    flex-direction: column;
+    inline-size: 100%;
+    min-block-size: var(--cc-space-16);
+  }
+
+  .notice {
+    inline-size: min(100%, var(--cc-layout-content-max-width));
+  }
+
+  .controls,
+  .playback {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--cc-space-3);
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+  }
+}

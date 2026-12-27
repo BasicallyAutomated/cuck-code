@@ -1,0 +1,57 @@
+/*
+ * A quiet raised block (container corners, a hairline): sample at the start, text beside it; the sample moves above
+ * the text when the card is narrow (a container query, so it follows the card's own width, not the window's).
+ */
+@layer components {
+  .token-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--cc-space-3) var(--cc-space-4);
+    min-inline-size: 0;
+    padding: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+  }
+
+  .sample {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--cc-space-16);
+    max-inline-size: 100%;
+    min-block-size: var(--cc-space-12);
+  }
+
+  .body {
+    display: flex;
+    flex: 1 1 var(--cc-layout-sidebar-width);
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .title {
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  .note {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    overflow-wrap: anywhere;
+  }
+}

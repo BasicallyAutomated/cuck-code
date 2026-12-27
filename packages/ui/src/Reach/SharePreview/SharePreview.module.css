@@ -1,0 +1,74 @@
+/* SharePreview: the shared title in the ink, the text clamped with its lines kept, the link in mono, files as chips. */
+@layer components {
+  .share-preview {
+    min-inline-size: 0;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .title {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+    overflow-wrap: anywhere;
+  }
+
+  .text {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+  }
+
+  .url {
+    display: flex;
+    gap: var(--cc-space-1_5);
+    align-items: flex-start;
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .url-icon {
+    display: inline-flex;
+    flex: none;
+    padding-block-start: var(--cc-space-0_5);
+  }
+
+  .url-text {
+    min-inline-size: 0;
+    font-family: var(--cc-font-mono);
+    overflow-wrap: anywhere;
+  }
+
+  .files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skipped {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+}

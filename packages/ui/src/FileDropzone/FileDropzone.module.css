@@ -1,0 +1,59 @@
+/*
+ * FileDropzone: a dashed, sunken area (the dash says "drop here" without colour) with an icon, the prompt and the
+ * Choose files button, centred and wrapping at narrow widths. Dragging files over it lights the edge and fill
+ * with the accent; an error turns the edge danger (the error text under it carries the meaning).
+ */
+@layer components {
+  .zone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2) var(--cc-space-3);
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding-block: var(--cc-space-6);
+    padding-inline: var(--cc-space-4);
+    border: var(--cc-focus-ring-width) dashed var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg-muted);
+    text-align: center;
+    transition-property: border-color, background-color;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex-basis: 100%;
+    justify-content: center;
+    color: var(--cc-color-fg-subtle);
+  }
+
+  .prompt {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .zone[data-invalid] {
+    border-color: var(--cc-color-danger);
+  }
+
+  .zone[data-dragging] {
+    border-style: solid;
+    border-color: var(--cc-color-accent);
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  .zone[data-dragging] .icon {
+    color: var(--cc-color-accent);
+  }
+
+  .zone[data-disabled] {
+    border-color: var(--cc-color-border);
+    color: var(--cc-color-fg-subtle);
+  }
+}

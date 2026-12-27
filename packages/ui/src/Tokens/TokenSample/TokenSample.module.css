@@ -1,0 +1,83 @@
+/*
+ * One class per kind; `--_token` holds `var(<token>)`. Samples are decorative and sized in tokens, so they scale
+ * with 200% text. Motion moves the dot along its track only on a press (never on load, never looping), and reduced
+ * motion zeroes the durations (generated tokens), so it then jumps instead.
+ */
+@layer components {
+  .token-sample {
+    --_token: initial;
+    --_easing: initial;
+
+    display: flex;
+    align-items: center;
+    max-inline-size: 100%;
+  }
+
+  /* A bar exactly as long as the space step, ruled at both ends. */
+  .space .mark {
+    display: block;
+    inline-size: var(--_token);
+    max-inline-size: 100%;
+    block-size: var(--cc-space-3);
+    border-inline: thin solid var(--cc-color-accent);
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  /* A box with the corner role's radius on every corner. */
+  .radius .mark {
+    display: block;
+    inline-size: var(--cc-space-16);
+    block-size: var(--cc-space-12);
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--_token);
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  /* A raised card on the page with that elevation. */
+  .shadow .mark {
+    display: block;
+    inline-size: var(--cc-space-16);
+    block-size: var(--cc-space-12);
+    margin: var(--cc-space-2);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--_token);
+  }
+
+  /* A track the dot crosses in the duration, on the easing. */
+  .motion {
+    position: relative;
+    inline-size: calc(var(--cc-space-16) * 2);
+    block-size: var(--cc-space-4);
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .dot {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: var(--cc-space-4);
+    block-size: var(--cc-space-4);
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-accent);
+    transition: inset-inline-start var(--_token) var(--_easing);
+  }
+
+  .played {
+    inset-inline-start: calc(100% - var(--cc-space-4));
+  }
+
+  :root[data-reduced-motion='true'] .dot {
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    .space .mark,
+    .radius .mark,
+    .shadow .mark,
+    .dot {
+      outline: thin solid CanvasText;
+    }
+  }
+}

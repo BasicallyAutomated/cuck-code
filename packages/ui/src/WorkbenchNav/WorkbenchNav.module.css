@@ -1,0 +1,103 @@
+/*
+ * WorkbenchNav: groups stacked, each heading over its links. Hover, the current row's indicator, the focus ring and
+ * the touch target come from the `item` palette (primitives/pressable.module.css); only geometry is set here.
+ */
+@layer components {
+  .workbench-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-5);
+    min-inline-size: 0;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .heading {
+    display: block;
+    padding-inline: var(--cc-space-3);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .nav-list .heading {
+    padding-inline: 0;
+  }
+
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-list .items {
+    gap: 0;
+  }
+
+  .item {
+    min-inline-size: 0;
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+    text-decoration-line: none;
+  }
+
+  /* A side column's row: icon and name on one line. */
+  .sidebar {
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /* A phone's section row: icon, name over its description, and a chevron that says it leads on. */
+  .list {
+    padding-block: var(--cc-space-3);
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .link:is([aria-current='page'], [aria-current='true']) {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  /* Names wrap rather than truncate: at 200% text a long name ("Evaluate & train") stays readable. */
+  .name {
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-regular);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .chevron {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+}

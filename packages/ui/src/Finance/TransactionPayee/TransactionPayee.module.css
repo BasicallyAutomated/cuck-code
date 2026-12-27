@@ -1,0 +1,33 @@
+/* TransactionPayee: the icon beside a text column (payee, then its facts); the payee wraps rather than truncates. */
+@layer components {
+  .transaction-payee {
+    display: inline-flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .payee,
+  .open {
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .open {
+    font: inherit;
+    font-weight: var(--cc-font-weight-medium);
+    text-align: start;
+  }
+
+  .open:hover {
+    text-decoration: underline;
+  }
+}

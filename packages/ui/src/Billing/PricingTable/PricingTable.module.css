@@ -1,0 +1,33 @@
+/* PricingTable: the switch centred above auto-filling plan columns (one column when narrow); cards stretch. */
+@layer components {
+  .pricing-table {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-5);
+    min-inline-size: 0;
+  }
+
+  .interval {
+    display: flex;
+    justify-content: center;
+  }
+
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--cc-layout-sidebar-width), 100%), 1fr));
+    gap: var(--cc-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plan {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+
+    > * {
+      flex: 1 1 auto;
+    }
+  }
+}

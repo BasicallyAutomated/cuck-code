@@ -1,0 +1,16 @@
+/* TextureViewer: the 3D view of the texture, then its figures under it. */
+@layer components {
+  .viewer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  .figures {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

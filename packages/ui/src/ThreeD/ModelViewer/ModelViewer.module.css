@@ -1,0 +1,9 @@
+/* ModelViewer: the 3D view, then the model's figures under it. */
+@layer components {
+  .viewer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+}

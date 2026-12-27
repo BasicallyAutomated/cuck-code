@@ -1,0 +1,302 @@
+/*
+ * The Code tab's layout (layout only: tokens, layer features; every look is the library's). The project picker is a
+ * page column. A project fills main: its header, then the workspace taking the height left, with a usable floor on
+ * short viewports (main then scrolls the page as a whole). Inside, panes hand their content a bounded box.
+ */
+@layer features {
+  .content {
+    padding: var(--space-2) var(--space-4);
+    padding-block-end: calc(var(--space-8) + env(safe-area-inset-bottom, 0));
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      padding-inline: var(--space-6);
+    }
+  }
+
+  /* The project picker's sections (the view switch, Pinned, the projects, Chats, Scratch): one rhythm between them. */
+  .sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .page {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  /*
+   * The StateView region becomes a stretched grid item, so the project inside gets a bounded height: most of the
+   * viewport, and never less than room for a pane's header, a few lines and the agent's composer (24rem: a short
+   * window, 400% zoom or 200% text then scrolls the page instead of stacking the panes over each other).
+   */
+  .body {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: max(min(80dvh, 44rem), 24rem);
+  }
+
+  /*
+   * A chat's box on its own page (./views/chats/ChatPage.tsx): the rest of the page. No floor of its own: the one chat
+   * inside it (`.chat`) sizes its rows to the room it has, its conversation keeps its own floor and its composer's
+   * field a share of it, so the composer stays on screen on a short window, a phone and at 200% text (2026-12-11).
+   */
+  .chat-body,
+  .chat-body-small {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 0;
+  }
+
+  /*
+   * A transcript's history edge (./views/HistoryEdge.tsx): its control and an unseen copy of the failed page's line
+   * share one cell, so the edge is as tall as its tallest state and its changes never move the rows below.
+   */
+  .history-edge {
+    display: grid;
+    align-items: center;
+  }
+
+  .history-edge-cell,
+  .history-edge-sizer {
+    grid-area: 1 / 1;
+  }
+
+  .history-edge-sizer {
+    visibility: hidden;
+  }
+
+  /* The header's slot for "Chat options": its button sits among the header's controls as if it were one of them. */
+  .chat-options {
+    display: contents;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .workspace {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 0;
+    padding: var(--space-1) var(--space-2);
+    padding-block-end: calc(var(--space-2) + env(safe-area-inset-bottom, 0));
+  }
+
+  .fill {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  /*
+   * A panel's empty or error state. In a short panel it scrolls and keeps its top in view (`safe`): centred, the
+   * Tests tab's "Run the tests" sat below the window with nothing to scroll (overnight 2026-11-19).
+   */
+  .center {
+    display: grid;
+    flex: 1 1 auto;
+    place-items: safe center;
+    block-size: 100%;
+    min-block-size: 0;
+    overflow: auto;
+    padding: var(--space-4);
+  }
+
+  .pad {
+    padding: var(--space-3);
+  }
+
+  .sidebar-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    block-size: 100%;
+    min-block-size: 0;
+    padding: var(--space-2);
+    overflow: auto;
+  }
+
+  .editor {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-inline: var(--space-1);
+  }
+
+  .editor-body {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 0;
+  }
+
+  .terminal {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--space-1);
+    block-size: 100%;
+    min-block-size: 0;
+    padding: var(--space-1);
+  }
+
+  /* The agent column: the section tabs (PanelTabs: the chat and the others as tabs, or one menu when narrow). */
+  .agent {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .lead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-1);
+  }
+
+  /*
+   * The chat section fills the whole panel: the transcript takes every free row (never less than room for a part
+   * card's head and actions), the notices and the composer below it their own height.
+   */
+
+  /*
+   * The conversation takes what is left, never less than four touch targets (a fifth of a short screen at most), the
+   * notes between it and the composer at most a third of the screen (they scroll inside past that), and the composer
+   * its own height: so the composer is always on screen (2026-11-26, it was pushed off a phone).
+   */
+  .chat {
+    /*
+     * A size container (2026-12-11: in a project's chat on a short window a long draft pushed the composer
+     * past the panel's bottom): its rows are sized against the room it really has, so the conversation gives way down
+     * to its floor, and the composer's field caps at a share of this box (TextArea's `.composer`, `cqb`) as well as
+     * of the screen.
+     */
+    container-type: size;
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-rows: minmax(min(calc(var(--layout-touch-target) * 4), 20dvh), 1fr) minmax(0, auto) auto;
+    gap: var(--space-2);
+    min-block-size: 0;
+    padding: var(--space-2);
+
+    /*
+     * Beside the workspace the conversation is the panel's point: the composer's field takes at most a quarter of the
+     * chat (TextArea's `.composer` reads --cc-composer-share), so the conversation keeps the rest, and a long draft
+     * scrolls inside its field. A fixed 65% floor here left the composer less room than its field's cap, and a long
+     * draft pushed it off the bottom (2026-12-11).
+     */
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      --cc-composer-share: 25cqb;
+    }
+  }
+
+  .chat-notes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-block-size: 0;
+    max-block-size: min(33dvh, 20rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  /*
+   * A projectless chat (./views/chats/ChatPage.tsx): its session row and notice, then the conversation taking what is
+   * left (never less than four touch targets; it scrolls inside, so it opens on its newest message), then the composer
+   * its own height, always on screen.
+   */
+  .projectless {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    block-size: 100%;
+    min-block-size: 0;
+    padding: var(--space-2) var(--space-4);
+    padding-block-end: calc(var(--space-2) + env(safe-area-inset-bottom, 0));
+
+    :global([data-layout='medium']) &,
+    :global([data-layout='expanded']) & {
+      padding-inline: var(--space-6);
+    }
+  }
+
+  .projectless-transcript {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: min(calc(var(--layout-touch-target) * 4), 20dvh);
+  }
+
+  /* A section's own view (crew, plan, supervisor, the phone's openers): it scrolls in the panel. */
+  .agent-section {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-block-size: 0;
+    padding: var(--space-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .section {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-block-size: 0;
+  }
+
+  /* A zero basis keeps its content's height out of the section's floor: a card's head and its buttons. */
+  .section-body {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-block-size: calc(var(--layout-touch-target) * 1.5);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* An item of the starting context sent with its text (the working policy): it scrolls in its own box. */
+  .context-text {
+    display: flex;
+    flex-direction: column;
+    max-block-size: min(30dvh, 14rem);
+  }
+
+  .viewer {
+    display: flex;
+    flex-direction: column;
+    block-size: min(70dvh, 36rem);
+    min-block-size: 0;
+  }
+
+  /*
+   * A phone's sheet openers (the lanes' `-phone` sections: Previews, Network, Runs…) share one row and wrap, so each
+   * new one costs no height above the transcript; stacked one per row they pushed the composer under the tab bar.
+   */
+}

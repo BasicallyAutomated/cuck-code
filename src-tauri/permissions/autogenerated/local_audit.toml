@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-local-audit"
+description = "Enables the local_audit command without any pre-configured scope."
+commands.allow = ["local_audit"]
+
+[[permission]]
+identifier = "deny-local-audit"
+description = "Denies the local_audit command without any pre-configured scope."
+commands.deny = ["local_audit"]

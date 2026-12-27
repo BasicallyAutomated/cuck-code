@@ -1,0 +1,52 @@
+/*
+ * AccessibilityOption: the icon in the muted ink beside the control column. A choice puts its label above the
+ * segments, wrapping them under it when the row is narrow; the status line is small and quiet (what the OS decided).
+ */
+@layer components {
+  .accessibility-option {
+    display: flex;
+    gap: var(--cc-space-3);
+    align-items: flex-start;
+    min-inline-size: 0;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    margin-block-start: var(--cc-space-0_5);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .main {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2) var(--cc-space-4);
+    align-items: center;
+    justify-content: space-between;
+    min-inline-size: 0;
+  }
+
+  .label {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .status {
+    margin: 0;
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    overflow-wrap: anywhere;
+  }
+}

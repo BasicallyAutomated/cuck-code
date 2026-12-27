@@ -1,0 +1,15 @@
+/* The "Overlays and navigation" gallery section: layout of its own frames only. */
+@layer features {
+  /* A SplitPane fills a bounded box: this frame gives it one (on compact layouts the panes stack instead). */
+  .split-frame {
+    block-size: calc(var(--layout-min-row) * 6);
+    min-inline-size: 0;
+    overflow: hidden;
+    border: thin solid var(--color-border);
+    border-radius: var(--radius-container);
+  }
+
+  :global([data-layout='compact']) .split-frame {
+    block-size: auto;
+  }
+}

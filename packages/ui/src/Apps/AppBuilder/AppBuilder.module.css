@@ -1,0 +1,43 @@
+/*
+ * AppBuilder: the tools on one wrapping row; on expanded layouts three columns (blocks, properties, preview) that
+ * scroll on their own under the tools, divided by hairlines; elsewhere one panel at a time (Tabs).
+ */
+@layer components {
+  .app-builder {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-3);
+  }
+
+  .status {
+    display: inline-flex;
+    margin-inline-start: auto;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--cc-space-4);
+    align-items: start;
+  }
+
+  .column {
+    min-inline-size: 0;
+    padding-inline-end: var(--cc-space-4);
+    border-inline-end: thin solid var(--cc-color-border);
+
+    &:last-child {
+      padding-inline-end: 0;
+      border-inline-end: none;
+    }
+  }
+}

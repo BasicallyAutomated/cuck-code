@@ -1,0 +1,45 @@
+/* SoftAsk: a quiet outline card; the benefits a short checked list in the accent; the note in the muted ink. */
+@layer components {
+  .soft-ask {
+    min-inline-size: 0;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  .benefits {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1_5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .benefit {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: flex-start;
+  }
+
+  .check {
+    display: inline-flex;
+    flex: none;
+    padding-block-start: var(--cc-space-0_5);
+    color: var(--cc-color-accent);
+  }
+
+  .note {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

@@ -1,0 +1,57 @@
+/*
+ * Scrollbars, themed ONCE for every scroller in the app (timeline, sidebar, composer, code blocks, dialogs,
+ * menus, pages) — components never style scrollbars (local/scrollbar-gate).
+ *
+ *  - Standard path (Chromium, Firefox, Safari 26.2+, WebKitGTK 2.52.3+): `scrollbar-color` is inherited, so
+ *    :root colors them all; `scrollbar-width` is not, so every element gets `thin`.
+ *  - Legacy path (Safari < 26.2, WebKitGTK < 2.52.3): only `::-webkit-scrollbar*`, and only when the brand
+ *    picks `webkit-pseudo` (html[data-scrollbars], set by UiProvider from brand.scrollbar.legacyStrategy).
+ *    `native` leaves the OS overlay scrollbars, tinted by color-scheme. Gated on `not (scrollbar-color)`
+ *    because WebKit ignores the pseudo-elements once a standard property is non-auto, and Firefox ESR
+ *    partially honours them.
+ */
+@layer base {
+  @supports (scrollbar-color: auto) {
+    :root {
+      scrollbar-color: var(--cc-color-scrollbar-thumb) var(--cc-color-scrollbar-track);
+    }
+
+    *,
+    *::before,
+    *::after {
+      scrollbar-width: thin;
+    }
+  }
+
+  @supports not (scrollbar-color: auto) {
+    /* Pseudo-element scrollbars size in physical width/height (thickness of the vertical/horizontal bar). */
+    :root[data-scrollbars='webkit-pseudo']::-webkit-scrollbar,
+    :root[data-scrollbars='webkit-pseudo'] ::-webkit-scrollbar {
+      width: var(--cc-scrollbar-size);
+      height: var(--cc-scrollbar-size);
+    }
+
+    :root[data-scrollbars='webkit-pseudo']::-webkit-scrollbar-track,
+    :root[data-scrollbars='webkit-pseudo'] ::-webkit-scrollbar-track {
+      background-color: var(--cc-color-scrollbar-track);
+    }
+
+    :root[data-scrollbars='webkit-pseudo']::-webkit-scrollbar-thumb,
+    :root[data-scrollbars='webkit-pseudo'] ::-webkit-scrollbar-thumb {
+      border: var(--cc-space-0_5) solid transparent;
+      border-radius: var(--cc-radius-full);
+      background-clip: padding-box;
+      background-color: var(--cc-color-scrollbar-thumb);
+    }
+
+    :root[data-scrollbars='webkit-pseudo']::-webkit-scrollbar-thumb:hover,
+    :root[data-scrollbars='webkit-pseudo'] ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--cc-color-scrollbar-thumb-hover);
+    }
+
+    :root[data-scrollbars='webkit-pseudo']::-webkit-scrollbar-corner,
+    :root[data-scrollbars='webkit-pseudo'] ::-webkit-scrollbar-corner {
+      background-color: transparent;
+    }
+  }
+}

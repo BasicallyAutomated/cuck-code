@@ -1,0 +1,114 @@
+#!/bin/sh
+# snapshot [--site <file>] <snapshotPath>        the self target's snapshot step (a cold copy)
+#
+# Planned by the runner only for a deploy that cannot be undone (a migration that rebuilds a table, a data step):
+#   1. takes the target lock (CCSU_LOCK) unless the caller holds it;
+#      then checks the copy fits and still leaves CCSU_SNAPSHOT_RESERVE_KB free (the disk is often shared with other
+#      services). If it does not, the oldest finished snapshots of this data folder go, only as many as it needs; if
+#      that is still not enough it stops here, with the service never stopped;
+#   2. stops the service (`docker compose stop -t CCSU_STOP_TIMEOUT`): Docker's SIGTERM drains every turn to its
+#      next step boundary and the old process closes its databases cleanly;
+#   3. copies the data folder (CCSU_DATA_DIR) into <snapshotPath>, except CCSU_SNAPSHOT_EXCLUDE (the projects, which
+#      live on their own disk, and the logs), keeping owners, modes and sparse files;
+#   4. writes manifest.sha256 over every file, then COMPLETE, and syncs; then keeps the newest CCSU_SNAPSHOT_KEEP
+#      finished snapshots of this data folder (this one included) and removes older ones;
+#   5. leaves the service stopped: the runner's restart step brings the new image up.
+# A copy taken this way is consistent across every database and the drained checkpoints, which a per-file hot copy is
+# not. On any failure it starts the service again and removes the partial copy, so "the deploy stopped" really means
+# nothing changed. A complete snapshot already at <snapshotPath> is a pass (a re-run after a runner restart).
+set -eu
+CCSU_SCRIPT="snapshot"
+here="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+# shellcheck source=../lib/common.sh
+. "$here/../lib/common.sh"
+ccsu_parse_site "$@"
+shift "$CCSU_SHIFT"
+ccsu_need CCSU_DATA_DIR
+[ $# -eq 1 ] || CCSU_DIE_CODE=2 ccsu_die "usage: snapshot [--site <file>] <snapshotPath>"
+snap="$1"
+ccsu_safe_dir "the snapshot path" "$snap"
+ccsu_safe_dir "CCSU_DATA_DIR" "$CCSU_DATA_DIR"
+case "$snap/" in "$CCSU_DATA_DIR"/*) CCSU_DIE_CODE=2 ccsu_die "the snapshot cannot be inside the data folder" ;; esac
+[ -d "$CCSU_DATA_DIR" ] || ccsu_die "no data folder at $CCSU_DATA_DIR"
+case "$CCSU_SNAPSHOT_KEEP" in '' | *[!0-9]* | 0*) CCSU_DIE_CODE=2 ccsu_die "CCSU_SNAPSHOT_KEEP must be a whole number from 1 up" ;; esac
+case "$CCSU_SNAPSHOT_RESERVE_KB" in '' | *[!0-9]* | 0?*) CCSU_DIE_CODE=2 ccsu_die "CCSU_SNAPSHOT_RESERVE_KB must be a whole number" ;; esac
+ccsu_relock "$@"
+
+if ccsu_snapshot_ok "$snap"; then
+  ccsu_compose stop -t "$CCSU_STOP_TIMEOUT" "$CCSU_SERVICE"
+  ccsu_say "a complete snapshot is already at $snap"
+  exit 0
+fi
+
+snaps="$(dirname -- "$snap")"
+mkdir -p -- "$snaps"
+
+# The other finished snapshots of this data folder, oldest first. Unfinished ones, another target's, and what a restore
+# set aside (<snapshot>.replaced-<time>) are never listed, so never removed.
+older_snapshots() {
+  for d in "$snaps"/*.snapshot; do
+    if [ "$d" != "$snap" ] && [ ! -L "$d" ] && [ -f "$d/COMPLETE" ] &&
+      grep -Fxq -- "from $CCSU_DATA_DIR" "$d/COMPLETE"; then
+      printf '%s %s\n' "$(stat -c %Y -- "$d/COMPLETE")" "$d"
+    fi
+  done | sort -n | cut -d' ' -f2-
+}
+drop_snapshot() {
+  ccsu_say "removing the old snapshot $1 ($2)"
+  rm -rf -- "$1"
+}
+free_kb() { df -Pk -- "$snaps" | awk 'NR == 2 { print $4 }'; }
+
+# Room first, while the service still runs: a copy that fills the disk also breaks whatever shares it.
+need_kb="$(
+  ccsu_entries "$CCSU_DATA_DIR" | while IFS= read -r name; do
+    if ccsu_list_has "$CCSU_SNAPSHOT_EXCLUDE" "$name"; then continue; fi
+    du -skx -- "$CCSU_DATA_DIR/$name" 2>/dev/null || true
+  done | awk '{ n += $1 } END { printf "%.0f", n }'
+)"
+want_kb=$((need_kb + CCSU_SNAPSHOT_RESERVE_KB))
+while [ "$(free_kb)" -lt "$want_kb" ]; do
+  oldest="$(older_snapshots | head -n 1)"
+  [ -n "$oldest" ] || ccsu_die "not enough room for the snapshot at $snaps: it needs $((need_kb / 1024)) MB and must leave $((CCSU_SNAPSHOT_RESERVE_KB / 1024)) MB, and $(($(free_kb) / 1024)) MB is free. Nothing was stopped or changed"
+  drop_snapshot "$oldest" "to make room"
+done
+
+stopped=0
+done_ok=0
+on_exit() {
+  [ "$done_ok" = 1 ] && return 0
+  rm -rf -- "$snap"
+  if [ "$stopped" = 1 ]; then
+    ccsu_say "the snapshot failed: starting $CCSU_SERVICE again (nothing changed)"
+    ccsu_compose start "$CCSU_SERVICE" >/dev/null 2>&1 || ccsu_say "could not start $CCSU_SERVICE again"
+  fi
+}
+trap on_exit EXIT
+trap 'exit 130' INT TERM
+
+rm -rf -- "$snap"
+mkdir -m 0700 -- "$snap"
+
+stopped=1
+ccsu_say "stopping $CCSU_SERVICE (up to ${CCSU_STOP_TIMEOUT}s for every turn to reach a step boundary)"
+ccsu_compose stop -t "$CCSU_STOP_TIMEOUT" "$CCSU_SERVICE"
+
+ccsu_entries "$CCSU_DATA_DIR" >"$snap/.entries"
+while IFS= read -r name; do
+  if ccsu_list_has "$CCSU_SNAPSHOT_EXCLUDE" "$name"; then continue; fi
+  cp -a --sparse=always -- "$CCSU_DATA_DIR/$name" "$snap/"
+done <"$snap/.entries"
+rm -f -- "$snap/.entries"
+ccsu_manifest "$snap"
+files="$(wc -l <"$snap/manifest.sha256" | tr -d ' ')"
+printf 'taken %s\nfrom %s\nfiles %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$CCSU_DATA_DIR" "$files" >"$snap/COMPLETE"
+sync
+done_ok=1
+extra=$(($(older_snapshots | wc -l) + 1 - CCSU_SNAPSHOT_KEEP))
+if [ "$extra" -gt 0 ]; then
+  # The snapshot is taken: a folder that will not go is a note, never a failed deploy.
+  older_snapshots | head -n "$extra" | while IFS= read -r old; do
+    drop_snapshot "$old" "keeping $CCSU_SNAPSHOT_KEEP" || ccsu_say "could not remove $old (kept)"
+  done
+fi
+ccsu_say "snapshot of $CCSU_DATA_DIR at $snap ($files files); $CCSU_SERVICE stays stopped for the restart"

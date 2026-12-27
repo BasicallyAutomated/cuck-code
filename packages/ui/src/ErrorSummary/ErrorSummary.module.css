@@ -1,0 +1,52 @@
+/*
+ * ErrorSummary: a danger-tinted panel with a strong danger edge at its inline start (a shape cue besides the
+ * colour), the error icon and heading, then the links. Focused programmatically, it shows the brand's focus ring.
+ */
+@layer components {
+  .summary {
+    box-sizing: border-box;
+    padding-block: var(--cc-space-3);
+    padding-inline: var(--cc-space-4);
+    border: thin solid var(--cc-color-danger);
+    border-inline-start-width: var(--cc-space-1);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-danger-subtle);
+    color: var(--cc-color-fg);
+  }
+
+  /* Programmatic focus target (tabIndex -1): no ring after a pointer submit, a ring after keyboard use. */
+  .summary:focus {
+    outline: 0;
+  }
+
+  .summary:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  .body {
+    display: grid;
+    gap: var(--cc-space-2);
+  }
+
+  .title {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-danger);
+  }
+
+  .list {
+    display: grid;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding-inline-start: var(--cc-space-5);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

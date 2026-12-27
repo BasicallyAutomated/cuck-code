@@ -1,0 +1,64 @@
+/*
+ * PermissionModeBadge: a soft pill (Badge's geometry) whose icon carries the tone as an indicator ink; the word stays
+ * in the body ink on every tint. The transparent edge outlines the pill in forced colours.
+ */
+@layer components {
+  .permission-mode-badge {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    align-items: center;
+    max-inline-size: 100%;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-1_5) var(--cc-space-2);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-pill);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+    white-space: nowrap;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .neutral {
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .neutral .icon {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .accent {
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  .accent .icon {
+    color: var(--cc-color-accent);
+  }
+
+  .warning {
+    background-color: var(--cc-color-warning-subtle);
+  }
+
+  .warning .icon {
+    color: var(--cc-color-warning);
+  }
+
+  .danger {
+    background-color: var(--cc-color-danger-subtle);
+  }
+
+  .danger .icon {
+    color: var(--cc-color-danger);
+  }
+}

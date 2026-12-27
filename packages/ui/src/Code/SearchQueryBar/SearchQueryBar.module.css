@@ -1,0 +1,20 @@
+/* SearchQueryBar: a narrow column of fields (it sits in a side bar); the toggles wrap side by side. */
+@layer components {
+  .search-query-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-3);
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+}

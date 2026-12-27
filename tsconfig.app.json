@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["vite/client", "@testing-library/jest-dom/vitest"]
+  },
+  "include": [
+    "src",
+    "packages/ui/src",
+    "packages/chat-ui/src",
+    "scripts/portability/bare-host",
+    "tests/unit",
+    "tests/browser",
+    "tests/setup",
+    "brand",
+    "config"
+  ],
+  "exclude": ["src/**/*.worker.ts", "src/api/worker/**"]
+}

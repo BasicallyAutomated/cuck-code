@@ -1,0 +1,81 @@
+# cargo-deny policy for the Tauri crate (run by scripts/ci-supply-chain.sh with --config scripts/deny.toml).
+# Kept in scripts/ with the other supply-chain tooling; src-tauri/ holds only the crate itself.
+# Docs: https://embarkstudios.github.io/cargo-deny/checks/cfg.html (written against cargo-deny 0.20).
+
+[graph]
+# Every platform we ship or keep compiling (mobile: `cargo check` spikes), so platform-only crates are checked too.
+targets = [
+  "x86_64-unknown-linux-gnu",
+  "x86_64-pc-windows-msvc",
+  "aarch64-apple-darwin",
+  "x86_64-apple-darwin",
+  "aarch64-linux-android",
+  "aarch64-apple-ios",
+]
+all-features = false
+
+[advisories]
+# Vulnerabilities always fail. Yanked versions fail: a yank is usually a broken or compromised release.
+yanked = "deny"
+# Tauri's Linux stack depends on the archived gtk-rs GTK3 bindings (RUSTSEC "unmaintained" notices); replacing
+# them is upstream's job, so only crates we depend on directly fail on "unmaintained".
+unmaintained = "workspace"
+# Every ignore needs { id, reason } and a review date in the reason.
+ignore = []
+
+[licenses]
+# The shipped allowlist of config/licenses.ts (SHIPPED_ALLOW without the font licence OFL-1.1): permissive
+# licences only. scripts/licenses.test.ts keeps the two equal, so change both together, after reading the licence.
+# `pnpm check:licenses` applies the same policy to the crates (licenses/crates.json); this is the second check,
+# against crates.io's own metadata, in the container lane and the weekly supply-chain workflow (docs/licensing.md).
+allow = [
+  "MIT",
+  "MIT-0",
+  "ISC",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "0BSD",
+  "Zlib",
+  "BSL-1.0",
+  "Unlicense",
+  "CC0-1.0",
+  "BlueOak-1.0.0",
+  "Python-2.0",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.93
+# The list is shared by every target; not every license appears on every platform.
+unused-allowed-license = "allow"
+# Reviewed copyleft, one crate at a time: the crate EXCEPTIONS of config/licenses.ts (with the reason and the
+# obligation) and this list name the same crates. MPL-2.0 is file-level copyleft: linking the unmodified crates is
+# fine; changed files would have to be published.
+exceptions = [
+  { crate = "cssparser", allow = ["MPL-2.0"] },
+  { crate = "cssparser-macros", allow = ["MPL-2.0"] },
+  { crate = "dtoa-short", allow = ["MPL-2.0"] },
+  { crate = "option-ext", allow = ["MPL-2.0"] },
+  { crate = "selectors", allow = ["MPL-2.0"] },
+]
+
+[licenses.private]
+# The app crate itself is unpublished (publish = false) and needs no license entry.
+ignore = true
+
+[bans]
+# Tauri's tree has many unavoidable duplicate versions (windows-sys, bitflags, …); report, don't fail.
+multiple-versions = "warn"
+# `*` requirements make builds depend on whatever is newest — never allowed.
+wildcards = "deny"
+allow-wildcard-paths = true
+highlight = "all"
+
+[sources]
+# Only crates.io. Git dependencies bypass the registry (no immutable versions, no yank, no publish age).
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

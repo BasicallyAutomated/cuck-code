@@ -1,0 +1,7 @@
+/* ApplicationSurface: an inset focus ring (the surface usually sits in a clipped box). */
+@layer components {
+  .surface:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: calc(var(--cc-focus-ring-width) * -1);
+  }
+}

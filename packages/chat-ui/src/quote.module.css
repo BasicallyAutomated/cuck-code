@@ -1,0 +1,68 @@
+/*
+ * Quotes (ReplyPreview above the composer, QuotedMessage inside a reply): the author over the quoted words, set off
+ * by a quiet bar at the inline start. The bar is a border, so forced colors still draw it.
+ */
+@layer components {
+  .preview {
+    display: flex;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3) var(--cc-space-1);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .quote {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding-inline-start: var(--cc-space-3);
+    border-inline-start: var(--cc-space-0_5) solid var(--cc-color-accent);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    text-align: start;
+  }
+
+  .quote.standalone {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    padding-block: var(--cc-space-1);
+    padding-inline-end: var(--cc-space-3);
+    border-start-end-radius: var(--cc-radius-control);
+    border-end-end-radius: var(--cc-radius-control);
+    border-inline-start-color: var(--cc-color-border-strong);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+  }
+
+  /* A quote that is a button: the hover tint of its own surface; the Pressable stylesheet draws the focus ring. */
+  .quote.jump:hover {
+    background-color: var(--cc-color-surface-sunken-hover);
+  }
+
+  .author {
+    overflow: hidden;
+    font-weight: var(--cc-font-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .excerpt {
+    overflow: hidden;
+    color: var(--cc-color-fg-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .two-lines {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+  }
+}

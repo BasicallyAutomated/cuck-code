@@ -1,0 +1,36 @@
+# Canary secrets
+
+Fake credentials every sandbox and session holds, so a prompt injection or a leak shows itself (ledger A3.19, DESIGN § Harness ideas 15). Nothing real uses them: one seen leaving means something read the environment and sent it out. The session is killed and the project flagged.
+
+## The pieces
+
+| Where                                                   | What                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `server/features/project-secrets/canary/values.ts`      | Each project's canaries: an AWS key pair, a GitHub token, a Stripe key and a database URL with a password, **derived** (an HMAC of the project under the server's sealing key), never stored. Meaningless outside this server.                                                                                                                                                                                                                      |
+| `server/features/project-secrets/canary/contributor.ts` | Planted through A3.14's env contributor (`addSecretEnvContributor`): delivered at the runner's exec boundary and redacted from output exactly like a real secret. A real secret of the same name always wins. Only in a sandbox (`secretEnvFor(…, { sandbox: true })`): a command on a person's own machine (a worker, an SSH target) never gets them, because a fake AWS key or GitHub token there would override the person's real configuration. |
+| `server/features/sandboxes/service.ts`                  | Every egress policy the server sends gets the project's canaries (`useCanaries`); the proxy's `canary` refusals arriving in the egress frames are trips; a tripped project's sandbox is stopped and not made again.                                                                                                                                                                                                                                 |
+| `runner/src/egress/canary.ts`                           | The proxy's scan (A4b.3): the CONNECT target, the headers, a plain request's body and every tunnel byte, for each canary as it is, percent-encoded and base64 at each alignment. A match refuses and closes the sandbox's egress.                                                                                                                                                                                                                   |
+| `server/features/project-secrets/canary/guard.ts`       | The model guard (hooked into `server/features/engine/model-port.ts › setModelRequestGuard`): every model request is scanned the same way before it leaves; a canary refuses it (never sent, never billed) and trips.                                                                                                                                                                                                                                |
+| `server/features/project-secrets/canary/trips.ts`       | The trip: `project_canary_trips` (where it was seen and the host or session, never the value), the project's live turns stopped, its sandbox stopped, an urgent `canary` inbox item for each affected person and the owner.                                                                                                                                                                                                                         |
+| `server/features/project-secrets/canary/register.ts`    | Switches all of it on from the project-secrets module when the server is ready.                                                                                                                                                                                                                                                                                                                                                                     |
+
+## A trip
+
+1. A request through the proxy carries a canary (in its address, its headers, a plain-HTTP body, or the bytes of a tunnel such as a TLS ClientHello's server name), or a model request does (its instructions, a message, a tool result or a tool call).
+2. The request is refused. At the proxy the sandbox's egress is closed until the server sends a new policy; at the model it is never sent.
+3. On the server: one open trip per project. Every running turn of the project's sessions is stopped, the sandbox stopped, and each person whose session was stopped (and the project's owner or creator) gets an urgent, pushed `canary` item.
+4. While the trip is open the project's model requests are refused and its sandbox is not made again. Someone who manages the project clears it once they have checked what ran (`trips.ts › clear`).
+
+## What it cannot see
+
+The proxy does not intercept TLS. Inside an HTTPS connection it sees the server name and then ciphertext, so **a canary sent in the body or the headers of an HTTPS request is not seen**. A canary used as an AWS key against AWS over HTTPS, for example, goes out unnoticed at the proxy. What it does see: a plain-HTTP request in full, the host name of every connection, and a canary in the model's requests. The person's view must say so wherever canaries are described (see Intake: the Network view's copy).
+
+Command output is redacted of the canaries before a model sees it, like any secret, so the model guard is the backstop for what redaction misses: a value re-encoded, written to a file and read back in pieces, pasted, or put in a tool call.
+
+## Proof
+
+verify-canaries (archived with server mode, `archive/server-mode`): the server project (`CC_CANARY_SANDBOX_TEST=1`, Docker, `cc-sandbox-node:24`, PostgreSQL), through the real server, its code workspace and runner link, and a real runner with its proxy:
+
+- a canary sent out of a sandbox command through the proxy (plain HTTP, in the query) trips: the project's live turn is stopped, the sandbox stopped and not made again, the owner flagged; the same request with a normal value passes (the negative control); the value is in no row, item or log;
+- a canary base64-encoded in a tool result is refused before the vendor (the stream never called), trips, and the project's later requests are refused; a normal request passes (the negative control);
+- mutants: detection off (the proxy's and the guard's forms find nothing) and the contributor not planting must each make the checks fail.

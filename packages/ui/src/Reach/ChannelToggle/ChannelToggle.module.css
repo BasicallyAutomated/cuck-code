@@ -1,0 +1,32 @@
+/* ChannelToggle: the checkbox box (Pressable's `control` look), centred in its cell; a saving cell pulses its box. */
+@layer components {
+  .channel-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--cc-layout-touch-target);
+    min-block-size: var(--cc-layout-touch-target);
+  }
+
+  .box {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-icon-size-md);
+    block-size: var(--cc-icon-size-md);
+    border-radius: var(--cc-radius-inline);
+  }
+
+  .indicator {
+    display: inline-flex;
+  }
+
+  .indicator[data-unchecked] {
+    visibility: hidden;
+  }
+
+  .channel-toggle[data-pending] .box {
+    cursor: progress;
+  }
+}

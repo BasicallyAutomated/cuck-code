@@ -1,0 +1,25 @@
+/* PromptSuggest: an option is the prompt's title over one line of its text, both kept to one line. */
+@layer components {
+  .prompt {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .title {
+    overflow: hidden;
+    font-weight: var(--cc-font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .preview {
+    overflow: hidden;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@cuckcode/memory",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "The memory engine's contract: anchors, kinds, provenance, supersession and revisions, with storage, visibility, exclusion, embedder and jobs ports a host implements, and the host-neutral tool shape.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./tools": "./src/tools/types.ts",
+    "./testing": "./src/testing/conformance.ts"
+  }
+}

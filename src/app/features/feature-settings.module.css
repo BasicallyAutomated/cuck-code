@@ -1,0 +1,20 @@
+/*
+ * A settings section's frame (FeatureSettingsSections): where a revealed section scrolls to, and its ring while it
+ * is pointed out (a search result or a `?settings=<group>/<section>` link). The ring fades with the motion tokens, so
+ * reduced motion shows it and takes it away without a fade.
+ */
+@layer features {
+  .frame {
+    scroll-margin-block-start: var(--space-4);
+    border-radius: var(--radius-container);
+    outline: var(--focus-ring-width) solid transparent;
+    outline-offset: var(--focus-ring-offset);
+    transition-property: outline-color;
+    transition-duration: var(--duration-slow);
+    transition-timing-function: var(--easing-standard);
+  }
+
+  .flash {
+    outline-color: var(--focus-ring-color);
+  }
+}

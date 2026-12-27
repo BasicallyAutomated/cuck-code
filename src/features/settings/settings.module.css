@@ -1,0 +1,117 @@
+/*
+ * The settings dialog (SettingsDialog). Where there is room (medium and expanded layouts, the desktop window): the
+ * navigation on the inline-start side and the open group beside it, each scrolling on its own inside a dialog of
+ * fixed height, so moving between groups never resizes the window. On a phone: one page at a time (the groups list,
+ * or one group), scrolling with the dialog itself.
+ *
+ * The two-pane height is the `wide` dialog's body: the window less the centred window's margin (its max block size,
+ * twice --space-8) and the safe area, less its padding (twice --space-6), the gap after its visually hidden title
+ * (--space-4) and --space-1 of slack for its border. It is the kit's `wide` dialog (same height as `full`).
+ */
+@layer features {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr);
+    gap: var(--space-6);
+    block-size: calc(
+      100dvh - var(--space-16) - var(--space-12) - var(--space-4) - var(--space-1) - env(safe-area-inset-top, 0) -
+        env(safe-area-inset-bottom, 0)
+    );
+    min-block-size: 0;
+
+    :global([data-layout='medium']) & {
+      grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline-end: var(--space-2);
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /*
+   * The open group's row: the kit's selected-row look (the accent's subtle fill and the motif's tick at its start),
+   * drawn on the row's own list item, because the kit's NavAction marks a current row in words only (a request to
+   * draw it like a current NavItem is filed). The row itself is the NavAction.
+   */
+  .nav-row {
+    position: relative;
+    border-radius: var(--radius-control);
+  }
+
+  .nav-row-current {
+    background-color: var(--color-accent-subtle);
+  }
+
+  .nav-row-current::before {
+    position: absolute;
+    inset-block: 30%;
+    inset-inline-start: var(--space-1);
+    inline-size: var(--focus-ring-width);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-motif);
+    content: '';
+  }
+
+  .pane {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline-end: var(--space-2);
+  }
+
+  .pane-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    inline-size: 100%;
+    max-inline-size: var(--layout-content-max-width);
+    padding-block-end: var(--space-8);
+  }
+
+  /* The open group's title, clear of the dialog's Close button in the top-end corner. */
+  .pane-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-inline-end: var(--space-10);
+  }
+
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-block-end: calc(var(--space-8) + env(safe-area-inset-bottom, 0));
+  }
+
+  /* A phone page's title row: Back (on a group's page), the title, clear of Close. */
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    min-block-size: var(--layout-touch-target);
+    padding-inline-end: var(--space-10);
+  }
+
+  .page-title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+}

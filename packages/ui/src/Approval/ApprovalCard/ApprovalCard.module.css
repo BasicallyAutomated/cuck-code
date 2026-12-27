@@ -1,0 +1,183 @@
+/*
+ * ApprovalCard: a quiet bordered record (a hairline on the page's own surface, like PartCard). Waiting for a person,
+ * its inline-start edge takes the accent (the danger colour for a destructive preset); the status is also in words.
+ */
+@layer components {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-3);
+    padding-inline: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .compact {
+    gap: var(--cc-space-2);
+    padding-block: var(--cc-space-2);
+  }
+
+  .attention {
+    border-color: var(--cc-color-accent);
+    border-inline-start: var(--cc-space-1) solid var(--cc-color-accent);
+  }
+
+  .danger {
+    border-color: var(--cc-color-danger);
+    border-inline-start: var(--cc-space-1) solid var(--cc-color-danger);
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .head-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .title {
+    display: inline-flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: var(--cc-space-0_5) var(--cc-space-2);
+    align-items: baseline;
+    min-inline-size: 0;
+  }
+
+  .kind {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .subject {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .mono {
+    font-family: var(--cc-font-mono);
+    font-variant-ligatures: none;
+  }
+
+  .status {
+    display: inline-flex;
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+  }
+
+  .preview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .legend {
+    margin-block-end: var(--cc-space-2);
+    padding: 0;
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .actions,
+  .confirm,
+  .decided,
+  .result {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .timer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+    color: var(--cc-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .urgent {
+    color: var(--cc-color-warning);
+  }
+
+  /* Press-and-hold (a Pressable): the fill grows across the button while the pointer is down. */
+  .hold {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-3);
+    border-radius: var(--cc-radius-control);
+    font-weight: var(--cc-font-weight-semibold);
+    touch-action: none;
+    user-select: none;
+  }
+
+  .hold-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--cc-color-accent-subtle);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .hold-fill:dir(rtl) {
+    transform-origin: right center;
+  }
+
+  /* Four slow durations: the hold (HOLD_MS in ApprovalCard.tsx); 0 under reduced motion (the timer still runs). */
+  .holding .hold-fill {
+    transform: scaleX(1);
+    transition: transform calc(var(--cc-duration-slow) * 4) linear;
+  }
+
+  .hold-label {
+    position: relative;
+  }
+}

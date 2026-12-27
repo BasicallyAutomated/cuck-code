@@ -1,0 +1,68 @@
+/**
+ * Copy owned by the coordination room (src/features/code/views/room): the project's and the organisation's channel
+ * where people and agent sessions post free text, claims, allocations, needs, blocks, hand-offs and releases.
+ */
+export const room = {
+  label: 'Room',
+  title: 'Room',
+  intro:
+    'Where people and agents say what they are using and what they need. Every agent in the room reads your post at its next step.',
+  regionLabel: 'Room posts',
+  scopeLabel: 'Which room',
+  scope: { project: 'Project', org: 'App-wide' },
+  errorTitle: 'Couldn’t load the room',
+  empty: { title: 'Nothing posted yet', description: 'Posts, claims and hand-offs from people and agents show here.' },
+  older: 'Show older posts',
+  informs: 'The room informs: nothing posted here approves a prompt, raises a mode or answers for anyone.',
+  kind: {
+    text: 'Message',
+    claim: 'Claim',
+    allocation: 'Allocation',
+    need: 'Need',
+    block: 'Blocked',
+    handoff: 'Hand-off',
+    release: 'Released',
+    notice: 'Notice',
+  },
+  resourceKind: { machine: 'Machine', path: 'Path', resource: 'Resource' },
+  state: { active: 'Active', released: 'Released', expired: 'Ended' },
+  author: { agent: '{name} (agent)', person: '{name}', system: 'System' },
+  post: {
+    item: '{author} · {kind}',
+    resource: '{kind}: {name}',
+    until: 'Until {time}',
+    forAgent: 'For {name}',
+    at: '{time}',
+  },
+  holding: {
+    title: 'Held now',
+    none: 'Nothing is claimed in this room.',
+    release: 'Release',
+    released: 'Claim released',
+    failed: 'Couldn’t release the claim',
+  },
+  composer: {
+    title: 'Post to the room',
+    kind: 'Kind',
+    text: 'Message',
+    note: 'Note (optional)',
+    resourceKind: 'What',
+    resource: 'Name',
+    resourceHelp: 'A machine (vega), a path (server/auth/) or any resource.',
+    minutes: 'Minutes',
+    forAgent: 'For agent',
+    noAgents: 'No agent is in the room to give it to.',
+    send: 'Post',
+    failed: 'Couldn’t post to the room',
+    heldBy: '{name} holds {resource} until {time}.',
+  },
+  lead: {
+    current: 'Lead agent: {name}',
+    label: 'Lead agent',
+    none: 'No lead',
+    help: 'The lead may allocate resources and release anyone’s claim. It cannot approve anything.',
+    failed: 'Couldn’t set the lead',
+  },
+  agentOption: '{name}',
+  agents: { title: 'Agents in the room: {count}', none: 'No agent has joined this room yet.' },
+} as const;

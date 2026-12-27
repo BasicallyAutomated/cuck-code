@@ -1,0 +1,29 @@
+/* CaseAge: an icon-led line in the state's ink (the words say the state too); tokens only. */
+@layer components {
+  .age {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    align-items: center;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .due-soon {
+    color: var(--cc-color-fg);
+
+    .icon {
+      color: var(--cc-color-warning);
+    }
+  }
+
+  .overdue {
+    font-weight: var(--cc-font-weight-semibold);
+    color: var(--cc-color-danger);
+  }
+}

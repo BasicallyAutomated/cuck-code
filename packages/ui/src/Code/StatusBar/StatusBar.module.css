@@ -1,0 +1,101 @@
+/*
+ * StatusBar: a quiet sunken strip with a hairline above it, small sans text in the muted ink. Two sides that wrap
+ * independently; buttons are ghost Pressables with compact geometry (states and focus: pressable.module.css).
+ */
+@layer components {
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--cc-space-2);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding-inline: var(--cc-space-1);
+    border-block-start: thin solid var(--cc-color-border);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg-muted);
+    font-family: var(--cc-font-sans);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .entry {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-1_5);
+    white-space: nowrap;
+  }
+
+  /* Geometry only: the ghost palette (pressable.module.css) owns its ink and states. */
+  .button {
+    border-radius: var(--cc-radius-control);
+  }
+
+  .visible,
+  .counts {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .text {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .icon,
+  .error-icon,
+  .warning-icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .error-icon {
+    color: var(--cc-color-danger);
+  }
+
+  .warning-icon {
+    color: var(--cc-color-warning);
+  }
+
+  .count {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .count + .warning-icon,
+  .count + .icon {
+    margin-inline-start: var(--cc-space-1);
+  }
+
+  /* An item's tone colours its icon (the words stay in the muted ink). */
+  .accent .icon {
+    color: var(--cc-color-accent);
+  }
+
+  .success .icon {
+    color: var(--cc-color-success);
+  }
+
+  .warning .icon {
+    color: var(--cc-color-warning);
+  }
+
+  .danger .icon {
+    color: var(--cc-color-danger);
+  }
+}

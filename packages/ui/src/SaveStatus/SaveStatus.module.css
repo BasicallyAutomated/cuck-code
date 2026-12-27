@@ -1,0 +1,17 @@
+/* SaveStatus: one short muted line; a failure keeps the regular ink so Retry stands out. */
+@layer components {
+  .save {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1_5);
+    align-items: center;
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .error {
+    color: var(--cc-color-fg);
+  }
+}

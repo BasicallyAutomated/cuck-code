@@ -1,0 +1,50 @@
+/* Status inks are checked as indicators on the tinted and plain surfaces; neutral is the strong border ink. */
+@layer components {
+  .status {
+    display: inline-flex;
+    gap: var(--cc-space-1_5);
+    align-items: center;
+    min-inline-size: 0;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .dot {
+    flex: none;
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-full);
+  }
+
+  .neutral {
+    background-color: var(--cc-color-border-strong);
+  }
+
+  .accent {
+    background-color: var(--cc-color-accent);
+  }
+
+  .success {
+    background-color: var(--cc-color-success);
+  }
+
+  .warning {
+    background-color: var(--cc-color-warning);
+  }
+
+  .danger {
+    background-color: var(--cc-color-danger);
+  }
+
+  .text {
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+  }
+
+  @media (forced-colors: active) {
+    .dot {
+      background-color: var(--cc-color-fg);
+    }
+  }
+}

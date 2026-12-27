@@ -1,0 +1,49 @@
+/*
+ * ZoomStage: the picture fits the stage (contain) and is transformed by the owner's zoom and offset. Touch
+ * gestures belong to the stage (no browser pan or pinch-zoom of the page). A zoomed picture shows the grab
+ * cursor; the transform eases between button and key steps but follows the finger directly (the duration
+ * tokens are zeroed under reduced motion anyway).
+ */
+@layer components {
+  /* The owner's view, set inline (these are the fitted values). */
+  .stage {
+    --_zoom: 1;
+    --_x: 0;
+    --_y: 0;
+
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .stage[data-zoomed] {
+    cursor: grab;
+  }
+
+  .stage[data-zoomed]:active {
+    cursor: grabbing;
+  }
+
+  .picture {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: contain;
+    transform: translate(var(--_x), var(--_y)) scale(var(--_zoom));
+    transform-origin: center;
+    transition-property: transform;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  /* While a pointer holds the picture it follows the pointer, without easing behind it. */
+  .stage:active .picture {
+    transition-property: none;
+  }
+}

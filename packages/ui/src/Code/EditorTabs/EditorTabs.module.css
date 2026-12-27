@@ -1,0 +1,130 @@
+/*
+ * EditorTabs: a sunken strip of tabs (the `tab` palette's underline marks the open one) that scrolls sideways, an
+ * overflow menu at its end, and the panel filling the rest. A tab's end slot holds the unsaved dot and the close
+ * mark in the same box, so swapping them on hover or focus never moves the tab's width.
+ */
+@layer components {
+  .editor-tabs {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-inline-size: 0;
+    border-block-end: thin solid var(--cc-color-border);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .strip {
+    display: flex;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .tab {
+    display: inline-flex;
+    flex: none;
+    gap: var(--cc-space-1_5);
+    align-items: center;
+    padding-block: var(--cc-space-1_5);
+    padding-inline: var(--cc-space-3) var(--cc-space-1_5);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    white-space: nowrap;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .description {
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  /* One box for the dot and the close mark, stacked in the same grid cell. */
+  .end {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    border-radius: var(--cc-radius-inline);
+  }
+
+  .end > * {
+    grid-area: 1 / 1;
+  }
+
+  /* A filled circle drawn with borders, so it survives forced colours (backgrounds turn into Canvas there). */
+  .dot {
+    box-sizing: border-box;
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    border: calc(var(--cc-space-2) / 2) solid currentcolor;
+    border-radius: var(--cc-radius-full);
+  }
+
+  .close {
+    display: inline-flex;
+    visibility: hidden;
+  }
+
+  /* The close mark shows on the open tab, under the pointer and with keyboard focus; then it covers the dot. */
+  .tab[aria-selected='true'] .close,
+  .tab:hover .close,
+  .tab:focus-visible .close {
+    visibility: visible;
+  }
+
+  .tab[data-dirty]:not(:hover, :focus-visible) .close {
+    visibility: hidden;
+  }
+
+  .tab:is(:hover, :focus-visible) .dot {
+    visibility: hidden;
+  }
+
+  .end[data-close]:hover {
+    background-color: var(--cc-color-surface-hover);
+  }
+
+  /* Touch has no hover: the dot and the close mark sit side by side, both always visible. */
+  @media (pointer: coarse) {
+    .end {
+      display: inline-flex;
+      gap: var(--cc-space-1);
+      align-items: center;
+    }
+
+    .close,
+    .dot,
+    .tab:is(:hover, :focus-visible) .dot,
+    .tab[data-dirty]:not(:hover, :focus-visible) .close {
+      visibility: visible;
+    }
+  }
+
+  .overflow {
+    display: inline-flex;
+    flex: none;
+    padding-inline: var(--cc-space-1);
+  }
+
+  .panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "bug",
+  "split": "dev",
+  "title": "A skipped check reads '<name> skipped: <reason>'",
+  "request": "The \"known unknowns\" of a finished task (packages/agent-runtime/src/done/index.ts, `buildKnownUnknowns`) lists each skipped verifier check as \"<name> was skipped: <reason>\" (e.g. \"tests was skipped: no runner\"), which reads badly. Make it \"<name> skipped: <reason>\" (\"windows skipped: no Windows machine\"), and keep the test in step.",
+  "parentCommit": "96d44c53ff09f16d0ae4339e8c038ee02125354d",
+  "referenceCommit": "bd5854de48ab5f55a392030ce3da049ba5cf1d0a",
+  "judge": {
+    "command": "./node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={junit} tests/unit/agent-runtime/planning/known-unknowns.test.ts",
+    "timeoutMs": 600000,
+    "paths": ["tests/unit/agent-runtime/planning/known-unknowns.test.ts"]
+  },
+  "setup": {
+    "command": "NPM_CONFIG_USERCONFIG=/mnt/data/cc-verdaccio/lead.npmrc pnpm install --frozen-lockfile --prefer-offline --ignore-scripts >/dev/null 2>&1",
+    "timeoutMs": 900000
+  },
+  "typecheck": null,
+  "differential": null,
+  "sessions": [],
+  "reference": {
+    "files": ["packages/agent-runtime/src/done/index.ts", "tests/unit/agent-runtime/planning/known-unknowns.test.ts"],
+    "changedLines": 2
+  },
+  "mutants": [],
+  "admitted": {
+    "at": "2026-11-24T01:14:15.745Z",
+    "reference": "passed: 6 of 6 cases passed",
+    "parent": "failed: 5 of 6 cases passed"
+  },
+  "allowedTestEdits": ["tests/unit/agent-runtime/planning/known-unknowns.test.ts"]
+}

@@ -1,0 +1,98 @@
+@layer components {
+  .positioner {
+    z-index: var(--cc-z-popover);
+    outline: 0;
+  }
+
+  .popup {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-inline-size: max(var(--anchor-width), calc(var(--cc-layout-sidebar-width) * 0.6));
+    max-inline-size: min(calc(var(--cc-layout-sidebar-width) * 1.5), var(--available-width));
+    max-block-size: var(--available-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--cc-space-1);
+
+    /* Elevation, not an edge: the transparent hairline only shows in forced colors. */
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-md);
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .popup:focus-visible {
+    outline: 0;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    inline-size: 100%;
+    padding-block: var(--cc-space-1_5);
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    text-align: start;
+  }
+
+  .item-icon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--cc-icon-size-sm);
+  }
+
+  /* A setting's tick (`checked` items): its column is kept while off, so the row's width never moves when it turns on. */
+  .item-check {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--cc-icon-size-sm);
+    color: var(--cc-color-accent);
+  }
+
+  .item-label {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .separator {
+    margin-block: var(--cc-space-1);
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  /* A group (a `heading` and its items): air above it, but not at the popup's top edge nor right under a separator. */
+  .group:not(:first-child) {
+    margin-block-start: var(--cc-space-1);
+  }
+
+  .separator + .group {
+    margin-block-start: 0;
+  }
+
+  /*
+   * A group's heading: quiet words over its items, lined up with their labels (past the icon column) and kept as clear
+   * of the end, where an item's tick goes. Its words are names in mixed case (an AutoHUB's), so they keep the normal
+   * letter spacing (the wide one is for capitals); long ones wrap between words, inside one only as a last resort.
+   */
+  .group-label {
+    padding-block: var(--cc-space-1_5) var(--cc-space-1);
+    padding-inline: calc(var(--cc-space-2) * 2 + var(--cc-icon-size-sm));
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-xs);
+    letter-spacing: var(--cc-letter-spacing-normal);
+    overflow-wrap: break-word;
+  }
+}

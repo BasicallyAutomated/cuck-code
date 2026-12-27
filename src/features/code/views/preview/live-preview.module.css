@@ -1,0 +1,43 @@
+/*
+ * The editor panel's live preview: a toolbar over a stage the library's PageFrame fills (layout only; every look is
+ * the library's).
+ */
+@layer features {
+  .root {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .size {
+    inline-size: 6rem;
+  }
+
+  .where {
+    flex: 1 1 8rem;
+    min-inline-size: 0;
+  }
+
+  .stage {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .center {
+    display: grid;
+    flex: 1 1 0;
+    place-items: center;
+    padding: var(--space-4);
+  }
+}

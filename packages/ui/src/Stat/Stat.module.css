@@ -1,0 +1,63 @@
+/* Figure in the display face (light, generous), then a quiet change line; tones reuse the checked status pairs. */
+@layer components {
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .value {
+    overflow-wrap: anywhere;
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-display);
+    font-size: var(--cc-font-size-3xl);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--cc-font-weight-regular);
+    letter-spacing: var(--cc-letter-spacing-tight);
+    line-height: var(--cc-line-height-3xl);
+  }
+
+  .change-row {
+    display: flex;
+    min-inline-size: 0;
+    flex-wrap: wrap;
+    gap: var(--cc-space-0_5) var(--cc-space-1_5);
+    align-items: center;
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .change {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-0_5);
+    align-items: center;
+    min-inline-size: 0;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .tone-success {
+    color: var(--cc-color-success);
+  }
+
+  .tone-danger {
+    color: var(--cc-color-danger);
+  }
+
+  .tone-muted {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .compared {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    color: var(--cc-color-fg-subtle);
+  }
+
+  .trend {
+    display: block;
+    margin-block-start: var(--cc-space-2);
+  }
+}

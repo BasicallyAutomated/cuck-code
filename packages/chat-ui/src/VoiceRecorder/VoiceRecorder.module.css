@@ -1,0 +1,66 @@
+/*
+ * VoiceRecorder: a row of controls. While recording: a still dot in the danger ink beside the word (never colour
+ * alone, never a pulse), the clock in tabular figures, and the level meter: a bar scaled along the inline axis by
+ * `--_level` (set per frame from the adapter; a transform, so it never lays out). The meter's fill is a border, so
+ * forced colors still draw it.
+ */
+@layer components {
+  .recorder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .status {
+    display: inline-flex;
+    gap: var(--cc-space-1_5);
+    align-items: center;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .dot {
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    border: var(--cc-space-1) solid var(--cc-color-danger);
+    border-radius: var(--cc-radius-full);
+  }
+
+  .clock {
+    color: var(--cc-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meter {
+    --_level: 0;
+
+    display: block;
+    flex: 1 1 var(--cc-space-16);
+    max-inline-size: calc(var(--cc-space-16) * 2);
+    block-size: var(--cc-space-1_5);
+    overflow: hidden;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .level {
+    display: block;
+    block-size: 100%;
+    border-block-start: var(--cc-space-1_5) solid var(--cc-color-accent);
+    transform: scaleX(var(--_level));
+    transform-origin: left;
+  }
+
+  :global([dir='rtl']) .level {
+    transform-origin: right;
+  }
+
+  .note {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

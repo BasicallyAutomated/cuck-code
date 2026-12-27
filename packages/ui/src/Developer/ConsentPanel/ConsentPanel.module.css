@@ -1,0 +1,28 @@
+/* ConsentPanel: header, intro, scopes, notes and settings, a step apart; the notes are a quiet bulleted list. */
+@layer components {
+  .consent-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-4);
+    min-inline-size: 0;
+  }
+
+  .intro {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .notes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding-inline-start: var(--cc-space-5);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

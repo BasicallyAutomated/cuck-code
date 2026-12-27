@@ -1,0 +1,108 @@
+/*
+ * VoiceBar: the EditingBar's quiet sunken strip, a hairline of accent at its inline start while the turn is open.
+ * The mark is a soft accent disc (filled while listening: a still change, never a pulse). The words take the room
+ * there is and wrap; the controls keep together at the end, and on a narrow screen wrap under the words. The level
+ * meter is VoiceRecorder's: a bar scaled along the inline axis by `--_level` (a transform: it never lays out), its
+ * fill a border so forced colors still draw it.
+ */
+@layer components {
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2) var(--cc-space-3);
+    align-items: center;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3) var(--cc-space-2);
+    border-inline-start: var(--cc-space-0_5) solid transparent;
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+    transition: border-color var(--cc-duration-fast) var(--cc-easing-standard);
+  }
+
+  .bar:is([data-phase='starting'], [data-phase='listening'], [data-phase='transcribing']) {
+    border-inline-start-color: var(--cc-color-accent);
+  }
+
+  .mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cc-space-8);
+    block-size: var(--cc-space-8);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-accent);
+    transition:
+      background-color var(--cc-duration-fast) var(--cc-easing-standard),
+      color var(--cc-duration-fast) var(--cc-easing-standard);
+  }
+
+  .live {
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .words {
+    display: flex;
+    flex: 1 1 calc(var(--cc-space-16) * 3);
+    flex-wrap: wrap;
+    gap: var(--cc-space-1_5) var(--cc-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .status {
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .problem {
+    color: var(--cc-color-warning);
+  }
+
+  .clock {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .meter {
+    --_level: 0;
+
+    display: block;
+    flex: 1 1 var(--cc-space-16);
+    max-inline-size: calc(var(--cc-space-16) * 2);
+    block-size: var(--cc-space-1_5);
+    overflow: hidden;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface);
+  }
+
+  .level {
+    display: block;
+    block-size: 100%;
+    border-block-start: var(--cc-space-1_5) solid var(--cc-color-accent);
+    transform: scaleX(var(--_level));
+    transform-origin: left;
+  }
+
+  :global([dir='rtl']) .level {
+    transform-origin: right;
+  }
+
+  .controls {
+    display: inline-flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    align-items: center;
+    margin-inline-start: auto;
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- GENERATED from brand/brand.config.ts — do not edit. Change the brand file, then run `pnpm brand:sync`. -->
+<!-- Privacy strings follow config/capabilities.ts (messaging.voiceNotes, media.*) and src/copy/en/native.ts. -->
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Cuck Code uses the microphone only while you talk: in voice conversations, in calls and for voice messages.</string>
+</dict>
+</plist>

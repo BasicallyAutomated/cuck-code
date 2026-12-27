@@ -1,0 +1,110 @@
+/*
+ * Slider: the track grows and the written value sits at its inline end (the row wraps the value under the track
+ * when there is no room, at 200% text on a phone). The filled part is the accent; the thumb is a raised disc with
+ * a strong edge (>= 3:1) and the shared focus ring when its range input has keyboard focus.
+ */
+@layer components {
+  .root {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2) var(--cc-space-4);
+    align-items: center;
+    inline-size: 100%;
+  }
+
+  .control {
+    display: flex;
+    flex: 1 1 10rem;
+    align-items: center;
+    min-inline-size: 0;
+    block-size: var(--cc-icon-size-lg);
+    touch-action: none;
+    cursor: pointer;
+  }
+
+  .root[data-disabled] .control {
+    cursor: not-allowed;
+  }
+
+  .track {
+    position: relative;
+    inline-size: 100%;
+    block-size: var(--cc-space-1_5);
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .indicator {
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-accent);
+  }
+
+  .thumb {
+    box-sizing: border-box;
+    inline-size: var(--cc-icon-size-md);
+    block-size: var(--cc-icon-size-md);
+    border: thin solid var(--cc-color-accent);
+    border-radius: var(--cc-radius-full);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-sm);
+    transition-property: scale;
+    transition-duration: var(--cc-duration-fast);
+    transition-timing-function: var(--cc-easing-standard);
+  }
+
+  .thumb:has(:focus-visible) {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  .thumb[data-dragging] {
+    scale: 1.1;
+  }
+
+  .root[data-disabled] .indicator {
+    background-color: var(--cc-color-border-strong);
+  }
+
+  .root[data-disabled] .thumb {
+    border-color: var(--cc-color-border-strong);
+    background-color: var(--cc-color-surface-sunken);
+    box-shadow: none;
+  }
+
+  .value {
+    flex: none;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-sm);
+  }
+
+  /* Touch: the thumb is a finger-sized target (WCAG 2.5.8). */
+  @media (pointer: coarse) {
+    .control {
+      block-size: var(--cc-layout-touch-target);
+    }
+
+    .thumb {
+      inline-size: var(--cc-icon-size-lg);
+      block-size: var(--cc-icon-size-lg);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .track {
+      border-color: CanvasText;
+    }
+
+    .indicator {
+      forced-color-adjust: none;
+      background-color: var(--cc-color-accent);
+    }
+
+    .thumb {
+      border-color: CanvasText;
+    }
+  }
+}

@@ -1,0 +1,38 @@
+#!/bin/sh
+# pressure-wait [--site <file>] <max-wait-seconds>
+#
+# The build's first pre-gate: waits until this host's memory pressure is low enough to start a build, so a build never
+# piles onto a host that is already short of memory (other production services share it). Reads the kernel's
+# pressure file (CCSU_PSI_FILE, /proc/pressure/memory) every 10 s; passes once `some avg10` is at most
+# CCSU_PRESSURE_MAX (default 10). Exit 0: go. Exit 1: still busy after <max-wait-seconds>, the deploy stops before
+# anything changes ("the host is busy"). Exit 2: the file cannot be read (fails closed).
+set -eu
+CCSU_SCRIPT="pressure-wait"
+here="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+# shellcheck source=../lib/common.sh
+. "$here/../lib/common.sh"
+ccsu_parse_site "$@"
+shift "$CCSU_SHIFT"
+max="${1:?usage: pressure-wait [--site <file>] <max-wait-seconds>}"
+case "$max" in '' | *[!0-9]*) CCSU_DIE_CODE=2 ccsu_die "max-wait-seconds must be a whole number" ;; esac
+step="${CCSU_PRESSURE_STEP:-10}"
+
+# The `some avg10=` value, or nothing when the file has none.
+avg10() { sed -n 's/^some .*avg10=\([0-9.]*\).*/\1/p' "$CCSU_PSI_FILE" 2>/dev/null | head -n 1; }
+
+waited=0
+while :; do
+  now="$(avg10)"
+  [ -n "$now" ] || CCSU_DIE_CODE=2 ccsu_die "cannot read memory pressure from $CCSU_PSI_FILE"
+  if awk -v a="$now" -v m="$CCSU_PRESSURE_MAX" 'BEGIN { exit !(a + 0 <= m + 0) }'; then
+    ccsu_say "memory pressure some avg10=$now (at most $CCSU_PRESSURE_MAX): go"
+    exit 0
+  fi
+  if [ "$waited" -ge "$max" ]; then
+    ccsu_say "the host is busy: memory pressure some avg10=$now stayed above $CCSU_PRESSURE_MAX for ${max}s"
+    exit 1
+  fi
+  ccsu_say "memory pressure some avg10=$now is above $CCSU_PRESSURE_MAX; waiting (${waited}s of ${max}s)"
+  sleep "$step"
+  waited=$((waited + step))
+done

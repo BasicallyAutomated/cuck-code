@@ -1,0 +1,129 @@
+/* Type scale, weights and tones from brand tokens. Text without `size` inherits its context's size. */
+@layer components {
+  .text {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .size-xs {
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .size-sm {
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .size-md {
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .size-lg {
+    font-size: var(--cc-font-size-lg);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .size-xl {
+    font-size: var(--cc-font-size-xl);
+    line-height: var(--cc-line-height-xl);
+  }
+
+  .size-2xl {
+    font-size: var(--cc-font-size-2xl);
+    line-height: var(--cc-line-height-2xl);
+  }
+
+  .size-3xl {
+    font-size: var(--cc-font-size-3xl);
+    line-height: var(--cc-line-height-3xl);
+  }
+
+  .regular {
+    font-weight: var(--cc-font-weight-regular);
+  }
+
+  .medium {
+    font-weight: var(--cc-font-weight-medium);
+  }
+
+  .semibold {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .bold {
+    font-weight: var(--cc-font-weight-bold);
+  }
+
+  .tone-default {
+    color: inherit;
+  }
+
+  .tone-muted {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .tone-subtle {
+    color: var(--cc-color-fg-subtle);
+  }
+
+  .tone-accent {
+    color: var(--cc-color-accent);
+  }
+
+  .tone-danger {
+    color: var(--cc-color-danger);
+  }
+
+  .tone-success {
+    color: var(--cc-color-success);
+  }
+
+  .tone-warning {
+    color: var(--cc-color-warning);
+  }
+
+  .mono {
+    font-family: var(--cc-font-mono);
+    font-variant-ligatures: none;
+  }
+
+  .truncate {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Preformatted plain text: its own line breaks and spaces, still wrapped to the container (no sideways scroll).
+     No content-visibility here: its placeholder size is a guess, and a block scrolled into view on WebKit (which does
+     no scroll anchoring) grows or shrinks to its real size and moves everything under it, a button between a press
+     and its release included (the import report, 2026-11-19). The licence notices, the one list long enough to need
+     it, set it themselves (src/features/settings/licences.module.css). */
+  .preserve-lines {
+    white-space: pre-wrap;
+  }
+
+  .clamp {
+    --_clamp: 2;
+
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--_clamp);
+    line-clamp: var(--_clamp);
+  }
+
+  .align-start {
+    text-align: start;
+  }
+
+  .align-center {
+    text-align: center;
+  }
+
+  .align-end {
+    text-align: end;
+  }
+}

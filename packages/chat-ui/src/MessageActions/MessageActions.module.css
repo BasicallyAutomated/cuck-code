@@ -1,0 +1,11 @@
+/* MessageActions: one quiet row of small controls; it wraps rather than overflow at 200% text. */
+@layer components {
+  .message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+    color: var(--cc-color-fg-muted);
+  }
+}

@@ -1,0 +1,77 @@
+@layer components {
+  .lines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    inline-size: 100%;
+  }
+
+  .skeleton {
+    display: block;
+    border-radius: var(--cc-radius-inline);
+    background-color: var(--cc-color-surface-sunken);
+    animation: pulse calc(var(--cc-duration-slow) * 4) var(--cc-easing-standard) infinite alternate;
+  }
+
+  .text {
+    inline-size: 100%;
+  }
+
+  .text.sm {
+    block-size: var(--cc-font-size-sm);
+  }
+
+  .text.md {
+    block-size: var(--cc-font-size-md);
+  }
+
+  .text.lg {
+    block-size: var(--cc-font-size-lg);
+  }
+
+  .last {
+    inline-size: 60%;
+  }
+
+  .block {
+    inline-size: 100%;
+    border-radius: var(--cc-radius-container);
+  }
+
+  .block.sm {
+    block-size: var(--cc-space-8);
+  }
+
+  .block.md {
+    block-size: var(--cc-space-16);
+  }
+
+  .block.lg {
+    block-size: calc(var(--cc-space-16) * 2);
+  }
+
+  .circle {
+    border-radius: var(--cc-radius-full);
+  }
+
+  .circle.sm {
+    inline-size: var(--cc-space-6);
+    block-size: var(--cc-space-6);
+  }
+
+  .circle.md {
+    inline-size: var(--cc-space-8);
+    block-size: var(--cc-space-8);
+  }
+
+  .circle.lg {
+    inline-size: var(--cc-space-12);
+    block-size: var(--cc-space-12);
+  }
+
+  @keyframes pulse {
+    to {
+      background-color: var(--cc-color-surface-active);
+    }
+  }
+}

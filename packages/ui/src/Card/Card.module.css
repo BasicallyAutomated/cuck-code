@@ -1,0 +1,32 @@
+/*
+ * `raised`: a soft cloud: raised surface and a contact shadow, no visible edge. The transparent hairline is what
+ * outlines it in forced colors (fills become Canvas, shadows are dropped). `outline`: a quiet record on the
+ * surface, a hairline and no lift. `accent`: the edge in the accent.
+ */
+@layer components {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-container);
+    color: var(--cc-color-fg);
+  }
+
+  .raised {
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  .outline {
+    box-sizing: border-box;
+    inline-size: 100%;
+    border-color: var(--cc-color-border);
+    background-color: var(--cc-color-surface);
+  }
+
+  .accent {
+    border-color: var(--cc-color-accent);
+  }
+}

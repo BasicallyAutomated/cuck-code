@@ -1,0 +1,67 @@
+/*
+ * CallDock: floats at the top end, under the header (toasts own the bottom end, the composer the bottom), on the
+ * sticky layer so dialogs and popovers still cover it. Raised surface and shadow; the transparent hairline shows in
+ * forced colors.
+ */
+@layer components {
+  .dock {
+    display: flex;
+    position: fixed;
+    gap: var(--cc-space-3);
+    align-items: center;
+    z-index: var(--cc-z-sticky);
+    inset-block-start: calc(var(--cc-layout-header-height) + var(--cc-space-3) + env(safe-area-inset-top));
+    inset-inline-end: calc(var(--cc-space-3) + env(safe-area-inset-right));
+    box-sizing: border-box;
+    max-inline-size: calc(100vw - var(--cc-space-6));
+    padding: var(--cc-space-2);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-overlay);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-lg);
+  }
+
+  .dock:dir(rtl) {
+    inset-inline-end: calc(var(--cc-space-3) + env(safe-area-inset-left));
+  }
+
+  .preview {
+    flex: none;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+  }
+
+  .who {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .title {
+    overflow: hidden;
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1);
+    align-items: center;
+  }
+}

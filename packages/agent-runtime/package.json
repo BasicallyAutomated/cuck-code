@@ -1,0 +1,119 @@
+{
+  "name": "@cuckcode/agent-runtime",
+  "version": "0.1.0-w4.1",
+  "license": "Apache-2.0",
+  "description": "The agent runtime: one loop, tool layer, modes, reviewer gate and subagent specs behind ports a host implements (model, tool host, session store, memory, reviewer, ledger, placement, git, checkpoints, clock), with the code and chat surface profiles.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./ports": "./src/ports.ts",
+    "./profiles": "./src/profiles/index.ts",
+    "./tools": "./src/tools/index.ts",
+    "./skills": "./src/skills/index.ts",
+    "./hooks": "./src/hooks/index.ts",
+    "./instructions": "./src/tools/instructions/index.ts",
+    "./panels": "./src/tools/panels/index.ts",
+    "./subagents": "./src/subagents/index.ts",
+    "./workflows": "./src/workflows/index.ts",
+    "./checks": "./src/checks/index.ts",
+    "./harnesses": "./src/harnesses/index.ts",
+    "./testing": "./src/testing/index.ts",
+    "./policy": "./src/policy/working-policy.ts",
+    "./areas": "./src/areas/index.ts",
+    "./quality": "./src/quality/index.ts",
+    "./review": "./src/review/index.ts"
+  },
+  "peerDependencies": {
+    "@cuckcode/memory": "^0.1.0-w2.1",
+    "@cuckcode/model-routing": "^0.1.0-w2.1",
+    "@cuckcode/tool-host": "^0.1.0-w4.1"
+  },
+  "devDependencies": {
+    "@cuckcode/memory": "workspace:*",
+    "@cuckcode/model-routing": "workspace:*",
+    "@cuckcode/tool-host": "workspace:*"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node ../../node_modules/typescript/bin/tsc -p tsconfig.build.json && node ../fix-dts-extensions.mjs",
+    "prepack": "pnpm run build"
+  },
+  "publishConfig": {
+    "registry": "http://localhost:4873/",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./ports": {
+        "types": "./dist/ports.d.ts",
+        "default": "./dist/ports.js"
+      },
+      "./profiles": {
+        "types": "./dist/profiles/index.d.ts",
+        "default": "./dist/profiles/index.js"
+      },
+      "./tools": {
+        "types": "./dist/tools/index.d.ts",
+        "default": "./dist/tools/index.js"
+      },
+      "./skills": {
+        "types": "./dist/skills/index.d.ts",
+        "default": "./dist/skills/index.js"
+      },
+      "./hooks": {
+        "types": "./dist/hooks/index.d.ts",
+        "default": "./dist/hooks/index.js"
+      },
+      "./instructions": {
+        "types": "./dist/tools/instructions/index.d.ts",
+        "default": "./dist/tools/instructions/index.js"
+      },
+      "./panels": {
+        "types": "./dist/tools/panels/index.d.ts",
+        "default": "./dist/tools/panels/index.js"
+      },
+      "./subagents": {
+        "types": "./dist/subagents/index.d.ts",
+        "default": "./dist/subagents/index.js"
+      },
+      "./workflows": {
+        "types": "./dist/workflows/index.d.ts",
+        "default": "./dist/workflows/index.js"
+      },
+      "./checks": {
+        "types": "./dist/checks/index.d.ts",
+        "default": "./dist/checks/index.js"
+      },
+      "./harnesses": {
+        "types": "./dist/harnesses/index.d.ts",
+        "default": "./dist/harnesses/index.js"
+      },
+      "./testing": {
+        "types": "./dist/testing/index.d.ts",
+        "default": "./dist/testing/index.js"
+      },
+      "./policy": {
+        "types": "./dist/policy/working-policy.d.ts",
+        "default": "./dist/policy/working-policy.js"
+      },
+      "./areas": {
+        "types": "./dist/areas/index.d.ts",
+        "default": "./dist/areas/index.js"
+      },
+      "./quality": {
+        "types": "./dist/quality/index.d.ts",
+        "default": "./dist/quality/index.js"
+      },
+      "./review": {
+        "types": "./dist/review/index.d.ts",
+        "default": "./dist/review/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  }
+}

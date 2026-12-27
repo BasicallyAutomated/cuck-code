@@ -1,0 +1,147 @@
+/*
+ * A soft cloud like Card (raised fill, contact shadow, no edge; the transparent hairline outlines it in forced
+ * colors). Spans: one column per quarter on expanded layouts; on medium and compact layouts (two columns) a
+ * quarter takes one column and everything wider the whole row (DashboardGrid).
+ */
+@layer components {
+  .tile {
+    --_span: 2;
+
+    display: flex;
+    flex-direction: column;
+    grid-column: span var(--_span);
+    gap: var(--cc-space-4);
+    min-inline-size: 0;
+    padding: var(--cc-space-5);
+
+    :global([data-layout='compact']) & {
+      gap: var(--cc-space-3);
+      padding: var(--cc-space-4);
+    }
+
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    box-shadow: var(--cc-shadow-sm);
+  }
+
+  .sm {
+    --_span: 1;
+  }
+
+  .md {
+    --_span: 2;
+  }
+
+  .lg {
+    --_span: 3;
+  }
+
+  .full {
+    --_span: 4;
+  }
+
+  /* Medium: two columns; a quarter takes one, everything wider the whole row. Compact: one column. */
+  :global([data-layout='medium']) .md,
+  :global([data-layout='medium']) .lg,
+  :global([data-layout='medium']) .full {
+    --_span: 2;
+  }
+
+  /* Compact: two narrow columns, so quarter tiles (headline figures) pair up and everything else spans both. */
+  :global([data-layout='compact']) .md,
+  :global([data-layout='compact']) .lg,
+  :global([data-layout='compact']) .full {
+    --_span: 2;
+  }
+
+  /* A quarter tile with no quarter tile beside it (an insight after a chart) would sit alone in half a row: widen it. */
+  :global([data-layout='medium']) .sm:not(.sm + .sm, :has(+ .sm)),
+  :global([data-layout='compact']) .sm:not(.sm + .sm, :has(+ .sm)) {
+    --_span: 2;
+  }
+
+  .header {
+    display: flex;
+    gap: var(--cc-space-3);
+    align-items: flex-start;
+    justify-content: space-between;
+    min-inline-size: 0;
+  }
+
+  .titles {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-0_5);
+    min-inline-size: 0;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-fg-muted);
+  }
+
+  .description {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .action {
+    flex: none;
+    margin-block: calc(var(--cc-space-2) * -1);
+    margin-inline-end: calc(var(--cc-space-2) * -1);
+  }
+
+  /* The content fills the rest of the tile, so a chart can centre itself in a tall row. */
+  .body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  /* Information bubbles: the tone's subtle fill (fg text on it is a checked pair), no shadow, the icon in its ink. */
+  .tone-accent,
+  .tone-success,
+  .tone-warning,
+  .tone-danger {
+    box-shadow: none;
+  }
+
+  .tone-accent {
+    background-color: var(--cc-color-accent-subtle);
+
+    .icon {
+      color: var(--cc-color-accent);
+    }
+  }
+
+  .tone-success {
+    background-color: var(--cc-color-success-subtle);
+
+    .icon {
+      color: var(--cc-color-success);
+    }
+  }
+
+  .tone-warning {
+    background-color: var(--cc-color-warning-subtle);
+
+    .icon {
+      color: var(--cc-color-warning);
+    }
+  }
+
+  .tone-danger {
+    background-color: var(--cc-color-danger-subtle);
+
+    .icon {
+      color: var(--cc-color-danger);
+    }
+  }
+}

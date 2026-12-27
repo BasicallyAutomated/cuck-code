@@ -1,0 +1,6 @@
+/*
+ * xterm.js's own stylesheet (layout of its screen, helper textarea, accessibility tree and scrollbar), placed in the
+ * library's layer so it never outranks library CSS. Loaded only with the Terminal's engine chunk (./runtime.ts).
+ * Its colours are xterm's defaults until the engine applies the brand theme (resolved from the tokens at open).
+ */
+@import url('@xterm/xterm/css/xterm.css') layer(components);

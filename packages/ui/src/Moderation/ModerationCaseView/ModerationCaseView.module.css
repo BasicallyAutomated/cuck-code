@@ -1,0 +1,14 @@
+/* ModerationCaseView: the reported content as a quote on the danger edge; tokens only. */
+@layer components {
+  .case {
+    min-inline-size: 0;
+  }
+
+  .quote {
+    padding: var(--cc-space-2) var(--cc-space-3);
+    border-inline-start: var(--cc-space-0_5) solid var(--cc-color-danger);
+    border-radius: var(--cc-radius-control);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+  }
+}

@@ -1,0 +1,93 @@
+/*
+ * VoiceSwell: the lines' height is a scale on the block axis. At rest a low swell (--_rest); while live the svg's
+ * --_level (0…1, written per frame) lifts it toward full height. Thinking drifts the lines sideways on the brand's
+ * slow loop. The accent ink while the voice speaks (the view's one accent moment), the motif ink otherwise.
+ * Reduced motion: no scale or drift, the whole swell breathes in opacity.
+ */
+@layer components {
+  .swell {
+    --_rest: 0.35;
+    --_level: 0;
+
+    display: block;
+    inline-size: 100%;
+    max-inline-size: calc(var(--cc-layout-sidebar-width) * 1.6);
+    overflow: visible;
+    color: var(--cc-color-motif);
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-width: calc(var(--cc-icon-stroke) * 1.5);
+  }
+
+  .md {
+    max-inline-size: var(--cc-layout-sidebar-width);
+  }
+
+  .swell path {
+    transform-box: view-box;
+    transform-origin: center;
+    scale: 1 calc(var(--_rest) + var(--_level) * (1 - var(--_rest)));
+    transition: scale var(--cc-duration-fast) var(--cc-easing-standard);
+  }
+
+  .swell[data-activity='speaking'] {
+    color: var(--cc-color-accent);
+  }
+
+  .swell[data-activity='hearing'] {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .swell[data-activity='thinking'] path {
+    --_rest: 0.6;
+
+    animation: drift var(--cc-loop-drift) var(--cc-easing-glide) infinite;
+  }
+
+  .swell[data-activity='thinking'] path:nth-child(2) {
+    animation-delay: calc(var(--cc-loop-drift) / -3);
+  }
+
+  .swell[data-activity='thinking'] path:nth-child(3) {
+    animation-delay: calc(var(--cc-loop-drift) * -2 / 3);
+  }
+
+  .swell[data-activity='paused'],
+  .swell[data-activity='connecting'] {
+    color: var(--cc-color-fg-subtle);
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+
+    50% {
+      translate: -12% 0;
+    }
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      stroke-opacity: 1;
+    }
+
+    50% {
+      stroke-opacity: 0.45;
+    }
+  }
+
+  :root[data-reduced-motion='true'] .swell {
+    animation: breathe var(--cc-loop-breath) var(--cc-easing-standard) infinite;
+  }
+
+  :root[data-reduced-motion='true'] .swell path,
+  :root[data-reduced-motion='true'] .swell[data-activity='thinking'] path {
+    scale: 1 var(--_rest);
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,73 @@
+# The Rust tool host (desktop local mode, Wave 5E): tool-host protocol v1 over a folder the user granted —
+# files, commands, terminals, git, tests, checkpoints — with the same security model as the Node host
+# (packages/tool-host) and the same conformance suite (packages/tool-host/conformance/rust.test.ts).
+#
+# A library for the desktop app (src-tauri/src/local_mode.rs drives it in process) and a small binary,
+# `tool-host`, that serves it over NDJSON on stdio (what the conformance suite spawns). No Tauri here: it
+# builds and tests anywhere Rust does, without WebKitGTK.
+#
+# Version policy as for the app crate: leaf crates use caret ranges; the committed Cargo.lock (generated
+# under the 7-day publish-age policy, checked by `pnpm check:crates`) decides the real versions.
+[package]
+name = "app-tool-host"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.90"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "app_tool_host"
+
+[features]
+# Mutant proofs only (packages/tool-host/conformance/xfer-mutants.sh): lets TOOL_HOST_XFER_MUTANT skip one of the
+# transfer-in-frames checks. Never enabled in a release build.
+xfer-mutants = []
+
+[[bin]]
+name = "tool-host"
+path = "src/bin/tool-host.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+sha2 = "0.10"
+base64 = "0.22"
+# Terminals (MIT, from wezterm): a real PTY on Linux, macOS (openpty) and Windows (ConPTY).
+portable-pty = "0.9"
+# Image scaling for `fs.readImage` (ledger A2.15; MIT OR Apache-2.0, owner-approved 2026-11-17): decode PNG, JPEG, GIF
+# and WebP, resize, re-encode PNG or JPEG. Only the four decoders and the two encoders: no avif, tiff, exr, rayon.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+
+[target.'cfg(unix)'.dependencies]
+# Process groups: a cancel, a timeout or the output cap kills the command's whole tree (killpg). Same major as
+# portable-pty's, so the two unify.
+nix = { version = "0.28", default-features = false, features = ["signal", "process", "fs"] }
+# O_NOFOLLOW and errno names (constants only).
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+# Job Objects (ledger A3.9): each direct job's memory, CPU rate and process limits, and a whole-tree kill. Already in
+# the lock (portable-pty's tree uses the same version), so no new crate is fetched.
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_System_JobObjects",
+  "Win32_System_Threading",
+] }
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Protocol structs mirror the TypeScript names; a module's items repeat its name by design (`fs::FsStat`).
+module_name_repetitions = "allow"
+# Sizes and line numbers cross JSON (f64 / i64) and usize; every conversion is range-checked where it matters.
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+# Tool implementations are long match arms that read best in one place.
+too_many_lines = "allow"

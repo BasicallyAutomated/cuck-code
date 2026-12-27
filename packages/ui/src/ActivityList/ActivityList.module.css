@@ -1,0 +1,92 @@
+/* A thin line threads the dots; the last event's line stops at its dot. */
+@layer components {
+  .list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    position: relative;
+    display: flex;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+    padding-block-end: var(--cc-space-4);
+
+    &:not(:last-child)::before {
+      position: absolute;
+      inset-block: var(--cc-space-4) 0;
+      inset-inline-start: calc(var(--cc-space-2) / 2);
+      border-inline-start: thin solid var(--cc-color-border);
+      content: '';
+      translate: -50% 0;
+    }
+
+    &:dir(rtl):not(:last-child)::before {
+      translate: 50% 0;
+    }
+
+    &:last-child {
+      padding-block-end: 0;
+    }
+  }
+
+  .dot {
+    flex: none;
+    inline-size: var(--cc-space-2);
+    block-size: var(--cc-space-2);
+    margin-block-start: var(--cc-space-1_5);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-full);
+  }
+
+  .neutral {
+    background-color: var(--cc-color-border-strong);
+  }
+
+  .accent {
+    background-color: var(--cc-color-accent);
+  }
+
+  .success {
+    background-color: var(--cc-color-success);
+  }
+
+  .warning {
+    background-color: var(--cc-color-warning);
+  }
+
+  .danger {
+    background-color: var(--cc-color-danger);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .title {
+    color: var(--cc-color-fg);
+  }
+
+  .detail {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .time {
+    color: var(--cc-color-fg-subtle);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  @media (forced-colors: active) {
+    .dot {
+      background-color: var(--cc-color-fg);
+    }
+  }
+}

@@ -1,0 +1,31 @@
+/*
+ * ItemCard: its parts stacked, the actions pushed to the foot when cards share a row's height (`stacked`); or the
+ * header and the actions on one row that wraps the actions under the header when the card is narrow (`inline`).
+ */
+@layer components {
+  .item-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  .stacked .actions {
+    margin-block-start: auto;
+  }
+
+  .inline {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+
+  .inline .header {
+    flex: 1 1 calc(var(--cc-space-16) * 3);
+    min-inline-size: 0;
+  }
+
+  .inline > :not(.header, .actions) {
+    flex-basis: 100%;
+  }
+}

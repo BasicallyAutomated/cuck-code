@@ -1,0 +1,21 @@
+# Cargo resolution policy for (re)generating src-tauri/Cargo.lock — the Rust twin of pnpm's
+# `minimumReleaseAge: 10080`. Used ONLY by `docker/run.sh lock`:
+#
+#   cargo +beta-2026-10-05 generate-lockfile --config ../.cargo/lock-policy.toml
+#
+# Why a dedicated file instead of .cargo/config.toml: these keys are stable from Rust 1.100 (verified on
+# 1.100.0-beta.4, beta-2026-10-05: "Locking … as of 7 days ago"); the pinned 1.99 toolchain prints
+# "ignoring … without -Zmin-publish-age" for them on every cargo call. Builds never resolve anyway — they
+# all run with `--locked` against the committed lockfile, which `pnpm check:crates` re-verifies.
+#
+# Switch (docs/native-builds.md): once Rust 1.100 is the pinned toolchain (released ~2026-11-12, adopt
+# when it is 7 days old), move both tables into .cargo/config.toml so every `cargo update` obeys them,
+# and drop the beta from `docker/run.sh lock`.
+
+[registry]
+# Never pick a crate version published less than 7 days ago.
+global-min-publish-age = "7 days"
+
+[resolver]
+# Fail instead of silently picking a too-fresh version when nothing older satisfies a requirement.
+incompatible-publish-age = "deny"

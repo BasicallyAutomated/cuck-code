@@ -1,0 +1,8 @@
+/* Form: the summary, then the fields, in one column with the field rhythm. */
+@layer components {
+  .form {
+    display: grid;
+    gap: var(--cc-space-4);
+    min-inline-size: 0;
+  }
+}

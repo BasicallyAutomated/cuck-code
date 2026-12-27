@@ -1,0 +1,32 @@
+/* CategoryBadge: a soft pill (the Badge's neutral fill) with a leading icon; no category: dashed edge, muted ink. */
+@layer components {
+  .category-badge {
+    display: inline-flex;
+    gap: var(--cc-space-1);
+    align-items: center;
+    max-inline-size: 100%;
+    padding-block: var(--cc-space-0_5);
+    padding-inline: var(--cc-space-1_5) var(--cc-space-2);
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-pill);
+    background-color: var(--cc-color-accent-subtle);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+  }
+
+  .name {
+    overflow: hidden;
+    min-inline-size: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .none {
+    border-style: dashed;
+    border-color: var(--cc-color-border-strong);
+    background-color: transparent;
+    color: var(--cc-color-fg-muted);
+  }
+}

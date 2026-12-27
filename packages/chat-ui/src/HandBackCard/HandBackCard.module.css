@@ -1,0 +1,41 @@
+/*
+ * The hand-back card (A2.42; docs/design/UI-SPEC.md › Approval cards): an accent edge on the leading side, the title,
+ * one sentence of what Run does, why it was handed back (the rule), the command, then Run and Copy in one row
+ * (primary first; on a phone the row wraps but the buttons keep their natural width). After it ran: one line.
+ */
+@layer components {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    border-inline-start: var(--cc-space-1) solid var(--cc-color-accent);
+    border-radius: var(--cc-radius-container);
+    background: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+  }
+
+  .done {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+  }
+}

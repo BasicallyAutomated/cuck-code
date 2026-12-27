@@ -1,0 +1,19 @@
+/* ConsentCategoryRow: tokens only (Stylelint refuses raw values), logical properties, the library's layer. */
+@layer components {
+  /* A required category: its name and the "Always on" badge on one line (wrapping at 200% text). */
+  .required {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cc-space-2);
+  }
+
+  .title {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+}

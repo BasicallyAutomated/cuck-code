@@ -1,0 +1,19 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.worker.json" },
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.e2e.json" },
+    { "path": "./site/tsconfig.json" },
+    { "path": "./packages/tool-host" },
+    { "path": "./packages/sdk" },
+    { "path": "./packages/memory" },
+    { "path": "./packages/model-routing" },
+    { "path": "./packages/agent-runtime" },
+    { "path": "./packages/cli" },
+    { "path": "./server" },
+    { "path": "./runner" },
+    { "path": "./deploy-runner" }
+  ]
+}

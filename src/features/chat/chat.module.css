@@ -1,0 +1,195 @@
+/*
+ * The chat page fills main: header, then the thread (the timeline scrolls itself), then the composer. On
+ * engines that do not resize the layout viewport for the on-screen keyboard (iOS Safari), the shell's frame is
+ * what the screen shows above the keyboard (src/app/shell/keyboard-frame.ts), so the composer stays above it.
+ *
+ * Short viewports (WCAG 1.4.10 reflow at 320×256, a phone in landscape, 200% text): the thread never gets
+ * less than a usable share of the viewport. Below that, the page overflows main, which scrolls as a whole
+ * (header, thread, composer) instead of squeezing the thread to a sliver.
+ */
+@layer features {
+  .page {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  /*
+   * The conversation (thread and composer) is the sky replies are written on: they sit open on it, so its ground
+   * is messageAssistant, holding through the top third and then melting into the surface behind the composer —
+   * the same dawn wash as the page around it, from the reply colour. Colours are tokens and gradients are not, so
+   * the surface is a layer faded in by a mask. The mask makes the layer a stacking context, painted with the
+   * positioned layer; the thread and the composer are stacking contexts too (isolation), later in tree order, so
+   * they paint over it.
+   */
+  .conversation {
+    display: flex;
+    position: relative;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    background-color: var(--color-message-assistant);
+    isolation: isolate;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      background-color: var(--color-surface);
+      content: '';
+      pointer-events: none;
+      mask-image: linear-gradient(transparent 35%, currentcolor);
+    }
+  }
+
+  /*
+   * The region StateView renders becomes a stretched grid item, so the timeline gets a bounded height. Its
+   * minimum is a share of the viewport (capped, so tall windows are unaffected): never a sliver.
+   */
+  .thread {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: min(40dvh, 20rem);
+    isolation: isolate;
+  }
+
+  /*
+   * The loading placeholder sits in the thread's column: the replies' measure (content max width) centred, with
+   * the articles' inline padding, so it lines up with the composer under it.
+   */
+  .placeholder {
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: flex-start;
+    inline-size: 100%;
+    max-inline-size: calc(var(--layout-content-max-width) + var(--space-4) * 2);
+    margin-inline: auto;
+    padding: var(--space-4);
+  }
+
+  /*
+   * The thread dissolves under the header: a fade of the reply ground (messageAssistant, the conversation's colour
+   * at its top) over the top of the scroller, from solid to clear, so scrolled text drifts out of view instead of
+   * leaving cut-off fragments under the title. Decorative and click-through; it stops short of the scrollbar.
+   * The compact layout (a phone, a small or zoomed window) keeps it short, so it never covers much of a small
+   * thread. The history edge at the top of the feed is padded by the same length (timeline.module.css), so the
+   * start of the conversation is never under it.
+   */
+  .timeline {
+    position: relative;
+    flex: 1 1 auto;
+    min-block-size: 0;
+
+    &::after {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0 var(--scrollbar-size);
+      z-index: var(--z-sticky);
+      block-size: calc(var(--space-12) + var(--space-2));
+      background-color: var(--color-message-assistant);
+      content: '';
+      pointer-events: none;
+      mask-image: linear-gradient(currentcolor, transparent);
+
+      :global([data-layout='compact']) & {
+        block-size: var(--space-6);
+      }
+    }
+  }
+
+  /*
+   * The welcome (no messages yet): the hero and the composer under it are one group, centred in the height. Auto
+   * margins centre it (the composer has the bottom one) and collapse to zero when the group does not fit, so a
+   * short page scrolls from the top instead of cutting the top off.
+   */
+  .welcome > .thread {
+    flex: none;
+    min-block-size: 0;
+    margin-block-start: auto;
+  }
+
+  .hero,
+  .hero-short {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    align-items: center;
+    padding-block: var(--space-8) var(--space-4);
+    padding-inline: var(--space-4);
+    text-align: center;
+  }
+
+  .hero-short {
+    padding-block-start: var(--space-4);
+  }
+
+  /* The wordmark lockup, never wider than the page. */
+  .hero-mark {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  .hero-title {
+    margin-block-start: var(--space-2);
+  }
+
+  .hero-body {
+    max-inline-size: 40ch;
+  }
+
+  /*
+   * Messenger mode on wide layouts: the conversation is the primary pane of a SplitPane (the thread panel opens
+   * beside it). The host gives the split a bounded height; the conversation fills its pane.
+   */
+  .split-host {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 0;
+  }
+
+  .in-split {
+    block-size: 100%;
+  }
+
+  /* An empty direct, group or channel conversation: its start, centred in the thread. */
+  .messenger-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+  }
+
+  /* A chat on sessions while its surface loads, or a failure to open it (./sessions/SessionThread.tsx). */
+  .session-pending {
+    flex: 1 1 auto;
+    padding: var(--space-4);
+  }
+
+  /* A chat the import has not moved yet, and `/chat` with messages only (./sessions/ChatNotMoved.tsx). */
+  .not-moved {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+  }
+
+  /* `/chat?to=<person>` while its direct conversation opens. */
+  .opening {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .list-pane {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+}

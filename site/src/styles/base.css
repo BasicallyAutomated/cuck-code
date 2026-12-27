@@ -1,0 +1,135 @@
+/*
+ * The site's base layer: document defaults from the brand's tokens (the same tokens the app uses, generated from
+ * brand/brand.config.ts by tools/vite-plugin-brand/tokens.ts). Colours are light-dark() values; html[data-theme]
+ * only flips color-scheme. Motion uses duration tokens, which the token layer zeroes for reduced motion, so this
+ * file needs no reduced-motion query of its own.
+ */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  figure,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  input,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-block-start: var(--space-16);
+    text-size-adjust: 100%;
+  }
+
+  :root[data-reduced-motion] {
+    scroll-behavior: auto;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100dvh;
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: var(--letter-spacing-tight);
+    text-wrap: balance;
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  a {
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  ::selection {
+    background: var(--color-selection);
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  main[tabindex='-1']:focus {
+    outline: none;
+  }
+
+  .c-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Utilities (last layer): they win over a component's own display. */
+@layer utilities {
+  /* Art drawn per scheme (logos, screenshots, the theme toggle's glyph): the one matching the theme shows. */
+  .c-scheme-dark {
+    display: none;
+  }
+
+  :root[data-theme='dark'] .c-scheme-light {
+    display: none;
+  }
+
+  :root[data-theme='dark'] .c-scheme-dark {
+    display: revert-layer;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .c-scheme-light {
+      display: none;
+    }
+
+    :root:not([data-theme='light']) .c-scheme-dark {
+      display: revert-layer;
+    }
+  }
+}

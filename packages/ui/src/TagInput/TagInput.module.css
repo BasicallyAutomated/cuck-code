@@ -1,0 +1,75 @@
+/*
+ * TagInput: a field-shaped box (the same edge, fill and radius as FieldBase's control) holding the chips and a
+ * borderless input that takes the rest of the last line. The box shows the focus ring while its input has
+ * keyboard focus; the chips' own buttons draw their own ring.
+ */
+@layer components {
+  .box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1_5);
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding-block: var(--cc-space-1_5);
+    padding-inline: var(--cc-space-2);
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-field);
+    background-color: var(--cc-color-surface-raised);
+    cursor: text;
+  }
+
+  .box:has(.input:focus-visible) {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  .invalid {
+    border-color: var(--cc-color-danger);
+  }
+
+  .box[data-disabled='true'] {
+    border-color: var(--cc-color-border);
+    background-color: var(--cc-color-surface-sunken);
+    cursor: not-allowed;
+  }
+
+  /* Its own wrapping row (not `display: contents`, which drops the list's semantics in some engines). */
+  .chips {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1_5);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: inline-flex;
+    max-inline-size: 100%;
+  }
+
+  /* Two classes: outranks FieldBase's `.control` box (border, padding, fill) and its focus ring. */
+  .box .input {
+    flex: 1 1 8ch;
+    min-inline-size: 8ch;
+    padding: var(--cc-space-0_5);
+    border: 0;
+    background-color: transparent;
+  }
+
+  .box .input:focus-visible {
+    outline: 0;
+  }
+
+  /* A suggestion: the name, and the detail (an address) under it. */
+  .option {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

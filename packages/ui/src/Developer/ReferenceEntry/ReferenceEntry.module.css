@@ -1,0 +1,30 @@
+/* ReferenceEntry: name and badges on one wrapping line, the description, then the disclosure; a hairline below. */
+@layer components {
+  .reference-entry {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+    padding-block-end: var(--cc-space-4);
+    border-block-end: thin solid var(--cc-color-border);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+  }
+
+  .name {
+    font-family: var(--cc-font-mono);
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+  }
+}

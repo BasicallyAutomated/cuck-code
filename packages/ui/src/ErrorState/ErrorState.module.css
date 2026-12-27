@@ -1,0 +1,66 @@
+@layer components {
+  .error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--cc-space-2);
+    padding-block: var(--cc-space-8);
+    padding-inline: var(--cc-space-4);
+    text-align: center;
+  }
+
+  /*
+   * One line where it fits (icon, message, Retry). Where it does not (320 px, 200% text) it wraps instead of
+   * cutting the reason off: the message wraps within its line, and Retry moves under it. Nothing is truncated.
+   */
+  .compact {
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: 0;
+    text-align: start;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--cc-color-danger);
+  }
+
+  .title {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-lg);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .message {
+    /* Readable measure, from the brand's layout: half the content column. */
+    max-inline-size: calc(var(--cc-layout-content-max-width) / 2);
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .compact .message {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .request-id {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    user-select: all;
+  }
+}

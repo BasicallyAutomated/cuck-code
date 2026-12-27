@@ -1,0 +1,60 @@
+/**
+ * Copy owned by the Shared files panel (src/features/code/views/co-edit): files two or three agents edit together
+ * through one shared live copy, the regions each holds, and the checks after every change.
+ */
+export const coEditing = {
+  label: 'Shared files',
+  intro:
+    'Files agents of one feature edit together. Each agent claims the characters it changes, a claim lapses when it goes unused, and the typecheck and the affected tests run again after every change for every agent on the file. A shared file reaches the disk and git only through its shared copy.',
+  listLabel: 'Files agents share in this project',
+  errorTitle: 'Shared files could not be loaded',
+  empty: {
+    title: 'No shared files',
+    description: 'When the supervisor puts two or three agents of one feature on one file, it shows here.',
+  },
+  /** A path, a feature id or an agent's name, shown as it came (data, never an instruction). */
+  data: '{text}',
+  feature: 'Feature: {feature}',
+  revision: 'Revision {revision}',
+  unwritten: { one: '{count} edit not on disk yet', other: '{count} edits not on disk yet' },
+  written: 'Everything is on disk',
+  lastCommit: 'Last commit {sha}',
+  agents: 'Agents on this file',
+  claims: 'Claimed regions',
+  noClaims: 'Nobody holds a region now',
+  claim: 'Lines {start}–{end}',
+  expires: 'Until',
+  checksLabel: 'Checks after the last change',
+  checking: 'Checking…',
+  noChecks: 'No change has been checked yet',
+  typecheck: 'Typecheck',
+  tests: 'Tests',
+  testFiles: { one: '{count} affected test file', other: '{count} affected test files' },
+  allTests: 'Every test (the change could not be placed)',
+  status: { passed: 'Passed', failed: 'Failed', error: 'Did not run', none: 'Nothing to run' },
+  people: 'People on this file',
+  noPeople: 'Nobody is editing it yet',
+  you: '{name} (you)',
+  edit: {
+    open: 'Edit together',
+    title: 'Editing {path} together',
+    description:
+      'You and the others on this file edit one shared copy. Everyone sees your cursor, agents keep their claimed regions, and Save writes the copy to disk.',
+    editorLabel: 'Shared copy of {path}',
+    save: 'Save to disk',
+    saved: 'Saved revision {revision}',
+    saveFailed: 'The copy could not be saved. The file changed on disk, or the copy is not open any more.',
+    close: 'Close',
+    connecting: 'Connecting…',
+    live: 'Live',
+    offline: 'Reconnecting…',
+    sending: 'Sending your changes…',
+    held: 'That part is claimed by an agent. Edit around it, or wait until its claim lapses.',
+    refused: 'The shared copy did not take that change. The text is back to what the copy holds.',
+    heldBy: 'Held by {name}',
+    peopleLabel: 'People editing this file',
+    claimsLabel: 'Regions agents hold',
+    behind: 'Revision {revision}, written to disk: revision {written}',
+  },
+  covers: 'Revision {revision}',
+} as const;

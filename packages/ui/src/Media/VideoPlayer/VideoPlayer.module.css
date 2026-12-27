@@ -1,0 +1,47 @@
+/*
+ * VideoPlayer: the picture on the deepest surface at its shape (--_aspect, else 16:9), rounded with the bar under it
+ * on the sunken surface. Full screen: the picture takes the screen above the bar.
+ */
+@layer components {
+  .player {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    inline-size: min(100%, calc(var(--cc-layout-sidebar-width) * 1.6));
+    overflow: hidden;
+    border: thin solid transparent;
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg);
+  }
+
+  .video {
+    --_aspect: 16 / 9;
+
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: var(--_aspect);
+    background-color: var(--cc-color-code-bg);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-1) var(--cc-space-2);
+  }
+
+  .player[data-fullscreen] {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 0;
+  }
+
+  .player[data-fullscreen] .video {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    aspect-ratio: auto;
+  }
+}

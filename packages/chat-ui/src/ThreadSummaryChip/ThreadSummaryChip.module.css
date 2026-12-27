@@ -1,0 +1,43 @@
+/*
+ * ThreadSummaryChip: a ghost pill (the Pressable palette paints hover, press and focus) holding overlapping avatars,
+ * the reply count in the accent ink (a link-like cue) and the last reply's time in the quiet ink. It wraps at 200%
+ * text rather than overflowing.
+ */
+@layer components {
+  .chip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-1_5);
+    align-items: center;
+    max-inline-size: 100%;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-1_5) var(--cc-space-3);
+    border-radius: var(--cc-radius-pill);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-align: start;
+  }
+
+  .avatars {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .avatars > * {
+    box-shadow: 0 0 0 var(--cc-space-0_5) var(--cc-color-bg);
+  }
+
+  .avatars > * + * {
+    margin-inline-start: calc(var(--cc-space-1_5) * -1);
+  }
+
+  .replies {
+    color: var(--cc-color-accent);
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .separator,
+  .last {
+    color: var(--cc-color-fg-muted);
+  }
+}

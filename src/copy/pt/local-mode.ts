@@ -1,0 +1,415 @@
+/** Portuguese: the `localMode` module of the English catalog, translated (same keys; standard naming style). */
+import type { Catalog } from '../en/index.ts';
+import type { Translation } from '../types.ts';
+
+export const localMode = {
+  workers: {
+    title: 'Trabalhadores',
+    intro:
+      'Deixe outros computadores da sua rede fazerem trabalho para este app. Cada um é pareado uma vez com um código de uso único de Máquinas e depois se conecta com sua própria chave.',
+    switchLabel: 'Aceitar trabalhadores',
+    on: 'Ativado. Os trabalhadores se conectam a {url}.',
+    onNoNetwork: 'Ativado, mas este computador não tem agora nenhuma rede para aceitar trabalhadores.',
+    bindFailed: 'Ativado, mas a porta está em uso, então nenhum trabalhador consegue se conectar.',
+    starting: 'Ativado. Iniciando…',
+    off: 'Desativado. Todos os trabalhadores são recusados, inclusive os já pareados.',
+    fingerprintLabel: 'Impressão digital do certificado',
+    fingerprintHint:
+      'Um trabalhador a confere ao parear e depois recusa qualquer outro certificado, então ninguém na rede pode se passar por este app.',
+    pairLabel: 'No outro computador',
+    pairCommand: '{command} worker pair <code> --hub {url} --pin {fingerprint}',
+    noPasswordWarning:
+      'Este app está aberto na sua rede sem senha, então qualquer pessoa nela pode parear um trabalhador ou mudar suas máquinas. Recomendamos fortemente uma senha (Abrir na minha rede).',
+    saveFailed: 'Não foi possível mudar Aceitar trabalhadores.',
+    loadFailed: 'Não foi possível carregar as configurações dos trabalhadores.',
+    copy: 'Copiar',
+  },
+  swarm: {
+    title: 'Instâncias nesta rede',
+    intro:
+      'Outras cópias deste app na sua rede podem trabalhar juntas: uma pode executar as sessões dela no computador de outra. Cada uma se emparelha uma vez com um código, e cada computador decide até onde as outras podem ir nele.',
+    self: 'Este computador: {name}',
+    onNetwork: 'Procurando em {name} ({network}).',
+    noNetwork: 'Este computador não tem nenhuma rede para procurar agora.',
+    alone: 'Ainda não há outra instância nesta rede.',
+    makeCode: 'Criar um código para outra instância',
+    codeHint: 'Digite o código no outro computador, ao lado do nome deste. Ele vale uma vez, por 10 minutos.',
+    codeLabel: 'Código de emparelhamento',
+    copy: 'Copiar',
+    seen: 'Nesta rede. Crie um código nela e digite-o aqui para usá-la.',
+    notAccepting: 'Nesta rede, mas não aceita ninguém agora (Aceitar trabalhadores está desligado lá).',
+    joinLabel: 'Código de {name}',
+    codePlaceholder: 'XXXX-XXXX-XXXX',
+    join: 'Usar',
+    using: 'Usando {name}',
+    stopUsing: 'Parar de usar',
+    linkOnline: 'Conectada: as sessões daqui podem rodar nela, até onde ela permitir.',
+    linkOffline: 'Não está conectada agora; este app continua tentando.',
+    linkNotAccepting: 'Não aceita ninguém agora (Aceitar trabalhadores está desligado lá); este app continua tentando.',
+    linkRefused: 'Ela não deixa mais este app entrar. Pare de usá-la e emparelhe de novo com um código novo.',
+    peerLabel: '{name} pode usar este computador',
+    ceiling: {
+      none: 'De jeito nenhum',
+      sandbox: 'Comandos em sandbox',
+      direct: 'Controle direto',
+      full: 'Controle total',
+    },
+    ceilingHint: {
+      none: 'As sessões dela não podem fazer nada aqui.',
+      sandbox: 'Os comandos dela rodam aqui em uma sandbox, nunca como você.',
+      direct: 'As sessões dela rodam comandos aqui como você, nas pastas de projetos deste computador.',
+      full: 'As sessões dela rodam comandos aqui como você, sem limites.',
+    },
+    remove: 'Remover',
+    noPasswordWarning:
+      'Este app está aberto na sua rede sem senha, então qualquer pessoa nela pode emparelhar uma instância ou mudar até onde outras podem ir aqui. Recomendamos fortemente uma senha (Abrir na minha rede).',
+    codeFailed: 'Não foi possível criar um código de emparelhamento.',
+    joinFailed: 'Não foi possível emparelhar com {name}.',
+    leaveFailed: 'Não foi possível parar de usar {name}.',
+    ceilingFailed: 'Não foi possível mudar até onde {name} pode ir aqui.',
+    removeFailed: 'Não foi possível remover {name}.',
+    loadFailed: 'Não foi possível procurar outras instâncias.',
+    together: {
+      title: 'Trabalhando juntas',
+      intro:
+        'As instâncias conectadas compartilham suas salas e seu trabalho. Cada uma guarda o que é seu; este app lê o das outras pela conexão emparelhada e não copia nada para os próprios registros.',
+      connected: 'Conectadas agora: {names}.',
+      none: 'Nenhuma instância está conectada agora.',
+      workTitle: 'Trabalho nesta rede',
+      workLabel: 'Trabalho para qualquer sessão da rede',
+      workPlaceholder: 'O que precisa ser feito',
+      post: 'Publicar',
+      workEmpty: 'Não há trabalho aberto neste app nem em nenhuma instância conectada.',
+      where: 'Em {where}, publicado por {by}.',
+      heldBy: 'Em {where}, pego por {name}.',
+      take: 'Pegar',
+      done: 'Feito',
+      giveBack: 'Devolver',
+      roomTitle: 'Das outras salas',
+      roomHint: 'As últimas publicações nas salas das instâncias conectadas. Elas só informam: nenhuma aprova nada.',
+      roomEmpty: 'Ainda não há nada publicado nas outras salas.',
+      postFrom: '{from} em {instance}:',
+      postFailed: 'Não foi possível publicar o trabalho.',
+      takeFailed: 'Não foi possível pegar “{title}”.',
+      doneFailed: 'Não foi possível marcar “{title}” como feito.',
+      releaseFailed: 'Não foi possível devolver “{title}”.',
+      loadFailed: 'Não foi possível ler o trabalho desta rede.',
+    },
+    changes: {
+      switchLabel: 'Permitir alterações das instâncias emparelhadas',
+      on: 'Ativado. As instâncias emparelhadas com este computador podem alterar os limites das máquinas dele e Aceitar trabalhadores a partir das delas. Cada alteração fica abaixo.',
+      off: 'Desativado. As instâncias emparelhadas com este computador podem ler como ele está configurado, mas não alteram nada aqui.',
+      recentTitle: 'Alterações pedidas por outras instâncias',
+      recentHint:
+        'Cada alteração que outra instância pediu a este computador, a mais recente primeiro, e o que este computador fez com ela.',
+      none: 'Nenhuma instância pediu para alterar este computador.',
+      ceiling: 'o limite de {machine} para {value}',
+      acceptWorkers: 'Aceitar trabalhadores para {value}',
+      applied: '{from} alterou {what}.',
+      refused: '{from} pediu para alterar {what}; recusado: {reason}',
+      failed: 'Não foi possível alterar se as instâncias emparelhadas podem alterar este computador.',
+    },
+  },
+  server: {
+    title: 'Onde esta janela trabalha',
+    intro:
+      'Esta janela pode trabalhar neste computador ou em outro que execute {appName}, como um servidor em casa. Num servidor, tudo o que você vê vem daquele computador, e o trabalho continua lá quando você fecha o app.',
+    onThisComputer: 'Esta janela trabalha neste computador.',
+    onServer: 'Esta janela trabalha em {url}.',
+    state: {
+      connecting: 'Conectando…',
+      ready: 'Conectada.',
+      unreachable: 'Não é possível alcançar o servidor agora. A janela continua tentando.',
+      signedOut:
+        'O servidor encerrou a sessão desta janela: a sessão expirou, a senha do servidor mudou ou a página dele foi desligada. Entre de novo para continuar trabalhando lá.',
+      pinMismatch:
+        'O servidor apresentou um certificado diferente do que você verificou, então nada é enviado a ele. Se você mesmo trocou o certificado do servidor, conecte de novo e verifique a nova impressão digital. Se não, outra coisa pode estar respondendo no lugar dele: use este computador até saber o motivo.',
+    },
+    fingerprintLabel: 'Certificado do servidor (SHA-256)',
+    fingerprintHint: 'O certificado que esta janela aceita do servidor. Qualquer outro é recusado.',
+    copied: 'Impressão digital copiada',
+    connect: 'Conectar a um servidor…',
+    connectOther: 'Conectar a outro servidor…',
+    signInAgain: 'Entrar de novo…',
+    useThisComputer: 'Usar este computador',
+    access: {
+      signedOut: {
+        title: 'Sessão encerrada em {server}',
+        titleUnnamed: 'Sessão encerrada no servidor',
+        description:
+          'O servidor encerrou a sessão desta janela: ela expirou, a senha do servidor mudou ou a página dele foi desligada. Entre de novo para continuar trabalhando lá. Seu trabalho no servidor continua lá.',
+        page: 'A sessão desta página terminou: expirou, a senha mudou ou a página foi desligada. Entre de novo para continuar. Seu trabalho continua lá.',
+        action: 'Entrar de novo',
+      },
+      hub: {
+        title: 'Sua sessão do AutoHUB terminou',
+        description:
+          'O AutoHUB deixou de permitir que esta página chegue ao seu app: a sessão expirou. Entre de novo para continuar trabalhando. Seu trabalho continua lá.',
+        refused:
+          'O AutoHUB não renovou a sessão. Entre de novo no AutoHUB nesta aba e tente outra vez. Seu trabalho continua lá.',
+        action: 'Entrar de novo',
+      },
+      reconnecting: {
+        title: 'Reconectando ao Cuck Code…',
+        description:
+          'O motor do app não responde por um instante. Esta página tenta de novo sozinha; seu trabalho continua lá.',
+      },
+      certificateChanged: {
+        title: '{server} apresentou um certificado diferente',
+        titleUnnamed: 'O servidor apresentou um certificado diferente',
+        description:
+          'Não é o certificado que você verificou, então nada foi enviado a ele. Se você mesmo trocou o certificado do servidor, verifique a nova impressão digital e conecte de novo. Se não, outra coisa pode estar respondendo no lugar dele.',
+        action: 'Verificar o novo certificado',
+      },
+    },
+    loadFailed: 'Não foi possível ler onde esta janela trabalha.',
+    notHere: 'Conectar a um servidor está disponível no app de desktop do {appName}.',
+    switchFailed: 'Não foi possível voltar para este computador.',
+    disconnectConfirm: {
+      title: 'Usar este computador?',
+      description:
+        'Esta janela volta ao trabalho deste computador e sai de {url}. Nada no servidor é apagado, e você pode conectar de novo depois.',
+      confirm: 'Usar este computador',
+      cancel: 'Continuar no servidor',
+    },
+    dialog: {
+      title: 'Conectar a um servidor',
+      addressDescription:
+        'Digite o endereço que o servidor mostra em Configurações › Abrir na minha rede, por exemplo 10.0.0.20:47800.',
+      address: 'Endereço do servidor',
+      check: 'Verificar o servidor',
+      checking: 'Verificando…',
+      trustTitle: 'Verifique o certificado do servidor',
+      trust:
+        'O servidor criou o próprio certificado, então ninguém mais pode garanti-lo. Compare a impressão digital abaixo com a que o servidor mostra em Configurações › Abrir na minha rede. Conecte só se forem iguais.',
+      fingerprint: 'Impressão digital (SHA-256)',
+      password: 'Senha do servidor',
+      passwordDescription:
+        'A senha definida em Abrir na minha rede no servidor. Ela é enviada só para esse servidor e nunca é guardada.',
+      submit: 'São iguais: conectar',
+      back: 'Voltar',
+      reloading: 'Conectada. Abrindo o trabalho do servidor…',
+      error: {
+        'invalid-address':
+          'Isso não é um endereço de servidor. Use o endereço e a porta que o servidor mostra, como 10.0.0.20:47800.',
+        'plain-http': 'Use o endereço https do servidor. Por http a sua senha atravessaria a rede sem criptografia.',
+        'invalid-fingerprint': 'Essa impressão digital não é válida. Comece de novo.',
+        unreachable:
+          'Não é possível alcançar o servidor. Verifique o endereço e se o servidor está ligado e compartilhado na sua rede.',
+        'not-tls': 'Algo respondeu nesse endereço, mas não um servidor do {appName} por https.',
+        'wrong-password': 'Essa senha não está certa.',
+        locked: 'Senhas erradas demais. Espere um minuto e tente de novo.',
+        'pin-mismatch':
+          'O servidor apresentou um certificado diferente do mostrado aqui, então a senha não foi enviada. Comece de novo e verifique a nova impressão digital.',
+        'not-a-server': 'Esse endereço respondeu, mas não é um servidor do {appName}.',
+        'engine-missing': 'Falta a esta cópia do app uma parte de que ela precisa para conectar. Reinstale-a.',
+        'not-enabled': 'Esta versão do app não consegue conectar a um servidor.',
+        failed: 'Não foi possível conectar. Tente de novo.',
+      },
+    },
+  },
+  network: {
+    title: 'Abrir na minha rede',
+    intro: 'Mostre a página deste app em um celular ou outro computador do seu Wi-Fi, para usá-lo de lá.',
+    notHere: 'Abrir na sua rede está disponível no app para computador do {appName}.',
+    warning: 'Qualquer pessoa no seu Wi-Fi pode abrir isto. Ative somente em casa ou em uma rede de confiança.',
+    switchLabel: 'Abrir na minha rede',
+    off: 'Desativado. Nada é compartilhado.',
+    on: 'Ativado. Abra {url} no seu celular.',
+    passwordSet: 'É preciso uma senha para abrir.',
+    passwordSource: {
+      app: 'Definida aqui.',
+      startup: 'Das configurações de inicialização do servidor.',
+      account: 'É a senha da sua conta de administrador: mudá-la aqui muda a da conta.',
+    },
+    servedReset:
+      'Uma senha definida aqui é mantida quando o servidor reinicia. Esqueceu? Reinicie o servidor com SERVE_PASSWORD e SERVE_PASSWORD_RESET=1: essa senha de inicialização a substitui.',
+    noPassword: 'Sem senha: qualquer pessoa na sua rede pode abrir.',
+    noPasswordWarning:
+      'Recomendamos fortemente uma senha. Sem ela, qualquer pessoa nesta rede pode abrir o app e fazer tudo o que ele faz, inclusive executar comandos neste computador.',
+    plainHttp:
+      'Você escolheu HTTP sem criptografia, então a página não é criptografada: sua senha e tudo o que você envia cruzam a rede às claras, e qualquer pessoa nesta rede poderia lê-los. Volte ao HTTPS, a não ser que um dispositivo não consiga abri-la.',
+    windowsFirewall:
+      'O Windows pode perguntar se permite o {appName} nas suas redes. Permita, inclusive em redes públicas se o Windows chamar a sua rede de casa de pública, ou os celulares não vão conseguir conectar.',
+    /** HTTPS with the app's pinned certificate (L.17, docs/architecture/lan-page.md › TLS). */
+    tls: {
+      scan: 'Escaneie isto com o celular para abrir a página.',
+      qrLabel: 'Código QR que abre {url}',
+      check:
+        'O celular vai avisar que não consegue verificar o certificado desta página, porque foi este app que o criou. Antes de continuar, abra os detalhes do certificado no celular e confira se a impressão digital SHA-256 é a de baixo. Se for outra, pare: outra coisa está respondendo no lugar deste app.',
+      fingerprintLabel: 'Impressão digital do certificado (SHA-256)',
+      fingerprintHint: 'O mesmo certificado que seus workers fixam.',
+      own: 'A página usa o seu próprio certificado (LAN_TLS_CERT), então dispositivos que confiam no emissor dele a abrem sem aviso.',
+      copied: 'Impressão digital copiada',
+      usePlainHttp: 'Usar HTTP sem criptografia…',
+      backToHttps: 'Voltar ao HTTPS',
+      plainConfirm: {
+        title: 'Usar HTTP sem criptografia?',
+        description:
+          'A página não será criptografada. Sua senha e tudo o que você enviar vão cruzar a rede às claras, onde qualquer pessoa nesta rede poderia lê-los. Faça isso só se um dispositivo não conseguir abrir a página HTTPS.',
+        confirm: 'Usar HTTP sem criptografia',
+        cancel: 'Manter HTTPS',
+      },
+    },
+    interface: {
+      label: 'Rede',
+      description: 'A página é compartilhada na única rede que você escolher.',
+      option: '{name} ({address})',
+      virtual: 'Uma rede virtual (Docker, WSL ou uma máquina virtual). Celulares geralmente não a alcançam.',
+      notPrivate: 'Não é um endereço de rede de casa ou escritório, então a página não pode ser compartilhada nela.',
+      network: 'Rede {network}',
+      none: 'Este computador não tem agora nenhuma rede para compartilhar a página.',
+    },
+    changePassword: 'Alterar a senha…',
+    removePassword: 'Remover a senha',
+    setPassword: 'Definir uma senha…',
+    loadFailed: 'Não foi possível ler a configuração de rede',
+    saveFailed: 'Sua alteração não foi salva',
+    problem: {
+      'no-network': 'Este computador não está em nenhuma rede agora.',
+      'engine-unavailable': 'O motor do app ainda não está em execução. Tente de novo em instantes.',
+      'bind-failed': 'A página não pôde iniciar. Outro programa pode estar usando a porta dela.',
+      'choose-interface': 'Escolha a rede em que a página será compartilhada.',
+      'network-changed':
+        'Foi desativada porque este computador passou para outra rede. Ative de novo para compartilhar aqui.',
+      'no-certificate':
+        'A página não pôde iniciar: o certificado dela não pôde ser lido. Confira os arquivos do certificado, ou remova-os para usar o do app.',
+    },
+    dialog: {
+      title: 'Escolha uma senha',
+      description:
+        'Uma só senha para todos que abrirem a página, sem contas. Recomendamos definir uma: sem ela, qualquer pessoa que entrar no seu Wi-Fi pode usar este app, inclusive o acesso dele aos seus arquivos.',
+      password: 'Senha',
+      passwordDescription: 'Pelo menos 8 caracteres. Ela é guardada embaralhada, e só neste computador.',
+      confirm: 'Repita a senha',
+      submit: 'Ativar',
+      submitChange: 'Salvar',
+      skip: 'Pular, sem senha (não recomendado)',
+      tooShort: 'Use pelo menos 8 caracteres.',
+      mismatch: 'As duas senhas são diferentes.',
+    },
+    skipConfirm: {
+      title: 'Abrir sem senha?',
+      description:
+        'Qualquer pessoa no seu Wi-Fi poderá abrir este app e usar o que ele alcança, sem entrar. Recomendamos uma senha.',
+      confirm: 'Abrir sem senha',
+      cancel: 'Voltar',
+    },
+    removeConfirm: {
+      title: 'Remover a senha?',
+      description: 'Qualquer pessoa no seu Wi-Fi poderá abrir este app sem entrar.',
+      confirm: 'Remover a senha',
+      cancel: 'Manter',
+    },
+    page: {
+      title: 'Senha',
+      intro:
+        'Altere a senha que esta página pede. Todos os outros navegadores conectados a ela são desconectados; este continua conectado. Desligar a página ou remover a senha é feito no app para computador do {appName}.',
+      current: 'Senha atual',
+      currentMissing: 'Digite a senha atual.',
+      password: 'Nova senha',
+      passwordDescription:
+        'Pelo menos 8 caracteres. Ela é guardada embaralhada, só no computador que compartilha esta página.',
+      submit: 'Alterar a senha',
+      changed: 'Alterada. Os outros navegadores conectados foram desconectados.',
+      refused: {
+        'wrong-password': 'Essa não é a senha atual.',
+        locked: 'Senhas erradas demais. Espere um minuto e tente de novo.',
+        'password-length': 'Use de 8 a 200 caracteres.',
+        mismatch: 'As duas senhas são diferentes.',
+        'signed-out': 'Você foi desconectado. Recarregue a página e entre de novo.',
+        'no-password': 'Esta página não tem senha para alterar. Defina uma no app para computador do {appName}.',
+        'wrong-origin': 'A alteração foi recusada porque não veio desta página. Recarregue a página e tente de novo.',
+        'json-required':
+          'A alteração foi recusada porque não foi enviada por esta página. Recarregue a página e tente de novo.',
+        'too-large': 'Era longo demais para enviar.',
+        invalid: 'Não foi possível ler a alteração. Recarregue a página e tente de novo.',
+        failed: 'Não foi possível alterar a senha. Verifique sua conexão e tente de novo.',
+      },
+    },
+  },
+  settings: {
+    title: 'Pastas locais',
+    intro:
+      'Deixe o agente de programação trabalhar em uma pasta deste computador. Ele pode ler e alterar arquivos e executar comandos, e pergunta antes.',
+    notHere: 'As pastas locais estão disponíveis no app para computador do {appName}.',
+    project: 'Projeto',
+    projectName: '{name}',
+    folder: 'Pasta',
+    noFolder: 'Nenhuma pasta escolhida ainda.',
+    folderMissing: 'Esta pasta não foi encontrada. Escolha-a novamente.',
+    choose: 'Escolher pasta…',
+    change: 'Alterar pasta…',
+    pickerTitle: 'Escolha uma pasta para {project}',
+    revoke: 'Parar de compartilhar',
+    revokeConfirm: {
+      title: 'Parar de compartilhar esta pasta?',
+      description: 'O agente não poderá mais ler nem alterar {folder}. Seus arquivos continuam como estão.',
+      confirm: 'Parar de compartilhar',
+      cancel: 'Continuar compartilhando',
+    },
+    mode: {
+      label: 'Antes de o agente agir',
+      description:
+        'Somente planejar só permite ler. Ele nunca executa nada sem perguntar, seja qual for a sua escolha.',
+      ask: 'Perguntar a mim',
+      acceptEdits: 'Permitir edições',
+      plan: 'Somente planejar',
+    },
+    testCommand: {
+      label: 'Comando de testes',
+      description: 'O que o agente executa para testar suas alterações, na pasta. Deixe vazio para que ele pergunte.',
+    },
+    gitHooks: {
+      label: 'Executar os hooks do git nos commits',
+      description: 'Os hooks são scripts do repositório. Deixe desativado, a menos que você confie neles.',
+    },
+    saveTestCommand: 'Salvar',
+    errors: {
+      tooBroad: 'Essa pasta é ampla demais para ser compartilhada. Escolha uma pasta de projeto.',
+      failed: 'Não funcionou. Tente novamente.',
+      notEnabled: 'As pastas locais estão desativadas nesta versão.',
+    },
+    empty: {
+      title: 'Ainda não há projetos',
+      description: 'Crie um projeto de programação e escolha aqui a pasta dele.',
+    },
+    loading: 'Carregando projetos',
+  },
+  drive: {
+    title: 'Experimente',
+    show: 'Experimentar o agente nesta pasta',
+    hide: 'Ocultar',
+    prompt: 'Pergunte ao agente',
+    defaultPrompt: 'Corrija o teste que falha',
+    run: 'Executar',
+    stop: 'Parar',
+    working: 'O agente está trabalhando…',
+    done: 'Pronto',
+    stopped: 'Interrompido',
+    failed: 'O agente não conseguiu terminar. Tente novamente.',
+    permission: {
+      edit: 'Alterar {target}?',
+      execute: 'Executar {target}?',
+      vcs: 'Alterar o repositório: {target}?',
+      where: 'Em {cwd}',
+      allowOnce: 'Permitir uma vez',
+      allowSession: 'Permitir este tipo pelo resto da sessão',
+      deny: 'Negar',
+      allowed: 'Permitido',
+      denied: 'Negado',
+    },
+    edit: {
+      applied: '{path} alterado',
+      rejected: '{path} deixado como estava',
+      pending: 'Propôs uma alteração em {path}',
+    },
+    tests: {
+      running: 'Executando os testes…',
+      passed: 'Testes aprovados ({passed} de {total})',
+      failed: 'Testes com falha ({failed} de {total})',
+      other: 'Os testes não terminaram',
+    },
+    reply: 'Responder',
+  },
+} as const satisfies Translation<Catalog['localMode']>;

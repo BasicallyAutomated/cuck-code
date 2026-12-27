@@ -1,0 +1,54 @@
+/*
+ * Breadcrumbs: one wrapping row of steps. The fold for compact layouts: the "…" item shows and the middle steps
+ * hide only there (both exist in the DOM; hidden ones are display: none, so out of the tab order and the
+ * accessibility tree).
+ */
+@layer components {
+  .nav {
+    min-inline-size: 0;
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: var(--cc-space-1);
+    margin: 0;
+    padding: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    list-style: none;
+  }
+
+  .item {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .separator {
+    display: inline-flex;
+    flex: none;
+    margin-inline: var(--cc-space-1);
+    color: var(--cc-color-fg-subtle);
+  }
+
+  .current {
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .more {
+    display: none;
+  }
+
+  :global([data-layout='compact']) .more {
+    display: inline-flex;
+  }
+
+  :global([data-layout='compact']) .folded {
+    display: none;
+  }
+}

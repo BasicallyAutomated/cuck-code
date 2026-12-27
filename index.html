@@ -1,0 +1,28 @@
+<!doctype html>
+<!--
+  Brand-neutral template. The brand Vite plugin injects at build/serve time: <html lang>, <title>,
+  description, application-name, theme-color (light + dark), icons + manifest, the external pre-paint
+  theme-boot script, a <noscript> notice and the hidden boot-error block (both from catalog copy).
+  Never add inline <script> or <style> here: one CSP serves web and Tauri.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      interactive-widget=resizes-content: on Chrome and Firefox for Android the on-screen keyboard resizes
+      the layout viewport, so the composer stays above it. WebKit (Safari, WKWebView, WebKitGTK) does not
+      know the key, ignores it, and logs `Viewport argument key "interactive-widget" not recognized and
+      ignored.` as a console error on every load. That exact text is allowlisted for WebKit in
+      tests/e2e/fixtures.ts KNOWN_ENGINE_DIAGNOSTICS; every other console error still fails the e2e run.
+    -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

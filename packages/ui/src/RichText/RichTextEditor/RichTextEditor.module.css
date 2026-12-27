@@ -1,0 +1,512 @@
+/*
+ * RichTextEditor: a column that fills its container (the view switch, the toolbar, the writing surface, the status
+ * line); the surface takes the height left and scrolls itself. The document inside is the person's text drawn by
+ * ProseMirror, so its elements are styled here by type under `.surface` (the same look as rendered markdown:
+ * src/app/markdown and the library's Heading, CodeBlock and Table). Tokens only; nothing in the editor writes a
+ * `style` attribute or injects a stylesheet (CSP `style-src 'self'`): this file is all of its look, ProseMirror's
+ * required rules included.
+ */
+@layer components {
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .editor-composer {
+    gap: 0;
+    block-size: auto;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+  }
+
+  /* The field: the surface's box (and the loading skeleton's, same size, so nothing shifts when it arrives). */
+  .frame {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 12rem;
+  }
+
+  .frame-composer {
+    flex: none;
+    min-block-size: 0;
+  }
+
+  .loading {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    padding: var(--cc-space-3) var(--cc-space-4);
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-field);
+    background-color: var(--cc-color-surface-raised);
+  }
+
+  .frame-composer .loading {
+    padding: var(--cc-space-2) 0;
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  /* The source view: the caller's text field, scrolling in the room the surface had. */
+  .source {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 12rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mount {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .mount:empty {
+    display: none;
+  }
+
+  /* ── the writing surface (the contenteditable root ProseMirror renders) ── */
+  .surface {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-block-size: 12rem;
+    padding: var(--cc-space-3) var(--cc-space-4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: thin solid var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-field);
+    background-color: var(--cc-color-surface-raised);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+    overflow-wrap: anywhere;
+
+    /* ProseMirror needs whitespace kept as typed, and no ligatures (they confuse its cursor). Its own classes are
+     matched as attributes: they are its names, not this module's. */
+    white-space: pre-wrap;
+    white-space: break-spaces;
+    font-variant-ligatures: none;
+  }
+
+  /* While a node is selected, ProseMirror hides the text selection and the caret. */
+  .surface:where([class~='ProseMirror-hideselection']) :where(*)::selection {
+    background-color: transparent;
+  }
+
+  .surface:where([class~='ProseMirror-hideselection']) {
+    caret-color: transparent;
+  }
+
+  .surface:focus-visible {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-focus-ring-offset);
+  }
+
+  .surface[aria-readonly='true'] {
+    background-color: var(--cc-color-surface);
+  }
+
+  /* The composer: the bare text of the ComposerField's pill, growing with its lines up to the composer's height. */
+  .surface-composer {
+    min-block-size: 0;
+    max-block-size: var(--cc-layout-composer-max-height);
+    padding: var(--cc-space-2) 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  .surface-composer:focus-visible {
+    outline: none;
+  }
+
+  .surface > * + * {
+    margin-block-start: var(--cc-space-3);
+  }
+
+  .surface :where(p) {
+    margin: 0;
+  }
+
+  /* Headings: `#` is drawn as h3 (the page owns h1 and h2); its document level is `data-level`. */
+  .surface :where(h3, h4, h5, h6) {
+    margin: 0;
+    color: var(--cc-color-fg);
+    font-weight: var(--cc-font-weight-semibold);
+    letter-spacing: var(--cc-letter-spacing-normal);
+  }
+
+  .surface :where([data-level='1']) {
+    font-size: var(--cc-font-size-2xl);
+    line-height: var(--cc-line-height-2xl);
+    letter-spacing: var(--cc-letter-spacing-tight);
+  }
+
+  .surface :where([data-level='2']) {
+    font-size: var(--cc-font-size-xl);
+    line-height: var(--cc-line-height-xl);
+    letter-spacing: var(--cc-letter-spacing-tight);
+  }
+
+  .surface :where([data-level='3']) {
+    font-size: var(--cc-font-size-lg);
+    line-height: var(--cc-line-height-lg);
+  }
+
+  .surface :where([data-level='4'], [data-level='5'], [data-level='6']) {
+    font-size: var(--cc-font-size-md);
+    line-height: var(--cc-line-height-md);
+  }
+
+  .surface :where(strong) {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .surface :where(a) {
+    color: var(--cc-color-accent);
+    text-decoration: underline;
+    cursor: text;
+  }
+
+  .surface :where(code) {
+    padding-inline: var(--cc-space-0_5);
+    border-radius: var(--cc-radius-inline);
+    background-color: var(--cc-color-code-bg);
+    color: var(--cc-color-code-fg);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+  }
+
+  .surface :where(pre) {
+    margin: 0;
+    padding: var(--cc-space-3);
+    overflow-x: auto;
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-code-bg);
+    color: var(--cc-color-code-fg);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    white-space: pre-wrap;
+  }
+
+  .surface :where(pre code) {
+    padding: 0;
+    background-color: transparent;
+    color: inherit;
+  }
+
+  .surface :where(blockquote) {
+    margin: 0;
+    padding-inline-start: var(--cc-space-3);
+    border-inline-start: var(--cc-space-0_5) solid var(--cc-color-border-strong);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .surface :where(blockquote > * + *) {
+    margin-block-start: var(--cc-space-2);
+  }
+
+  .surface :where(ul, ol) {
+    margin: 0;
+    padding-inline-start: var(--cc-space-6);
+  }
+
+  .surface :where(li) {
+    position: relative;
+  }
+
+  .surface :where(li + li) {
+    margin-block-start: var(--cc-space-1);
+  }
+
+  .surface :where(li > * + *) {
+    margin-block-start: var(--cc-space-2);
+  }
+
+  .surface :where(li > p + ul, li > p + ol) {
+    margin-block-start: var(--cc-space-1);
+  }
+
+  /* Checklists: the box (Tiptap's label + checkbox) before the item's text, on its first line. */
+  .surface :where(ul[data-type='taskList']) {
+    padding-inline-start: var(--cc-space-1);
+    list-style: none;
+  }
+
+  .surface :where(ul[data-type='taskList'] > li) {
+    display: flex;
+    gap: var(--cc-space-1_5);
+    align-items: flex-start;
+  }
+
+  .surface :where(ul[data-type='taskList'] > li > label) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    block-size: 1lh;
+    user-select: none;
+  }
+
+  .surface :where(ul[data-type='taskList'] > li > label > input) {
+    /* One line tall: a touch target of at least 24 px beside the text (WCAG 2.5.8). */
+    inline-size: 1lh;
+    block-size: 1lh;
+    margin: 0;
+    accent-color: var(--cc-color-accent);
+  }
+
+  .surface :where(ul[data-type='taskList'] > li > div) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .surface :where(ul[data-type='taskList'] > li[data-checked='true'] > div) {
+    color: var(--cc-color-fg-muted);
+  }
+
+  .surface :where(hr) {
+    margin-block: var(--cc-space-2);
+    border: 0;
+    border-block-start: thin solid var(--cc-color-border);
+  }
+
+  /* Tables: one line of text per cell, wrapping inside the editor's width (no sideways scroller to tab into). */
+  .surface :where(table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .surface :where(th, td) {
+    padding-block: var(--cc-space-2);
+    padding-inline: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    vertical-align: top;
+    text-align: start;
+  }
+
+  .surface :where(th) {
+    background-color: var(--cc-color-surface-sunken);
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .surface :where([data-align='center']) {
+    text-align: center;
+  }
+
+  .surface :where([data-align='right']) {
+    text-align: end;
+  }
+
+  .surface :where(th > p, td > p) {
+    margin: 0;
+  }
+
+  /* prosemirror-tables marks the cells of a multi-cell selection. */
+  .surface :where([class~='selectedCell']) {
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  /* Math: TeX source, set apart like code (it renders as typeset math wherever the markdown is shown). */
+  .surface :where([data-math]) {
+    padding-inline: var(--cc-space-0_5);
+    border-radius: var(--cc-radius-inline);
+    background-color: var(--cc-color-accent-subtle);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+  }
+
+  .surface :where([data-math-block]) {
+    padding: var(--cc-space-3);
+    border: thin dashed var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-container);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    white-space: pre-wrap;
+  }
+
+  .surface :where([data-math-block])::before,
+  .surface :where(pre[data-raw])::before {
+    display: block;
+    margin-block-end: var(--cc-space-1);
+    color: var(--cc-color-fg-muted);
+    font-family: var(--cc-font-sans);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    content: attr(data-label);
+  }
+
+  .surface :where([data-math-block] > code) {
+    padding: 0;
+    background-color: transparent;
+  }
+
+  /* Markdown kept as written (raw HTML, footnotes, reference links): a quiet chip, edited in the source view. */
+  .surface :where(pre[data-raw]) {
+    border: thin dashed var(--cc-color-border-strong);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .surface :where(code[data-raw-inline]) {
+    border: thin dashed var(--cc-color-border-strong);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg-muted);
+  }
+
+  /*
+   * A citation (`citations`): its number, raised and small, a link to the source (its `title` names it on hover);
+   * while it is selected (the caret's arrows land on it) the source's title shows above it.
+   */
+  .surface :where(sup[data-citation]) {
+    position: relative;
+    font-size: var(--cc-font-size-xs);
+    line-height: 0;
+    vertical-align: super;
+    white-space: nowrap;
+  }
+
+  .surface :where(sup[data-citation] > a) {
+    text-decoration: none;
+  }
+
+  .surface :where(sup[data-citation][class~='ProseMirror-selectednode'])::after {
+    position: absolute;
+    inset-block-end: calc(100% + var(--cc-space-1));
+    inset-inline-start: 0;
+    z-index: var(--cc-z-tooltip);
+    inline-size: max-content;
+    max-inline-size: 40ch;
+    padding-block: var(--cc-space-1);
+    padding-inline: var(--cc-space-2);
+    overflow: hidden;
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-control);
+    background-color: var(--cc-color-surface-raised);
+    box-shadow: var(--cc-shadow-sm);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    text-overflow: ellipsis;
+    content: attr(data-title);
+  }
+
+  /* A selected node (an image, a rule, a raw chip): the focus ring's colour around it. */
+  .surface :where([class~='ProseMirror-selectednode']) {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-space-0_5);
+  }
+
+  .surface :where([draggable][contenteditable='false']) {
+    user-select: text;
+  }
+
+  /* The caret between two blocks that take no text (a table and a rule): ProseMirror's gap cursor. */
+  .surface :where([class~='ProseMirror-gapcursor']) {
+    position: absolute;
+    display: none;
+    pointer-events: none;
+  }
+
+  .surface :where([class~='ProseMirror-gapcursor'])::after {
+    position: absolute;
+    inset-block-start: calc(var(--cc-space-1) * -1);
+    display: block;
+    inline-size: var(--cc-space-5);
+    border-block-start: thin solid var(--cc-color-fg);
+    content: '';
+  }
+
+  .surface:where([class~='ProseMirror-focused']) :where([class~='ProseMirror-gapcursor']) {
+    display: block;
+  }
+
+  /* The empty editor's placeholder (Tiptap's Placeholder: a class and `data-placeholder` on the empty block). */
+  .surface :where(:global(.is-editor-empty):first-child)::before {
+    float: inline-start;
+    block-size: 0;
+    color: var(--cc-color-fg-subtle);
+    content: attr(data-placeholder);
+    pointer-events: none;
+  }
+
+  /* What is typed after "/" or "@" while its list is open. */
+  .surface :where(:global(.rich-text-suggestion)) {
+    border-radius: var(--cc-radius-inline);
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  /* ── images ── */
+  .image {
+    display: inline-block;
+    max-inline-size: 100%;
+    vertical-align: bottom;
+  }
+
+  .image[data-selected] {
+    outline: var(--cc-focus-ring-width) solid var(--cc-focus-ring-color);
+    outline-offset: var(--cc-space-0_5);
+  }
+
+  .image-picture {
+    display: block;
+    max-inline-size: min(100%, 32rem);
+    border-radius: var(--cc-radius-container);
+  }
+
+  .image-placeholder {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: center;
+    max-inline-size: 100%;
+    padding: var(--cc-space-2) var(--cc-space-3);
+    border: thin dashed var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    white-space: normal;
+  }
+
+  .image-alt {
+    overflow-wrap: anywhere;
+  }
+
+  /* An upload in progress, where its image will appear. */
+  .upload {
+    display: inline-block;
+    padding: var(--cc-space-1) var(--cc-space-2);
+    border: thin dashed var(--cc-color-border-strong);
+    border-radius: var(--cc-radius-inline);
+    background-color: var(--cc-color-surface-sunken);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+  }
+
+  /*
+   * The drop cursor: ProseMirror places it beside the editor (in its offset parent), so it is a global class. Its
+   * position comes through CSSOM, which the CSP permits; its look is this rule.
+   */
+  :global(.rich-text-drop-cursor) {
+    background-color: var(--cc-color-accent);
+    pointer-events: none;
+  }
+}

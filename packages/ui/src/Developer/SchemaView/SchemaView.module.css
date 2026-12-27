@@ -1,0 +1,88 @@
+/*
+ * SchemaView: a sunken block; each field a line (name, type, required) over its description, nested fields indented
+ * behind a hairline so the depth reads at a glance.
+ */
+@layer components {
+  .schema-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    min-inline-size: 0;
+    padding: var(--cc-space-3);
+    border: thin solid var(--cc-color-border);
+    border-radius: var(--cc-radius-container);
+    background-color: var(--cc-color-surface-sunken);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-1) var(--cc-space-2);
+    align-items: center;
+  }
+
+  .name {
+    color: var(--cc-color-fg);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-sm);
+    font-weight: var(--cc-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .type {
+    color: var(--cc-color-accent);
+    font-family: var(--cc-font-mono);
+    font-size: var(--cc-font-size-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .values,
+  .each,
+  .more {
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    line-height: var(--cc-line-height-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .more {
+    margin: 0;
+  }
+
+  .description {
+    margin: 0;
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-sm);
+    line-height: var(--cc-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-1);
+    min-inline-size: 0;
+
+    & .fields,
+    & .items {
+      margin-block-start: var(--cc-space-1);
+      padding-inline-start: var(--cc-space-3);
+      border-inline-start: thin solid var(--cc-color-border);
+    }
+  }
+}

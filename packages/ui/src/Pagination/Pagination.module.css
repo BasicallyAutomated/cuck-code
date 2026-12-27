@@ -1,0 +1,57 @@
+/*
+ * Pagination: a wrapping row of square-ish buttons on the `item`/`ghost` palettes (pressable.module.css owns
+ * hover, focus and the current tint). The current page also turns semibold: the non-colour cue, since the item
+ * palette's tick is switched off for these short buttons (`data-cue="content"`).
+ */
+@layer components {
+  .nav {
+    min-inline-size: 0;
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cc-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--cc-space-8);
+    min-block-size: var(--cc-space-8);
+    padding-inline: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+    font-size: var(--cc-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .page[aria-current='page'] {
+    font-weight: var(--cc-font-weight-semibold);
+  }
+
+  .gap {
+    justify-content: center;
+    min-inline-size: var(--cc-space-8);
+    color: var(--cc-color-fg-muted);
+  }
+
+  .position {
+    padding-inline: var(--cc-space-2);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-sm);
+  }
+}

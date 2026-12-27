@@ -1,0 +1,23 @@
+/*
+ * A squared button (the control radius) with the same footprint in both modes (no layout shift on the swap): Send's arrow at the md icon
+ * size, Stop's square at sm with the difference added to the padding, filled solid like a media stop button.
+ * Colors and states: the `composer` palette in pressable.module.css.
+ */
+@layer components {
+  .action {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--cc-space-2);
+    border-radius: var(--cc-radius-control);
+  }
+
+  .action[data-mode='stop'] {
+    padding: calc(var(--cc-space-2) + (var(--cc-icon-size-md) - var(--cc-icon-size-sm)) / 2);
+  }
+
+  .action[data-mode='stop'] :where(svg) {
+    fill: currentcolor;
+  }
+}

@@ -1,0 +1,27 @@
+/* ApprovalRoutingEditor: its settings stacked; a switch's details in a wrapping row under it. */
+@layer components {
+  .editor,
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cc-space-3);
+    min-inline-size: 0;
+  }
+
+  .section {
+    gap: var(--cc-space-2);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cc-space-2);
+    align-items: flex-end;
+    min-inline-size: 0;
+  }
+
+  .grow {
+    flex: 1 1 calc(var(--cc-space-16) * 2);
+    min-inline-size: 0;
+  }
+}

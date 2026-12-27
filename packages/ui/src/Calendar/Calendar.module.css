@@ -1,0 +1,143 @@
+/*
+ * Calendar: a header (previous, month, next) over a seven-column grid of round day buttons. The day palette lives
+ * here (see Calendar.tsx): the chosen day is accent-filled, days inside a range sit on the accent's subtle tint (a
+ * continuous band between the two ends), today is underlined (a shape, not a colour), and unavailable days are
+ * muted and struck through. Each state keeps a non-colour cue, and the chosen day uses the system selection
+ * pair in forced colors.
+ */
+@layer components {
+  .calendar {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--cc-space-2);
+    max-inline-size: 100%;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cc-space-2);
+  }
+
+  .heading {
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-md);
+    font-weight: var(--cc-font-weight-semibold);
+    line-height: var(--cc-line-height-md);
+    text-align: center;
+  }
+
+  .grid {
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .weekday {
+    padding-block-end: var(--cc-space-1);
+    color: var(--cc-color-fg-muted);
+    font-size: var(--cc-font-size-xs);
+    font-weight: var(--cc-font-weight-medium);
+    line-height: var(--cc-line-height-xs);
+    text-align: center;
+  }
+
+  .cell {
+    position: relative;
+    padding: 0;
+    text-align: center;
+  }
+
+  /* A range is one band: the cells between the ends, and the inner halves of the end cells. */
+  .in-range {
+    background-color: var(--cc-color-accent-subtle);
+  }
+
+  /* The end cells carry the band on their inner half only (logical insets: it mirrors in right-to-left text). */
+  .cell[data-range-start]::before,
+  .cell[data-range-end]::before {
+    position: absolute;
+    inset-block: 0;
+    background-color: var(--cc-color-accent-subtle);
+    content: '';
+  }
+
+  .cell[data-range-start]::before {
+    inset-inline: 50% 0;
+  }
+
+  .cell[data-range-end]::before {
+    inset-inline: 0 50%;
+  }
+
+  /* Positioned, so it paints over its cell's band. */
+  .day {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: calc(var(--cc-line-height-sm) + var(--cc-space-3) * 2);
+    block-size: calc(var(--cc-line-height-sm) + var(--cc-space-3) * 2);
+    border-radius: var(--cc-radius-full);
+    color: var(--cc-color-fg);
+    font-size: var(--cc-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--cc-line-height-sm);
+  }
+
+  .day[data-today] {
+    font-weight: var(--cc-font-weight-bold);
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--cc-focus-ring-width);
+    text-underline-offset: var(--cc-space-1);
+  }
+
+  .day[data-selected] {
+    border-color: var(--cc-color-accent);
+    background-color: var(--cc-color-accent);
+    color: var(--cc-color-accent-fg);
+  }
+
+  .day[aria-disabled='true'] {
+    color: var(--cc-color-fg-subtle);
+    text-decoration-line: line-through;
+  }
+
+  @media (hover: hover) {
+    .day:hover:not([data-selected], [aria-disabled='true']) {
+      background-color: var(--cc-color-surface-hover);
+    }
+  }
+
+  .day:active:not([data-selected], [aria-disabled='true']) {
+    background-color: var(--cc-color-surface-active);
+  }
+
+  /* Touch: a finger-sized day; the grid then needs the room (it scrolls inside a narrow popover). */
+  @media (pointer: coarse) {
+    .day {
+      inline-size: var(--cc-layout-touch-target);
+      block-size: var(--cc-layout-touch-target);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cell[data-range-start]::before,
+    .cell[data-range-end]::before {
+      content: none;
+    }
+
+    .in-range .day {
+      border-color: CanvasText;
+      border-style: dashed;
+    }
+
+    .day[data-selected] {
+      forced-color-adjust: none;
+      border-color: var(--cc-color-accent);
+      background-color: var(--cc-color-accent);
+      color: var(--cc-color-accent-fg);
+    }
+  }
+}
